@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed (link targets)
+
+- **Breaking:** the rule `reference.heading_link` is deleted, and leaves the four profiles. [Anagraphe](https://github.com/esther-poniatowski/anagraphe) reports a fragment naming a heading as `heading-fragment`, for every link syntax and every fragment without a caret. A configuration naming the rule is rejected as naming an unknown rule.
+
 ### Changed (findings log)
 
 - The tests check every SARIF log with `elenchos.profile`, from Elenchos pinned in `environment.yml`, and no longer restate a rule of the findings profile. The logs already conform, so the identity of every finding stays the same.

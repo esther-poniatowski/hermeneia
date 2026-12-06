@@ -588,16 +588,6 @@ def test_math_imperative_opening_rule_emits_on_fix(
     assert violations[0].rule_id == "math.imperative_opening"
 
 
-def test_surface_heading_link_rule_emits(registry, language_pack, research_profile) -> None:
-    source = "[Main result](#main-result)\n"
-    document = _parse(language_pack, source)
-    context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
-    rule = registry.instantiate(research_profile.rules["reference.heading_link"])
-    violations = rule.check(document, context)
-    assert len(violations) == 1
-    assert violations[0].rule_id == "reference.heading_link"
-
-
 def test_surface_see_link_rule_emits(registry, language_pack, research_profile) -> None:
     source = "See [Lemma 2](#^lemma-two).\n"
     document = _parse(language_pack, source)

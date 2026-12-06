@@ -14,7 +14,7 @@ from hermeneia.rules.base import (
 
 
 def test_load_builtin_rules_registers_expected_ids(registry) -> None:
-    assert len(registry.rule_ids()) == 94
+    assert len(registry.rule_ids()) == 93
     assert all(
         not rule_id.startswith(("surface.", "discourse.", "audience.", "sentence."))
         for rule_id in registry.rule_ids()
@@ -61,7 +61,8 @@ def test_load_builtin_rules_registers_expected_ids(registry) -> None:
     assert "syntax.embedding_depth" in registry.rule_ids()
     assert "syntax.multi_action_sentence" in registry.rule_ids()
     assert "linkage.numbered_case" in registry.rule_ids()
-    assert "reference.heading_link" in registry.rule_ids()
+    # Anagraphe reports a heading fragment as `heading-fragment`, so Hermeneia registers no such rule
+    assert "reference.heading_link" not in registry.rule_ids()
     assert "reference.see_link" in registry.rule_ids()
     assert "reference.raw_anchor" in registry.rule_ids()
     assert "reference.generic_link_text" in registry.rule_ids()
