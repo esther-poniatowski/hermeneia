@@ -41,5 +41,8 @@ dependencies:
       # locates the code, the mathematics, the links and the prose strings of a source
       - merismos @ git+https://github.com/esther-poniatowski/merismos.git@74267731c172676ace9cee9ea224d74d118b1f32
       # converts field paths and JSON Pointers
+      # The tests check each findings log with the interface elenchos.profile, without the extra
+      # validate.
+      - elenchos @ git+https://github.com/esther-poniatowski/elenchos.git@3f9fad9f820a208cc9db595612c3757f8aaf586a
       - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@d83532af6dcfb74a92564611a6abec6ea07c919c#subdirectory=packages/read-python
 variables:

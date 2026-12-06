@@ -1,15 +1,26 @@
+"""Tests of the SARIF log of `hermeneia lint`.
+
+Every log is checked with the profile interface of Elenchos, `elenchos.profile`, which holds the
+rules of the findings profile; the tests copy none of them and check only the values that
+Hermeneia writes.
+"""
+
 from __future__ import annotations
 
 import json
 import sys
 
+from elenchos.profile import violations
 from typer.testing import CliRunner
 
 from hermeneia.cli import app
 
 
 def _log(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    """Return the log written at a path, once checked against the findings profile."""
+    log = json.loads(path.read_text(encoding="utf-8"))
+    assert violations(log) == []
+    return log
 
 
 def test_cli_lint_writes_a_sarif_log(tmp_path) -> None:
@@ -48,7 +59,6 @@ def test_cli_lint_writes_a_sarif_log(tmp_path) -> None:
     }
     assert location["logicalLocations"] == [{"name": "path:notes/sample.md"}]
     assert finding["partialFingerprints"]["discriminator/v1"] == "[It's] It's obvious."
-    assert "suppressions" not in finding and "fingerprints" not in finding
 
 
 def test_cli_lint_declares_an_incomplete_run_on_a_rule_failure(tmp_path) -> None:
