@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (regions)
+
+Hermeneia takes the regions of its sources from [Merismos](https://github.com/esther-poniatowski/merismos), and its own segmentation is deleted. markdown-it still parses the blocks of a Markdown document.
+
+- **Breaking:** the code spans, the formulas and the link destinations of a paragraph or a heading come from the inline regions of Merismos. A `$` followed by a space opens no formula, and the destination of a link no longer includes its title.
+- **Breaking:** a callout opens an admonition whatever the case of its type, such as `[!note]`, and its fold sign leaves the title.
+- The display formulas, the frontmatter and the callouts of a Markdown document come from Merismos. A frontmatter closed by `...` is no longer read.
+- The text of a paragraph holding backslash escapes keeps the source offsets of its characters, so the findings after an escape move to their exact columns.
+- **Breaking:** the comments of a YAML file, the docstrings and comments of a Python module, and the subject and body of a commit message come from Merismos. A docstring is dedented before its entries are read, so the specification lines of an indented docstring are left out. A commit message keeps a body line shaped like a trailer, and loses only its final block of trailers. A source that does not parse in its format contributes no string.
+
 ### Changed (command line)
 
 The command line follows the command-line conventions of the workspace. The former names are retired without an alias.

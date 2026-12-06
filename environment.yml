@@ -36,4 +36,6 @@ dependencies:
   - pip:
       # finds the root and the configuration file
       - hodegos @ git+https://github.com/esther-poniatowski/hodegos.git@a151a28010058fda08a652aea345422037ff0d3c
+      # locates the code, the mathematics, the links and the prose strings of a source
+      - merismos @ git+https://github.com/esther-poniatowski/merismos.git@7a0420bacd8ff962e99f2f9fc978463203074dce
 variables:

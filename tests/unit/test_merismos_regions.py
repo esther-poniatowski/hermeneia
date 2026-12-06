@@ -1,0 +1,109 @@
+"""Tests of the regions taken from Merismos.
+
+Merismos locates the code spans, the formulas, the link destinations, the callouts and the
+frontmatter of a Markdown source, and the prose strings of a structured source. Each test states
+one reading of Merismos that the parser and the projection must keep.
+"""
+
+from __future__ import annotations
+
+from hermeneia.document.markdown import MarkdownDocumentParser
+from hermeneia.document.model import BlockKind, FieldKind, InlineKind, SourceKind
+from hermeneia.document.parser import ParseRequest
+from hermeneia.document.structured import project
+
+
+def _parse(language_pack, source: str):
+    return MarkdownDocumentParser(language_pack).parse(ParseRequest(source=source))
+
+
+def _nodes(document, kind: InlineKind):
+    return [
+        node
+        for block in document.iter_blocks()
+        for sentence in block.sentences
+        for node in sentence.inline_nodes
+        if node.kind == kind
+    ]
+
+
+def test_a_dollar_before_a_space_opens_no_formula(language_pack) -> None:
+    document = _parse(language_pack, "The sign $ x$ stays literal, whereas $y$ varies.\n")
+    assert [node.text for node in _nodes(document, InlineKind.INLINE_MATH)] == ["$y$"]
+
+
+def test_a_formula_after_escapes_keeps_its_source_offsets(language_pack) -> None:
+    source = "Arrays of $N_{S}\\{0,1\\}$ bits hold $x$ values.\n"
+    document = _parse(language_pack, source)
+    nodes = _nodes(document, InlineKind.INLINE_MATH)
+    last = source.index("$x$")
+    assert [(node.span.start, node.span.end) for node in nodes] == [(10, 24), (last, last + 3)]
+    assert [node.text for node in nodes] == ["$N_{S}{0,1}$", "$x$"]
+
+
+def test_a_link_destination_is_located_without_its_title(language_pack) -> None:
+    source = 'See [the guide](docs/guide.md "Guide") for details.\n'
+    document = _parse(language_pack, source)
+    (target,) = _nodes(document, InlineKind.LINK_TARGET)
+    assert target.text == "docs/guide.md"
+    assert source[target.span.start : target.span.end] == "docs/guide.md"
+
+
+def test_a_lowercase_callout_with_a_fold_sign_opens_an_admonition(language_pack) -> None:
+    document = _parse(language_pack, "> [!note]- Title of the note.\n")
+    admonition = next(document.iter_blocks())
+    assert admonition.kind == BlockKind.ADMONITION
+    assert admonition.metadata == {"label": "note"}
+    (sentence,) = [s for block in document.iter_blocks() for s in block.sentences]
+    assert sentence.source_text == "Title of the note."
+
+
+def test_a_closed_formula_in_a_list_item_forms_a_block(language_pack) -> None:
+    document = _parse(language_pack, "- item\n\n  $$\n  x = 1\n  $$\n")
+    kinds = [block.kind for block in document.iter_blocks()]
+    assert BlockKind.DISPLAY_MATH in kinds
+
+
+def test_an_unclosed_formula_stays_in_its_paragraph(language_pack) -> None:
+    document = _parse(language_pack, "Text.\n\n$$\nx = 1\n")
+    kinds = [block.kind for block in document.iter_blocks()]
+    assert BlockKind.DISPLAY_MATH not in kinds
+    assert kinds.count(BlockKind.PARAGRAPH) == 2
+
+
+def test_a_hash_inside_a_block_scalar_opens_no_comment() -> None:
+    projection = project(SourceKind.YAML, "note: |\n  a value holding # inside of its text\n")
+    assert [(field.kind, field.text) for field in projection.fields] == [
+        (FieldKind.VALUE, "a value holding # inside of its text")
+    ]
+
+
+def test_an_indented_docstring_leaves_out_its_entry_lines() -> None:
+    source = '''\
+def read(path):
+    """Read a file from the disk.
+
+    Parameters
+    ----------
+    path : Path
+        File to read from the disk.
+    """
+'''
+    projection = project(SourceKind.PYTHON, source)
+    assert [(field.text, field.source_line) for field in projection.fields] == [
+        ("Read a file from the disk.", 2),
+        ("File to read from the disk.", 7),
+    ]
+
+
+def test_a_commit_body_keeps_a_line_shaped_like_a_trailer() -> None:
+    source = (
+        "Read the regions of the parser\n\n"
+        "Note: the body keeps this line of prose.\n\n"
+        "Signed-off-by: A Person <a@example.org>\n"
+    )
+    projection = project(SourceKind.COMMIT, source)
+    assert [(field.kind, field.text, field.source_line) for field in projection.fields] == [
+        (FieldKind.COMMIT_SUBJECT, "Read the regions of the parser", 1),
+        (FieldKind.COMMIT_BODY, "Note: the body keeps this line of prose.", 3),
+    ]

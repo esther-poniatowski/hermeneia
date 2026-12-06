@@ -1,15 +1,25 @@
-"""Markdown-it-backed parser into the Hermeneia document IR."""
+"""Markdown-it-backed parser into the Hermeneia document IR.
+
+markdown-it parses the blocks, whereas Merismos locates the regions: the frontmatter, the display
+formulas, the callouts, and the code, mathematics and link destinations inside a paragraph.
+"""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import count
 import re
+import string
 from markdown_it import MarkdownIt
 from markdown_it.token import Token as MarkdownToken
+from merismos import Region
 
 from hermeneia.document.indexes import DocumentIndexes, build_document_indexes
-from hermeneia.document.math_blocks import MATH_BLOCK_TOKEN, enable_display_math
+from hermeneia.document.math_blocks import (
+    DISPLAY_BLOCKS_KEY,
+    MATH_BLOCK_TOKEN,
+    enable_display_math,
+)
 from hermeneia.document.model import (
     Block,
     BlockKind,
@@ -21,12 +31,22 @@ from hermeneia.document.model import (
 )
 from hermeneia.document.parser import DocumentParser, ParseRequest
 from hermeneia.document.projection import ProjectionSettings, build_projection
+from hermeneia.document.regions import (
+    CODE_KIND,
+    DESTINATION_KIND,
+    DISPLAY_MATH_KIND,
+    INLINE_MATH_KIND,
+    LINK_KIND,
+    SourceRegions,
+    callout_at,
+    is_closed,
+    paragraph_regions,
+    source_regions,
+)
 from hermeneia.document.source_view import build_source_lines
 from hermeneia.language.base import LanguagePack
 
-INLINE_MATH_RE = re.compile(r"(?<!\\)\$(?!\$)(.+?)(?<!\\)\$")
 FOOTNOTE_RE = re.compile(r"^\s*\[\^([^\]]+)\]:\s*")
-ADMONITION_PREFIX_RE = re.compile(r"^\s*\[!(?P<label>[A-Z][A-Z0-9_-]*)\]\s*(?P<title>.*)$")
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])")
 HTML_BREAK_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
@@ -86,8 +106,9 @@ class MarkdownDocumentParser(DocumentParser):
         """
         source = request.source
         line_starts = _line_starts(source)
-        front_matter_lines = _front_matter_line_range(source)
-        tokens = self._markdown.parse(source)
+        regions = source_regions(source)
+        front_matter_lines = regions.frontmatter_lines
+        tokens = self._markdown.parse(source, {DISPLAY_BLOCKS_KEY: regions.display_blocks})
         block_counter = count()
         sentence_counter = count()
         cursor = 0
@@ -174,6 +195,7 @@ class MarkdownDocumentParser(DocumentParser):
                     sentence_counter=sentence_counter,
                     metadata={"level": int(token.tag[1])},
                     container_kinds=tuple(parent.kind for parent in stack),
+                    regions=regions,
                 )
                 _append_block(roots, stack, block)
                 cursor += 3
@@ -189,6 +211,7 @@ class MarkdownDocumentParser(DocumentParser):
                     block_counter=block_counter,
                     sentence_counter=sentence_counter,
                     container_kinds=tuple(parent.kind for parent in stack),
+                    regions=regions,
                 )
                 self._normalize_container(block, stack)
                 _append_block(roots, stack, block)
@@ -254,22 +277,25 @@ class MarkdownDocumentParser(DocumentParser):
         sentence_counter: count[int],
         metadata: dict[str, object] | None = None,
         container_kinds: tuple[BlockKind, ...] = (),
+        regions: SourceRegions | None = None,
     ) -> Block:
         """Build leaf block."""
         block_span = _token_span(open_token, source, line_starts)
         raw_segment = source[block_span.start : block_span.end]
-        buffer = _visible_buffer(raw_segment, block_span.start, inline_token, source, line_starts)
+        inline = paragraph_regions(
+            source, _content_line_spans(source, line_starts, open_token, inline_token)
+        )
+        buffer = _visible_buffer(raw_segment, block_span.start, inline_token, inline, line_starts)
         block_metadata = dict(metadata or {})
         block_kind = kind
 
-        if kind == BlockKind.PARAGRAPH and BlockKind.BLOCK_QUOTE in container_kinds:
-            admonition_match = ADMONITION_PREFIX_RE.match(buffer.text)
-            if admonition_match is not None:
-                block_metadata["admonition_label"] = admonition_match.group("label").lower()
-                buffer = _strip_prefix(buffer, admonition_match.start("title"))
+        if kind == BlockKind.PARAGRAPH and BlockKind.BLOCK_QUOTE in container_kinds and regions:
+            stripped = _strip_callout(buffer, regions, source, block_span.start_line - 1)
+            if stripped is not None:
+                block_metadata["admonition_label"], buffer = stripped
 
         raw_stripped = raw_segment.strip()
-        if kind == BlockKind.PARAGRAPH and _is_display_math(raw_stripped):
+        if kind == BlockKind.PARAGRAPH and _is_whole_formula(inline, buffer):
             block_kind = BlockKind.DISPLAY_MATH
             block_metadata["content"] = raw_stripped
         elif kind == BlockKind.PARAGRAPH:
@@ -359,10 +385,14 @@ def _visible_buffer(
     raw_segment: str,
     segment_start: int,
     inline_token: MarkdownToken,
-    _source: str,
+    regions: tuple[Region, ...],
     line_starts: list[int],
 ) -> VisibleBuffer:
-    """Visible buffer."""
+    """Build the visible text of a block from its markdown-it children, and locate its regions.
+
+    The text comes from markdown-it, whereas the code spans, the formulas and the link destinations
+    come from the inline regions of Merismos, mapped onto the text through the source offsets.
+    """
     children = inline_token.children or []
     if not children:
         source_offsets = tuple(segment_start + index for index in range(len(inline_token.content)))
@@ -372,13 +402,18 @@ def _visible_buffer(
 
     output: list[str] = []
     offsets: list[int | None] = []
-    special_spans: list[InlineSpan] = []
     cursor = 0
     pending_link_close = False
 
     for child in children:
         if child.type == "text":
             found = raw_segment.find(child.content, cursor)
+            aligned = None if found >= 0 else _align_escaped(raw_segment, child.content, cursor)
+            if aligned is not None:
+                output.extend(child.content)
+                offsets.extend(segment_start + position for position in aligned)
+                cursor = aligned[-1] + 1
+                continue
             if found < 0:
                 found = raw_segment.find(child.content)
             if found < 0:
@@ -406,85 +441,148 @@ def _visible_buffer(
                 found = raw_segment.find(raw_text)
             if found < 0:
                 found = cursor
-            start = len(output)
             for index, char in enumerate(raw_text):
                 output.append(char)
                 offsets.append(segment_start + found + index)
             cursor = found + len(raw_text)
-            special_spans.append(
-                InlineSpan(
-                    kind=InlineKind.INLINE_CODE,
-                    start=start,
-                    end=len(output),
-                    span=_span_from_offsets(
-                        segment_start + found,
-                        segment_start + found + len(raw_text),
-                        line_starts,
-                    ),
-                    text=raw_text,
-                )
-            )
             continue
         if child.type == "link_open":
             pending_link_close = True
             continue
         if child.type == "link_close" and pending_link_close:
-            open_paren = raw_segment.find("(", cursor)
-            closing = raw_segment.find(")", open_paren if open_paren >= 0 else cursor)
-            if open_paren >= 0:
-                if closing > open_paren:
-                    target_start = segment_start + open_paren + 1
-                    target_end = segment_start + closing
-                    special_spans.append(
-                        InlineSpan(
-                            kind=InlineKind.LINK_TARGET,
-                            start=len(output),
-                            end=len(output),
-                            span=_span_from_offsets(target_start, target_end, line_starts),
-                            text=raw_segment[open_paren + 1 : closing],
-                        )
-                    )
-            cursor = closing + 1 if closing >= 0 else cursor
+            last = next((offset for offset in reversed(offsets) if offset is not None), None)
+            link = _markdown_link_at(regions, last)
+            if link is not None:
+                cursor = link.range.end - segment_start
             pending_link_close = False
             continue
 
-    buffer = VisibleBuffer(
-        text="".join(output),
-        source_offsets=tuple(offsets),
-        special_spans=tuple(special_spans),
-    )
-    return _inject_math_spans(buffer, line_starts)
-
-
-def _inject_math_spans(buffer: VisibleBuffer, line_starts: list[int]) -> VisibleBuffer:
-    """Inject math spans."""
-    special_spans = list(buffer.special_spans)
-    for match in INLINE_MATH_RE.finditer(buffer.text):
-        if any(
-            span.start <= match.start() < span.end
-            for span in special_spans
-            if span.kind == InlineKind.INLINE_CODE
-        ):
-            continue
-        source_start = buffer.source_offsets[match.start()]
-        source_end = buffer.source_offsets[match.end() - 1]
-        if source_start is None or source_end is None:
-            continue
-        special_spans.append(
-            InlineSpan(
-                kind=InlineKind.INLINE_MATH,
-                start=match.start(),
-                end=match.end(),
-                span=_span_from_offsets(source_start, source_end + 1, line_starts),
-                text=match.group(0),
-            )
-        )
-    special_spans.sort(key=lambda span: span.start)
+    text = "".join(output)
     return VisibleBuffer(
-        text=buffer.text,
-        source_offsets=buffer.source_offsets,
-        special_spans=tuple(special_spans),
+        text=text,
+        source_offsets=tuple(offsets),
+        special_spans=_special_spans(
+            text, tuple(offsets), regions, (raw_segment, segment_start), line_starts
+        ),
     )
+
+
+def _align_escaped(raw_segment: str, content: str, cursor: int) -> list[int] | None:
+    r"""Locate each character of a text child written with backslash escapes in the source.
+
+    markdown-it drops the backslash of an escaped punctuation character, so the text of the child
+    is absent from the source as written. The alignment starts at the first position after the
+    cursor where the child opens, and skips one backslash before each escaped character.
+
+    Examples
+    --------
+    >>> _align_escaped("a $N_{S}\\{0\\}$ b", "$N_{S}{0}$ b", 0)
+    [2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15]
+    """
+    if not content:
+        return None
+    for start in range(cursor, len(raw_segment)):
+        positions: list[int] = []
+        position = start
+        for char in content:
+            if char in _ESCAPABLE and raw_segment.startswith("\\" + char, position):
+                position += 1
+            if position >= len(raw_segment) or raw_segment[position] != char:
+                break
+            positions.append(position)
+            position += 1
+        if len(positions) == len(content):
+            return positions
+    return None
+
+
+#: ASCII punctuation, which a backslash escapes in CommonMark.
+_ESCAPABLE = frozenset(string.punctuation)
+
+
+#: Inline kind of each region of Merismos masked as a whole.
+_MASKED_KINDS = {
+    CODE_KIND: InlineKind.INLINE_CODE,
+    INLINE_MATH_KIND: InlineKind.INLINE_MATH,
+    DISPLAY_MATH_KIND: InlineKind.INLINE_MATH,
+}
+
+
+def _special_spans(
+    text: str,
+    offsets: tuple[int | None, ...],
+    regions: tuple[Region, ...],
+    segment: tuple[str, int],
+    line_starts: list[int],
+) -> tuple[InlineSpan, ...]:
+    """Map the inline regions onto the visible text, through the source offset of each character.
+
+    A code span or a formula covers the characters whose source offsets fall in its range. The
+    destination of a Markdown link, absent from the visible text, becomes an empty span placed
+    after the text of its link.
+    """
+    raw_segment, segment_start = segment
+    spans: list[InlineSpan] = []
+    for region in regions:
+        kind = _MASKED_KINDS.get(region.kind)
+        if kind is not None:
+            inside = [
+                index
+                for index, offset in enumerate(offsets)
+                if offset is not None and region.range.start <= offset < region.range.end
+            ]
+            if inside:
+                start, end = inside[0], inside[-1] + 1
+                spans.append(
+                    InlineSpan(
+                        kind=kind,
+                        start=start,
+                        end=end,
+                        span=_span_from_offsets(region.range.start, region.range.end, line_starts),
+                        text=text[start:end],
+                    )
+                )
+        elif region.kind == DESTINATION_KIND and _is_markdown_link_part(regions, region):
+            before = [
+                index
+                for index, offset in enumerate(offsets)
+                if offset is not None and offset < region.range.start
+            ]
+            position = before[-1] + 1 if before else 0
+            spans.append(
+                InlineSpan(
+                    kind=InlineKind.LINK_TARGET,
+                    start=position,
+                    end=position,
+                    span=_span_from_offsets(region.range.start, region.range.end, line_starts),
+                    text=raw_segment[
+                        region.range.start - segment_start : region.range.end - segment_start
+                    ],
+                )
+            )
+    spans.sort(key=lambda span: span.start)
+    return tuple(spans)
+
+
+def _markdown_link_at(regions: tuple[Region, ...], offset: int | None) -> Region | None:
+    """Return the Markdown link, not an embed, whose range holds a source offset."""
+    if offset is None:
+        return None
+    for region in regions:
+        if (
+            region.kind == LINK_KIND
+            and region.attributes.get("syntax") == "markdown"
+            and not region.attributes.get("embed")
+            and region.range.start <= offset < region.range.end
+        ):
+            return region
+    return None
+
+
+def _is_markdown_link_part(regions: tuple[Region, ...], part: Region) -> bool:
+    """Whether a region belongs to a Markdown link that is not an embed."""
+    link = _markdown_link_at(regions, part.range.start)
+    return link is not None and link.range.contains(part.range)
 
 
 def _inline_nodes_from_buffer(buffer: VisibleBuffer, line_starts: list[int]) -> list[InlineNode]:
@@ -667,10 +765,69 @@ def _container_kind(token: MarkdownToken) -> tuple[BlockKind, dict[str, object]]
     raise ValueError(f"Unsupported container token {token.type}")
 
 
-def _is_display_math(text: str) -> bool:
-    """Is display math."""
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    return len(lines) >= 2 and lines[0] == "$$" and lines[-1] == "$$"
+def _is_whole_formula(regions: tuple[Region, ...], buffer: VisibleBuffer) -> bool:
+    """Whether the visible text of a paragraph lies inside one closed display formula."""
+    formulas = [
+        region for region in regions if region.kind == DISPLAY_MATH_KIND and is_closed(region)
+    ]
+    if len(formulas) != 1:
+        return False
+    formula = formulas[0].range
+    return any(not char.isspace() for char in buffer.text) and all(
+        offset is None or char.isspace() or formula.start <= offset < formula.end
+        for char, offset in zip(buffer.text, buffer.source_offsets)
+    )
+
+
+def _content_line_spans(
+    source: str,
+    line_starts: list[int],
+    open_token: MarkdownToken,
+    inline_token: MarkdownToken,
+) -> list[tuple[int, int]]:
+    """Return the source range of each line of the content of a block, without its prefixes.
+
+    markdown-it gives the content of a block without the prefixes of its containers, one content
+    line per source line, so each content line is located at the end of its source line, or after
+    the markers of a heading.
+    """
+    first = (open_token.map or [0, 1])[0]
+    spans: list[tuple[int, int]] = []
+    for index, content in enumerate(inline_token.content.split("\n")):
+        line_index = first + index
+        stripped = content.strip()
+        if line_index >= len(line_starts) or not stripped:
+            continue
+        start = line_starts[line_index]
+        end = line_starts[line_index + 1] if line_index + 1 < len(line_starts) else len(source)
+        text = source[start:end].rstrip()
+        position = len(text) - len(stripped) if text.endswith(stripped) else text.find(stripped)
+        if position >= 0:
+            spans.append((start + position, start + position + len(stripped)))
+    return spans
+
+
+def _strip_callout(
+    buffer: VisibleBuffer, regions: SourceRegions, source: str, line: int
+) -> tuple[str, VisibleBuffer] | None:
+    """Return the label of the callout opening a paragraph, and the paragraph without its marker.
+
+    Merismos locates the callout and reads its type and its fold sign, so that the marker
+    ``[!type]`` followed by the fold sign is removed from the visible text, with the spaces after it.
+    """
+    first = next((offset for offset in buffer.source_offsets if offset is not None), None)
+    callout = None if first is None else callout_at(regions, first, line, source)
+    if callout is None:
+        return None
+    label = str(callout.attributes["callout"])
+    fold = callout.attributes.get("fold") or ""
+    marker = f"[!{label}]{fold}"
+    lead = len(buffer.text) - len(buffer.text.lstrip())
+    if not buffer.text.startswith(marker, lead):
+        return None
+    end = lead + len(marker)
+    end += len(buffer.text[end:]) - len(buffer.text[end:].lstrip())
+    return label.lower(), _strip_prefix(buffer, end)
 
 
 def _strip_prefix(buffer: VisibleBuffer, character_count: int) -> VisibleBuffer:
@@ -756,17 +913,6 @@ def _line_starts(source: str) -> list[int]:
         if char == "\n":
             starts.append(index + 1)
     return starts
-
-
-def _front_matter_line_range(source: str) -> tuple[int, int] | None:
-    """Front matter line range."""
-    lines = source.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return None
-    for index in range(1, len(lines)):
-        if lines[index].strip() == "---":
-            return 0, index + 1
-    return None
 
 
 def _token_in_line_range(token: MarkdownToken, line_range: tuple[int, int] | None) -> bool:

@@ -1,22 +1,24 @@
 """Projection of the prose strings of a structured source to a Markdown document.
 
 A YAML file, a Python module or a commit message holds prose in its values, comments, docstrings
-and message body. Each string is written as one paragraph of a Markdown projection, separated from
-the next by a blank line, so that two strings on consecutive source lines never merge into one
-sentence. The projection records the source line of each of its lines and the kind of each string.
-The kind of a string fixes the form required of it.
+and message body. Merismos locates the comments, the docstrings, the subject and the body of a
+commit message, and the frontmatter of a Markdown document, each with its map to the source.
+
+Each string is written as one paragraph of a Markdown projection, separated from the next by a
+blank line, so that two strings on consecutive source lines never merge into one sentence. The
+projection records the source line of each of its lines and the kind of each string. The kind of a
+string fixes the form required of it.
 """
 
 from __future__ import annotations
 
-import ast
-import io
 import re
-import tokenize
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Sequence
 
 import yaml
+from merismos import DecodedString, MerismosError, Region, segment
 
 from hermeneia.document.model import FieldKind, FieldString, SourceKind
 
@@ -47,8 +49,6 @@ ENTRY_SECTIONS = frozenset(
         "attributes",
     }
 )
-#: A trailer of a commit message, such as "Co-Authored-By: …".
-TRAILER_RE = re.compile(r"^[A-Z][\w-]*(?:-[\w-]+)*:\s")
 #: A comment holding commented-out code or data rather than prose.
 CODE_COMMENT_RE = re.compile(
     r"^(?:[\w.\[\]\"'-]+\s*[:=(]|[-*]\s+\w+:|[{\[(<]|!|noqa|type:|pragma|pylint:|fmt:)"
@@ -85,22 +85,35 @@ class _Builder:
     fields: list[FieldString] = field(default_factory=list)
 
     def add(
-        self, kind: FieldKind, key: str | None, text_lines: list[str], source_line: int
+        self,
+        kind: FieldKind,
+        key: str | None,
+        text_lines: list[str],
+        source_line: int | Sequence[int],
     ) -> None:
-        """Append one string as a paragraph, after a blank separating line."""
+        """Append one string as a paragraph, after a blank separating line.
+
+        The source line of each line of the string is given, or the first one for a string whose
+        lines follow each other in the source.
+        """
         cleaned = [line.strip() for line in text_lines]
         while cleaned and not cleaned[-1]:
             cleaned.pop()
         if not cleaned or not _is_prose(" ".join(cleaned)):
             return
+        lines = (
+            [source_line + offset for offset in range(len(cleaned))]
+            if isinstance(source_line, int)
+            else list(source_line)
+        )
         if self.lines:
             self.lines.append("")
-            self.line_map.append(source_line)
+            self.line_map.append(lines[0])
         start = len(self.lines) + 1
         for offset, text in enumerate(cleaned):
             self.lines.append(text)
-            self.line_map.append(source_line + offset)
-        self.fields.append(FieldString(kind, key, " ".join(cleaned), start, source_line))
+            self.line_map.append(lines[offset])
+        self.fields.append(FieldString(kind, key, " ".join(cleaned), start, lines[0]))
 
     def build(self) -> Projection:
         """Return the projection."""
@@ -177,14 +190,15 @@ def project_frontmatter(source: str, keys: frozenset[str]) -> Projection:
     >>> [(f.key, f.source_line) for f in project_frontmatter(text, frozenset({"purpose"})).fields]
     [('purpose', 3)]
     """
-    lines = source.splitlines()
-    if not keys or not lines or lines[0].strip() != "---":
+    if not keys:
         return Projection()
-    closing = next((i for i in range(1, len(lines)) if lines[i].strip() in {"---", "..."}), None)
-    if closing is None:
+    frontmatter = segment(source, "markdown").select(["frontmatter"])
+    content = frontmatter[0].content if frontmatter else None
+    if content is None:
         return Projection()
     builder = _Builder()
-    _project_yaml("\n".join(lines[1:closing]), builder, keys=keys, offset=1)
+    offset = source.count("\n", 0, content.start)
+    _project_yaml(source[content.start : content.end], builder, keys=keys, offset=offset)
     return builder.build()
 
 
@@ -212,12 +226,11 @@ def _project_yaml(
     The ``offset`` shifts every line, for a YAML block embedded in a longer file.
     """
     entries: list[tuple[int, FieldKind, str | None, list[str]]] = []
-    lines = source.splitlines() if keys is None else []
+    comments = _yaml_comments(source) if keys is None else {}
     block: list[str] = []
     block_start = 0
-    for number, line in enumerate(lines, start=1):
-        comment = _yaml_comment(line)
-        full_line = comment is not None and line.lstrip().startswith("#")
+    for number in range(1, source.count("\n") + 2 if comments else 1):
+        full_line, comment = comments.get(number, (False, None))
         if block and (not full_line or not comment):
             entries.append((block_start, FieldKind.COMMENT, None, block))
             block = []
@@ -251,26 +264,27 @@ def _project_yaml(
         builder.add(kind, key, text_lines, number + offset)
 
 
-def _yaml_comment(line: str) -> str | None:
-    """Return the text of the comment of a YAML line, outside quoted strings.
+def _yaml_comments(source: str) -> dict[int, tuple[bool, str]]:
+    """Return the comments of a YAML source by line: whether each fills its line, and its text.
+
+    Merismos locates the comments, so that a ``#`` inside a quoted or block scalar opens none. A
+    source that does not parse as YAML holds no comment.
 
     Examples
     --------
-    >>> _yaml_comment("key: 'a # b'  # optional")
-    'optional'
-    >>> _yaml_comment("# Settings of the checkers.")
-    'Settings of the checkers.'
+    >>> _yaml_comments("key: 'a # b'  # optional\\n# Settings of the checkers.\\n")
+    {1: (False, 'optional'), 2: (True, 'Settings of the checkers.')}
     """
-    quote: str | None = None
-    for index, char in enumerate(line):
-        if quote is not None:
-            if char == quote:
-                quote = None
-        elif char in {"'", '"'}:
-            quote = char
-        elif char == "#" and (index == 0 or line[index - 1].isspace()):
-            return line[index + 1 :].strip()
-    return None
+    try:
+        regions = segment(source, "yaml").select(["yaml-comment"])
+    except MerismosError:
+        return {}
+    comments: dict[int, tuple[bool, str]] = {}
+    for region in regions:
+        line_start = source.rfind("\n", 0, region.range.start) + 1
+        full_line = not source[line_start : region.range.start].strip()
+        comments[_line_number(source, region.range.start)] = (full_line, _value(region).strip())
+    return comments
 
 
 def _yaml_scalars(node: yaml.Node, key: str | None):
@@ -286,53 +300,46 @@ def _yaml_scalars(node: yaml.Node, key: str | None):
 
 
 def _project_python(source: str, builder: _Builder) -> None:
-    """Project the docstrings and the comments of a Python module, in source order."""
-    entries: list[tuple[int, FieldKind, list[str]]] = []
+    """Project the docstrings and the comments of a Python module, in source order.
+
+    Merismos extracts each docstring, dedented as ``inspect.cleandoc`` does, and each comment that
+    holds no directive. A module that does not parse holds no string.
+    """
     try:
-        tree = ast.parse(source)
-    except SyntaxError:
-        tree = None
-    if tree is not None:
-        for node in ast.walk(tree):
-            if not isinstance(
-                node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
-            ):
-                continue
-            if not node.body or not isinstance(node.body[0], ast.Expr):
-                continue
-            value = node.body[0].value
-            if isinstance(value, ast.Constant) and isinstance(value.value, str):
-                for line, text_lines in _docstring_paragraphs(value.value, value.lineno):
-                    entries.append((line, FieldKind.DOCSTRING, text_lines))
-    try:
-        tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
-    except (tokenize.TokenError, IndentationError):
-        tokens = []
+        segmentation = segment(source, "python")
+    except MerismosError:
+        return
+    entries: list[tuple[int, FieldKind, list[str], list[int]]] = []
+    for region in segmentation.select(["python-docstring"]):
+        decoded = region.string
+        if decoded is None or not decoded.pieces:
+            continue
+        for lines, text_lines in _docstring_paragraphs(
+            decoded.value, _value_lines(decoded, source)
+        ):
+            entries.append((lines[0], FieldKind.DOCSTRING, text_lines, lines))
     block: list[str] = []
-    block_start = 0
-    previous_line = -2
-    for token in tokens:
-        if token.type != tokenize.COMMENT:
+    block_lines: list[int] = []
+    for region in segmentation.select(["python-comment"]):
+        text = _value(region).lstrip("#:").strip()
+        line = _line_number(source, region.range.start)
+        if CODE_COMMENT_RE.match(text):
             continue
-        text = token.string.lstrip("#:").strip()
-        line = token.start[0]
-        if line == 1 and token.string.startswith("#!") or CODE_COMMENT_RE.match(text):
-            continue
-        if line != previous_line + 1 and block:
-            entries.append((block_start, FieldKind.CODE_COMMENT, block))
-            block = []
-        if not block:
-            block_start = line
+        if block and line != block_lines[-1] + 1:
+            entries.append((block_lines[0], FieldKind.CODE_COMMENT, block, block_lines))
+            block, block_lines = [], []
         block.append(text)
-        previous_line = line
+        block_lines.append(line)
     if block:
-        entries.append((block_start, FieldKind.CODE_COMMENT, block))
-    for line, kind, text_lines in sorted(entries, key=lambda entry: entry[0]):
-        builder.add(kind, None, text_lines, line)
+        entries.append((block_lines[0], FieldKind.CODE_COMMENT, block, block_lines))
+    for _, kind, text_lines, lines in sorted(entries, key=lambda entry: entry[0]):
+        builder.add(kind, None, text_lines, lines)
 
 
-def _docstring_paragraphs(docstring: str, first_line: int) -> list[tuple[int, list[str]]]:
-    """Return the prose paragraphs of a numpydoc docstring, each with its source line.
+def _docstring_paragraphs(
+    docstring: str, source_lines: Sequence[int]
+) -> list[tuple[list[int], list[str]]]:
+    """Return the prose paragraphs of a numpydoc docstring, each with the source line of each line.
 
     Section headers, specification lines of entries, doctest lines and the skipped sections are
     left out, whereas the description of each entry is kept.
@@ -340,21 +347,21 @@ def _docstring_paragraphs(docstring: str, first_line: int) -> list[tuple[int, li
     Examples
     --------
     >>> text = "Read a file.\\n\\nParameters\\n----------\\npath : Path\\n    File to read.\\n"
-    >>> [lines for _, lines in _docstring_paragraphs(text, 1)]
+    >>> [lines for _, lines in _docstring_paragraphs(text, range(1, 7))]
     [['Read a file.'], ['File to read.']]
     """
     lines = docstring.splitlines()
-    paragraphs: list[tuple[int, list[str]]] = []
+    paragraphs: list[tuple[list[int], list[str]]] = []
     current: list[str] = []
-    current_start = 0
+    current_lines: list[int] = []
     section: str | None = None
     index = 0
 
     def flush() -> None:
-        nonlocal current
+        nonlocal current, current_lines
         if current:
-            paragraphs.append((current_start, current))
-        current = []
+            paragraphs.append((current_lines, current))
+        current, current_lines = [], []
 
     while index < len(lines):
         raw = lines[index]
@@ -374,39 +381,66 @@ def _docstring_paragraphs(docstring: str, first_line: int) -> list[tuple[int, li
         if skip:
             flush()
         else:
-            if not current:
-                current_start = first_line + index
             current.append(text)
+            current_lines.append(source_lines[index])
         index += 1
     flush()
     return paragraphs
 
 
 def _project_commit(source: str, builder: _Builder) -> None:
-    """Project the subject and the body paragraphs of a commit message."""
-    lines = source.splitlines()
-    content = [
-        (number, line)
-        for number, line in enumerate(lines, start=1)
-        if not line.startswith("#") and not TRAILER_RE.match(line)
-    ]
-    if not content:
-        return
-    subject_line, subject = next(((n, l) for n, l in content if l.strip()), (0, ""))
-    if subject:
-        builder.add(FieldKind.COMMIT_SUBJECT, None, [subject], subject_line)
-    paragraph: list[str] = []
-    start = 0
-    for number, line in content:
-        if number == subject_line:
-            continue
-        if not line.strip():
+    """Project the subject and the body paragraphs of a commit message.
+
+    Merismos reads the subject and the body as git cleans the message: without its comment lines,
+    before the scissors line, and without its final block of trailers.
+    """
+    segmentation = segment(source, "commit")
+    for kind, region_kind in (
+        (FieldKind.COMMIT_SUBJECT, "commit-subject"),
+        (FieldKind.COMMIT_BODY, "commit-body"),
+    ):
+        for region in segmentation.select([region_kind]):
+            decoded = region.string
+            if decoded is None or not decoded.pieces:
+                continue
+            paragraph: list[str] = []
+            paragraph_lines: list[int] = []
+            value_lines = _value_lines(decoded, source)
+            for text, line in zip(decoded.value.split("\n"), value_lines):
+                if text.strip():
+                    paragraph.append(text)
+                    paragraph_lines.append(line)
+                    continue
+                if paragraph:
+                    builder.add(kind, None, paragraph, paragraph_lines)
+                paragraph, paragraph_lines = [], []
             if paragraph:
-                builder.add(FieldKind.COMMIT_BODY, None, paragraph, start)
-            paragraph = []
-            continue
-        if not paragraph:
-            start = number
-        paragraph.append(line)
-    if paragraph:
-        builder.add(FieldKind.COMMIT_BODY, None, paragraph, start)
+                builder.add(kind, None, paragraph, paragraph_lines)
+
+
+def _value(region: Region) -> str:
+    """Return the decoded string of a region of a structured source."""
+    return "" if region.string is None else region.string.value
+
+
+def _value_lines(decoded: DecodedString, source: str) -> list[int]:
+    """Return the source line of each line of a decoded string.
+
+    Examples
+    --------
+    >>> from merismos import Piece
+    >>> decoded = DecodedString("a\\nb", (Piece(0, 6, 1), Piece(2, 12, 1)))
+    >>> _value_lines(decoded, "x\\ny\\n  a\\n    b")
+    [3, 4]
+    """
+    lines: list[int] = []
+    offset = 0
+    for text in decoded.value.split("\n"):
+        lines.append(_line_number(source, decoded.to_source(offset)))
+        offset += len(text) + 1
+    return lines
+
+
+def _line_number(source: str, offset: int) -> int:
+    """Return the line of a source offset, counted from 1."""
+    return source.count("\n", 0, offset) + 1

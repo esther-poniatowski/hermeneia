@@ -2,7 +2,7 @@
 
 Hermeneia runs a bounded document-local pipeline:
 
-1. Parse markdown into block/inline `Document` IR.
+1. Parse markdown into block/inline `Document` IR. markdown-it parses the blocks, whereas [Merismos](https://github.com/esther-poniatowski/merismos) locates the regions: the frontmatter, the display formulas, the callouts, and the code spans, formulas and link destinations inside a paragraph.
 2. Build source-line structural views (`SourceLine`).
 3. Build sentence projections with offset reconciliation.
 4. Annotate projected text (spaCy or explicit fallback).

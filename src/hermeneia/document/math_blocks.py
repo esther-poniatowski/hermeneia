@@ -1,9 +1,9 @@
-"""Block rule recognizing display math delimited by ``$$`` lines.
+"""Block rule consuming the display formulas located by Merismos.
 
 CommonMark knows no display math, so a ``$$`` line written directly after a line of text continues
-that paragraph. Instead, Obsidian and most Markdown renderers start a display block there. This rule
-gives the parser the same reading: a line opening on ``$$`` interrupts a paragraph and starts a
-block that ends on the next line closing on ``$$``.
+that paragraph. Instead, Obsidian starts a display block there, and Merismos locates the formula as
+Obsidian reads it. This rule gives the block parser the same reading: the lines of a closed formula
+filling whole lines form one block, which interrupts a paragraph.
 """
 
 from __future__ import annotations
@@ -13,15 +13,18 @@ from markdown_it.rules_block import StateBlock
 
 #: Token type pushed for a closed display-math block.
 MATH_BLOCK_TOKEN = "math_block"
-#: Delimiter opening and closing a display-math block.
-DELIMITER = "$$"
+#: Key of the parser environment holding the formulas located by Merismos.
+DISPLAY_BLOCKS_KEY = "display_blocks"
+#: Key of the parser environment caching the line starts of the parsed text.
+LINE_STARTS_KEY = "line_starts"
 
 
 def display_math_rule(state: StateBlock, start_line: int, end_line: int, silent: bool) -> bool:
-    """Consume a display-math block opening on a ``$$`` line.
+    """Consume a display-math block whose opening delimiter starts the content of ``start_line``.
 
-    An unclosed block is left to the paragraph rule, so that the rules reporting an unclosed
-    delimiter still read it from the source lines.
+    The environment of the parser maps the line and the column of each opening delimiter to the
+    last line of its formula. A formula ending past the current container is left to the paragraph
+    rule.
 
     Parameters
     ----------
@@ -39,19 +42,19 @@ def display_math_rule(state: StateBlock, start_line: int, end_line: int, silent:
     bool
         Whether a display-math block opens on ``start_line``.
     """
-    if state.sCount[start_line] - state.blkIndent >= 4:
+    blocks = state.env.get(DISPLAY_BLOCKS_KEY)
+    if not blocks:
         return False
-    first = _line_text(state, start_line)
-    if not first.startswith(DELIMITER):
-        return False
-    closing = _closing_line(state, start_line, end_line, first)
-    if closing is None:
+    position = state.bMarks[start_line] + state.tShift[start_line]
+    column = position - _line_starts(state)[start_line]
+    closing = blocks.get((start_line, column))
+    if closing is None or closing >= end_line:
         return False
     if silent:
         return True
     token = state.push(MATH_BLOCK_TOKEN, "math", 0)
     token.block = True
-    token.markup = DELIMITER
+    token.markup = "$$"
     token.map = [start_line, closing + 1]
     token.content = state.getLines(start_line, closing + 1, state.sCount[start_line], False)
     state.line = closing + 1
@@ -59,7 +62,7 @@ def display_math_rule(state: StateBlock, start_line: int, end_line: int, silent:
 
 
 def enable_display_math(markdown: MarkdownIt) -> MarkdownIt:
-    """Register the display-math rule before the paragraph rule, so that a ``$$`` line interrupts a paragraph.
+    """Register the display-math rule before the paragraph rule, so that a formula interrupts a paragraph.
 
     Parameters
     ----------
@@ -80,24 +83,10 @@ def enable_display_math(markdown: MarkdownIt) -> MarkdownIt:
     return markdown
 
 
-def _line_text(state: StateBlock, line: int) -> str:
-    """Return the text of a line inside the current container, without its indentation."""
-    start = state.bMarks[line] + state.tShift[line]
-    return state.src[start : state.eMarks[line]].strip()
-
-
-def _closing_line(state: StateBlock, start_line: int, end_line: int, first: str) -> int | None:
-    """Return the index of the line closing the block, or None when the block stays open.
-
-    A first line holding both delimiters, ``$$ x $$``, closes the block on itself.
-    """
-    if len(first) > len(DELIMITER) and first.endswith(DELIMITER):
-        return start_line
-    line = start_line + 1
-    while line < end_line:
-        if state.sCount[line] < state.blkIndent:
-            return None
-        if _line_text(state, line).endswith(DELIMITER):
-            return line
-        line += 1
-    return None
+def _line_starts(state: StateBlock) -> list[int]:
+    """Return the offset of each line of the parsed text, computed once per parse."""
+    starts = state.env.get(LINE_STARTS_KEY)
+    if starts is None:
+        starts = [0] + [index + 1 for index, char in enumerate(state.src) if char == "\n"]
+        state.env[LINE_STARTS_KEY] = starts
+    return starts

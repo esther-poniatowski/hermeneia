@@ -372,13 +372,13 @@ If `output` omits both `layer_scores` and `global_score`, score computation is s
 | `exclude_dirs` | list of names | `[]` | Directory names skipped at any depth, such as `_backup` or `_inbox` |
 | `frontmatter_keys` | list of keys | `[]` | Keys of the YAML frontmatter of a Markdown document whose values are linted as prose, such as `purpose` |
 
-A structured source is projected to Markdown before analysis, one paragraph per prose string, and each finding is located on its source line. The prose strings depend on the kind of source:
+A structured source is projected to Markdown before analysis, one paragraph per prose string, and each finding is located on its source line. [Merismos](https://github.com/esther-poniatowski/merismos) locates the comments, the docstrings, and the subject and body of a commit message. A source that does not parse in its format contributes no string. The prose strings depend on the kind of source:
 
 - a YAML file contributes its string values of at least three words and its comments, each block of consecutive comment lines being read as one string;
-- a Python module contributes its docstrings and its comments, without the section headers, the specification lines of entries and the doctests of its docstrings;
-- a commit message contributes its subject and its body paragraphs, without its trailers and its `#` lines.
+- a Python module contributes its docstrings and its comments, without the section headers, the specification lines of entries and the doctests of its docstrings, and without the comments holding a directive, such as `noqa`;
+- a commit message contributes its subject and its body paragraphs, without its final block of trailers and its `#` lines.
 
-The values of the keys listed in `frontmatter_keys` form a structured source of their own, located on their lines of the Markdown document, whose body is analysed as usual.
+The values of the keys listed in `frontmatter_keys` form a structured source of their own, read from the frontmatter that Merismos locates between two `---` lines, located on their lines of the Markdown document, whose body is analysed as usual.
 
 Only the rules of the surface and discourse layers apply to a structured source, since its strings are independent of each other. The rule `structure.field_form` checks each string against the form of its kind. Its option `forms` declares the form of the values of a key: `gloss`, `paragraph` or `label`. A declared form outranks the form read from the construction of the string:
 

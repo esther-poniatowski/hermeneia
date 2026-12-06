@@ -65,6 +65,15 @@ Document intermediate representation, parsing, annotation, and source views.
    :show-inheritance:
 ```
 
+## Regions
+
+```{eval-rst}
+.. automodule:: hermeneia.document.regions
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
 ## Display-math blocks
 
 ```{eval-rst}
