@@ -397,7 +397,7 @@ rules:
 | Field | Type | Default | Control |
 | --- | --- | --- | --- |
 | `terms` | list of terms | `[]` | Terms listed in the configuration |
-| `files` | list of `{path, select}` | `[]` | Files declaring terms: `path` is a glob relative to the root, and `select` a dotted path where `*` matches every key, such as `terms.*.label` |
+| `files` | list of `{path, select}` | `[]` | Files declaring terms: `path` is a glob relative to the root, and `select` a [field-path pattern](https://github.com/esther-poniatowski/anagraphe/blob/main/docs/specification/field-paths.md) of Anagraphe, where `*` names every value of a mapping and `[*]` every item of a sequence, such as `terms.*.label`. A sequence named by the pattern yields its items |
 
 ```yaml
 terminology:

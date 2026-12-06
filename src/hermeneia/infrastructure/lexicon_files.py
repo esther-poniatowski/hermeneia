@@ -11,12 +11,15 @@ from pathlib import Path
 from typing import Any, Iterable
 
 import yaml
+from anagraphe_read import match_nodes, parse_field_path_pattern
 
 from hermeneia.config.schema import TerminologyConfig
 
 
 def load_terms(config: TerminologyConfig, base: Path) -> frozenset[str]:
     """Return the lowercase terms listed in a configuration and in its files.
+
+    The field-path pattern of each file names its terms, as Anagraphe matches it.
 
     Parameters
     ----------
@@ -32,36 +35,20 @@ def load_terms(config: TerminologyConfig, base: Path) -> frozenset[str]:
     """
     terms = {term.lower() for term in config.terms}
     for entry in config.files:
+        pattern = parse_field_path_pattern(entry.select)
         for path in sorted(base.glob(entry.path)):
             data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-            terms.update(str(value).lower() for value in select(data, entry.select.split(".")))
+            for _, node in match_nodes(pattern, data):
+                terms.update(str(value).lower() for value in _values(node))
     return frozenset(term for term in terms if term)
 
 
-def select(data: Any, keys: list[str]) -> Iterable[Any]:
-    """Yield the values reached by a dotted path, where ``*`` matches every key of a mapping.
-
-    A list met along the path is traversed item by item, and a list at the end yields its items.
+def _values(node: Any) -> Iterable[Any]:
+    """Yield the terms held by a node: its items for a sequence, the node itself otherwise.
 
     Examples
     --------
-    >>> sorted(select({"terms": {"a": {"label": "gain"}, "b": {"label": "drive"}}}, ["terms", "*", "label"]))
-    ['drive', 'gain']
-    >>> list(select({"terms": ["finding", "violation"]}, ["terms"]))
-    ['finding', 'violation']
+    >>> list(_values(["finding", "violation"])), list(_values("gain"))
+    (['finding', 'violation'], ['gain'])
     """
-    if isinstance(data, list):
-        for item in data:
-            yield from select(item, keys)
-        return
-    if not keys:
-        yield data
-        return
-    head, rest = keys[0], keys[1:]
-    if not isinstance(data, dict):
-        return
-    if head == "*":
-        for value in data.values():
-            yield from select(value, rest)
-    elif head in data:
-        yield from select(data[head], rest)
+    return node if isinstance(node, list) else (node,)

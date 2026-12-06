@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (field paths)
+
+- **Breaking:** the key `select` of `terminology.files` is a field-path pattern, converted by `anagraphe-read`, and Hermeneia's own converter is deleted. A sequence crossed by the pattern is named by `[*]`, as in `terms[*].label`, instead of being crossed implicitly. A text that is no field-path pattern is rejected when the configuration is loaded.
+
 ### Changed (regions)
 
 Hermeneia takes the regions of its sources from [Merismos](https://github.com/esther-poniatowski/merismos), and its own segmentation is deleted. markdown-it still parses the blocks of a Markdown document.

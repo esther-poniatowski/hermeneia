@@ -9,6 +9,8 @@ dependencies:
   - pydantic             # strict config validation
   - pyyaml                 # YAML file handling
   - types-pyyaml           # type stubs for PyYAML
+  - jsonschema             # validation of schemas, required by anagraphe-read and Elenchos
+  - referencing            # resolution of schema references, required by anagraphe-read and Elenchos
   - spacy=3.8.*            # NLP annotation runtime
   - spacy-model-en_core_web_sm=3.8.0  # pinned English spaCy model
   # Development tools
@@ -37,5 +39,7 @@ dependencies:
       # finds the root and the configuration file
       - hodegos @ git+https://github.com/esther-poniatowski/hodegos.git@a151a28010058fda08a652aea345422037ff0d3c
       # locates the code, the mathematics, the links and the prose strings of a source
-      - merismos @ git+https://github.com/esther-poniatowski/merismos.git@7a0420bacd8ff962e99f2f9fc978463203074dce
+      - merismos @ git+https://github.com/esther-poniatowski/merismos.git@74267731c172676ace9cee9ea224d74d118b1f32
+      # converts field paths and JSON Pointers
+      - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@d83532af6dcfb74a92564611a6abec6ea07c919c#subdirectory=packages/read-python
 variables:
