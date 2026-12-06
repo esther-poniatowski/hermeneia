@@ -107,3 +107,18 @@ def test_a_commit_body_keeps_a_line_shaped_like_a_trailer() -> None:
         (FieldKind.COMMIT_SUBJECT, "Read the regions of the parser", 1),
         (FieldKind.COMMIT_BODY, "Note: the body keeps this line of prose.", 3),
     ]
+
+
+def test_a_yaml_value_is_held_by_the_last_key_of_its_field_path() -> None:
+    source = "aliases: [the gain of the loop]\nterms:\n  - {gloss: the drive of a unit}\n"
+    projection = project(SourceKind.YAML, source)
+    assert [(field.kind, field.key, field.source_line) for field in projection.fields] == [
+        (FieldKind.LABEL, "aliases", 1),
+        (FieldKind.VALUE, "gloss", 3),
+    ]
+
+
+def test_the_lines_of_a_folded_value_map_to_their_source_lines() -> None:
+    source = "note: >\n  a folded value of the note\n\n  holding a second paragraph\n"
+    projection = project(SourceKind.YAML, source)
+    assert projection.line_map == (2, 4)

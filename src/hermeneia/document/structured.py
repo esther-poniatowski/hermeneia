@@ -15,10 +15,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 import yaml
-from merismos import DecodedString, MerismosError, Region, segment
+from anagraphe_read import PointerError, from_pointer
+from merismos import DecodedString, MerismosError, Region, Segmentation, segment
 
 from hermeneia.document.model import FieldKind, FieldString, SourceKind
 
@@ -222,17 +223,23 @@ def _project_yaml(
 ) -> None:
     """Project the comments and the string values of a YAML source, in source order.
 
-    When ``keys`` is given, only the values held by those keys are projected, without comments.
-    The ``offset`` shifts every line, for a YAML block embedded in a longer file.
+    Merismos locates the comments and the string values, each value with the JSON Pointer of its
+    node. When ``keys`` is given, only the values held by those keys are projected, without
+    comments. The ``offset`` shifts every line, for a YAML block embedded in a longer file. A source
+    that does not parse as YAML holds no string.
     """
-    entries: list[tuple[int, FieldKind, str | None, list[str]]] = []
-    comments = _yaml_comments(source) if keys is None else {}
+    try:
+        segmentation = segment(source, "yaml")
+    except MerismosError:
+        return
+    entries: list[tuple[int, FieldKind, str | None, list[str], list[int]]] = []
+    comments = _yaml_comments(source, segmentation) if keys is None else {}
     block: list[str] = []
     block_start = 0
     for number in range(1, source.count("\n") + 2 if comments else 1):
         full_line, comment = comments.get(number, (False, None))
         if block and (not full_line or not comment):
-            entries.append((block_start, FieldKind.COMMENT, None, block))
+            entries.append(_entry(block_start, FieldKind.COMMENT, None, block))
             block = []
         if comment is None or not comment or CODE_COMMENT_RE.match(comment):
             continue
@@ -241,62 +248,81 @@ def _project_yaml(
                 block_start = number
             block.append(comment)
         else:
-            entries.append((number, FieldKind.COMMENT, None, [comment]))
+            entries.append(_entry(number, FieldKind.COMMENT, None, [comment]))
     if block:
-        entries.append((block_start, FieldKind.COMMENT, None, block))
+        entries.append(_entry(block_start, FieldKind.COMMENT, None, block))
+    documents = _documents(source)
+    for region in segmentation.select(["yaml-value"]):
+        decoded = region.string
+        key = _holding_key(region, documents)
+        if decoded is None or not decoded.pieces or (keys is not None and key not in keys):
+            continue
+        kind = FieldKind.LABEL if key in LABEL_KEYS else FieldKind.VALUE
+        if region.attributes.get("style") in {"literal", "folded"}:
+            text_lines, lines = decoded.value.split("\n"), _value_lines(decoded, source)
+        else:
+            text_lines = [decoded.value.replace("\n", " ")]
+            lines = [_line_number(source, region.range.start)]
+        entries.append((lines[0], kind, key, text_lines, lines))
+    for _, kind, key, text_lines, lines in sorted(entries, key=lambda entry: entry[0]):
+        builder.add(kind, key, text_lines, [line + offset for line in lines])
+
+
+def _entry(
+    line: int, kind: FieldKind, key: str | None, text_lines: list[str]
+) -> tuple[int, FieldKind, str | None, list[str], list[int]]:
+    """Return an entry whose lines follow each other in the source from a first line."""
+    return line, kind, key, text_lines, list(range(line, line + len(text_lines)))
+
+
+def _documents(source: str) -> list[Any]:
+    """Return the documents of a YAML source, or none when PyYAML cannot construct them."""
     try:
-        root = yaml.compose(source)
+        return list(yaml.safe_load_all(source))
     except yaml.YAMLError:
-        root = None
-    if root is not None:
-        for key, node in _yaml_scalars(root, None):
-            if keys is not None and key not in keys:
-                continue
-            kind = FieldKind.LABEL if key in LABEL_KEYS else FieldKind.VALUE
-            first = node.start_mark.line + 1
-            if node.style in {"|", ">"}:
-                text_lines = node.value.splitlines()
-                first += 1
-            else:
-                text_lines = [node.value.replace("\n", " ")]
-            entries.append((first, kind, key, text_lines))
-    for number, kind, key, text_lines in sorted(entries, key=lambda entry: entry[0]):
-        builder.add(kind, key, text_lines, number + offset)
+        return []
 
 
-def _yaml_comments(source: str) -> dict[int, tuple[bool, str]]:
-    """Return the comments of a YAML source by line: whether each fills its line, and its text.
+def _holding_key(region: Region, documents: list[Any]) -> str | None:
+    """Return the key holding a value: the last key of its field path, as Anagraphe reads its pointer.
 
-    Merismos locates the comments, so that a ``#`` inside a quoted or block scalar opens none. A
-    source that does not parse as YAML holds no comment.
+    The value of a sequence is held by the key of the sequence. A value whose document is not
+    constructed, or whose pointer crosses a key of another type than a string, has no key.
 
     Examples
     --------
-    >>> _yaml_comments("key: 'a # b'  # optional\\n# Settings of the checkers.\\n")
+    >>> from merismos import Span
+    >>> region = Region("yaml-value", Span(9, 12), attributes={"pointer": "/aliases/0"})
+    >>> _holding_key(region, [{"aliases": ["the gain"]}])
+    'aliases'
+    """
+    index = region.attributes.get("document", 0)
+    if not isinstance(index, int) or not 0 <= index < len(documents):
+        return None
+    try:
+        path = from_pointer(str(region.attributes.get("pointer", "")), documents[index])
+    except PointerError:
+        return None
+    return next((segment for segment in reversed(path) if isinstance(segment, str)), None)
+
+
+def _yaml_comments(source: str, segmentation: Segmentation) -> dict[int, tuple[bool, str]]:
+    """Return the comments of a YAML source by line: whether each fills its line, and its text.
+
+    Merismos locates the comments, so that a ``#`` inside a quoted or block scalar opens none.
+
+    Examples
+    --------
+    >>> text = "key: 'a # b'  # optional\\n# Settings of the checkers.\\n"
+    >>> _yaml_comments(text, segment(text, "yaml"))
     {1: (False, 'optional'), 2: (True, 'Settings of the checkers.')}
     """
-    try:
-        regions = segment(source, "yaml").select(["yaml-comment"])
-    except MerismosError:
-        return {}
     comments: dict[int, tuple[bool, str]] = {}
-    for region in regions:
+    for region in segmentation.select(["yaml-comment"]):
         line_start = source.rfind("\n", 0, region.range.start) + 1
         full_line = not source[line_start : region.range.start].strip()
         comments[_line_number(source, region.range.start)] = (full_line, _value(region).strip())
     return comments
-
-
-def _yaml_scalars(node: yaml.Node, key: str | None):
-    """Yield each string scalar of a YAML tree with the key holding it."""
-    if isinstance(node, yaml.MappingNode):
-        for key_node, value_node in node.value:
-            yield from _yaml_scalars(value_node, str(key_node.value))
-    elif isinstance(node, yaml.SequenceNode):
-        for item in node.value:
-            yield from _yaml_scalars(item, key)
-    elif isinstance(node, yaml.ScalarNode) and node.tag == "tag:yaml.org,2002:str":
-        yield key, node
 
 
 def _project_python(source: str, builder: _Builder) -> None:
