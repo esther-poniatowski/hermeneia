@@ -71,6 +71,24 @@ def test_an_unclosed_formula_stays_in_its_paragraph(language_pack) -> None:
     assert kinds.count(BlockKind.PARAGRAPH) == 2
 
 
+def test_a_table_cell_masks_its_formulas_and_link_destinations(language_pack) -> None:
+    source = "| a | b |\n| --- | --- |\n| a | Let $I$ follow [the bound](note.md#^bound). |\n"
+    document = _parse(language_pack, source)
+    cell = [block for block in document.iter_blocks() if block.kind == BlockKind.TABLE_CELL][-1]
+    assert [s.source_text for s in cell.sentences] == ["Let $I$ follow the bound."]
+    masked = [source[span.start : span.end] for span in document.source_lines[2].excluded_spans]
+    assert masked == ["$I$", "note.md#^bound"]
+
+
+def test_a_table_cell_is_located_after_the_cells_before_it(language_pack) -> None:
+    source = "| a | b | c |\n| --- | --- | --- |\n| $x$ | [[n\\|x]] | x |\n"
+    document = _parse(language_pack, source)
+    cells = [block for block in document.iter_blocks() if block.kind == BlockKind.TABLE_CELL]
+    starts = [node.span.start for cell in cells[3:] for node in cell.inline_nodes]
+    row = source.index("| $x$")
+    assert starts == [row + 2, row + 8, row + 19]
+
+
 def test_a_hash_inside_a_block_scalar_opens_no_comment() -> None:
     projection = project(SourceKind.YAML, "note: |\n  a value holding # inside of its text\n")
     assert [(field.kind, field.text) for field in projection.fields] == [

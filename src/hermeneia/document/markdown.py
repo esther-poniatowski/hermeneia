@@ -1,7 +1,8 @@
 """Markdown-it-backed parser into the Hermeneia document IR.
 
 markdown-it parses the blocks, whereas Merismos locates the regions: the frontmatter, the display
-formulas, the callouts, and the code, mathematics and link destinations inside a paragraph.
+formulas, the callouts, and the code, mathematics and link destinations inside a paragraph, a
+heading or a table cell.
 """
 
 from __future__ import annotations
@@ -111,6 +112,7 @@ class MarkdownDocumentParser(DocumentParser):
         tokens = self._markdown.parse(source, {DISPLAY_BLOCKS_KEY: regions.display_blocks})
         block_counter = count()
         sentence_counter = count()
+        row_cursors: dict[int, int] = {}
         cursor = 0
         roots: list[Block] = []
         stack: list[Block] = []
@@ -179,6 +181,7 @@ class MarkdownDocumentParser(DocumentParser):
                     line_starts=line_starts,
                     block_counter=block_counter,
                     sentence_counter=sentence_counter,
+                    row_cursors=row_cursors,
                 )
                 _append_block(roots, stack, block)
                 cursor += 3
@@ -337,18 +340,34 @@ class MarkdownDocumentParser(DocumentParser):
         line_starts: list[int],
         block_counter: count[int],
         sentence_counter: count[int],
+        row_cursors: dict[int, int],
     ) -> Block:
-        """Build table cell."""
+        """Build a table cell, whose code spans, formulas and link destinations come from Merismos.
+
+        The content of the cell is located on its row after the cells before it, and its inline
+        regions are read as those of a paragraph of one line.
+        """
         row_map = inline_token.map or token.map
         line_index = (row_map or [0, 1])[0]
+        row_start = line_starts[line_index]
         row_text = source.splitlines(keepends=True)[line_index]
-        content = inline_token.content
-        start_column = row_text.find(content)
-        start_offset = line_starts[line_index] + max(0, start_column)
-        buffer = VisibleBuffer(
-            text=content,
-            source_offsets=tuple(start_offset + index for index in range(len(content))),
-            special_spans=(),
+        start_column, end_column = _cell_columns(
+            row_text, inline_token.content, row_cursors.get(line_index, 0)
+        )
+        row_cursors[line_index] = end_column
+        start_offset, end_offset = row_start + start_column, row_start + end_column
+        inline = (
+            paragraph_regions(source, [(start_offset, end_offset)])
+            if end_offset > start_offset
+            else ()
+        )
+        buffer = _visible_buffer(
+            source[start_offset:end_offset],
+            start_offset,
+            inline_token,
+            inline,
+            line_starts,
+            html_breaks=True,
         )
         sentences = _build_sentences(
             BlockKind.TABLE_CELL,
@@ -387,11 +406,14 @@ def _visible_buffer(
     inline_token: MarkdownToken,
     regions: tuple[Region, ...],
     line_starts: list[int],
+    html_breaks: bool = False,
 ) -> VisibleBuffer:
     """Build the visible text of a block from its markdown-it children, and locate its regions.
 
     The text comes from markdown-it, whereas the code spans, the formulas and the link destinations
-    come from the inline regions of Merismos, mapped onto the text through the source offsets.
+    come from the inline regions of Merismos, mapped onto the text through the source offsets. An
+    HTML break such as ``<br>`` stays in the text when ``html_breaks`` holds, so that a table cell
+    splits on it.
     """
     children = inline_token.children or []
     if not children:
@@ -433,6 +455,13 @@ def _visible_buffer(
             output.append(" ")
             offsets.append(None)
             continue
+        if child.type == "html_inline" and html_breaks and HTML_BREAK_RE.fullmatch(child.content):
+            found = raw_segment.find(child.content, cursor)
+            if found >= 0:
+                output.extend(child.content)
+                offsets.extend(segment_start + found + index for index in range(len(child.content)))
+                cursor = found + len(child.content)
+            continue
         if child.type == "code_inline":
             markup = child.markup or "`"
             raw_text = f"{markup}{child.content}{markup}"
@@ -465,6 +494,26 @@ def _visible_buffer(
             text, tuple(offsets), regions, (raw_segment, segment_start), line_starts
         ),
     )
+
+
+def _cell_columns(row_text: str, content: str, cursor: int) -> tuple[int, int]:
+    r"""Return the columns of the first and after the last character of a cell content on its row.
+
+    The search starts at the end of the cells before it. markdown-it drops the backslash of an
+    escaped pipe, so a content absent from the row as written is aligned over its escapes.
+
+    Examples
+    --------
+    >>> _cell_columns("| a | [[n\\|b]] |", "[[n|b]]", 3)
+    (6, 14)
+    """
+    found = row_text.find(content, cursor)
+    if found >= 0:
+        return found, found + len(content)
+    aligned = _align_escaped(row_text, content, cursor)
+    if aligned is not None:
+        return aligned[0], aligned[-1] + 1
+    return cursor, cursor
 
 
 def _align_escaped(raw_segment: str, content: str, cursor: int) -> list[int] | None:
