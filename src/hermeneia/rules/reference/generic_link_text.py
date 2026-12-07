@@ -1,4 +1,8 @@
-"""Generic/procedural link-text checks."""
+"""Generic/procedural link-text checks.
+
+Merismos locates the text of each Markdown link, embeds and wikilinks left out. The rule reads that
+text with its code spans and formulas masked, as every source-pattern rule reads a line.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +10,7 @@ import re
 from typing import Mapping
 
 from hermeneia.document.model import Span
+from hermeneia.document.regions import markdown_link_texts
 from hermeneia.rules.base import (
     Layer,
     RuleEvidence,
@@ -19,7 +24,6 @@ from hermeneia.rules.base import (
 from hermeneia.rules.common import line_text_outside_excluded
 from hermeneia.rules.patterns import normalize_phrases
 
-MARKDOWN_LINK_RE = re.compile(r"(?<!\!)\[(?P<link_text>[^\]\n]+)\]\((?P<link_target>[^)\n]*)\)")
 COMMA_SEPARATOR = ", "
 
 
@@ -140,46 +144,43 @@ class GenericLinkTextRule(SourcePatternRule):
         citation_pattern = _compile_generic_link_text_pattern(reference_labels)
         procedural_pattern = _compile_procedural_link_pattern(procedural_terms)
         violations: list[Violation] = []
-        for line in lines:
-            if any(kind.value == "code_block" for kind in line.container_kinds):
+        by_line = {line.span.start_line: line for line in lines}
+        for region in markdown_link_texts(doc.source):
+            located = _locate(by_line, doc.source, region.range.start, region.range.end)
+            if located is None:
                 continue
-            probe = line_text_outside_excluded(line)
-            for match in MARKDOWN_LINK_RE.finditer(probe):
-                link_text = match.group("link_text").strip()
-                signal, matched = _classify_link_text(
-                    link_text=link_text,
-                    citation_pattern=citation_pattern,
-                    procedural_pattern=procedural_pattern,
+            link_text, span = located
+            link_text = link_text.strip()
+            signal, matched = _classify_link_text(
+                link_text=link_text,
+                citation_pattern=citation_pattern,
+                procedural_pattern=procedural_pattern,
+            )
+            if signal is None:
+                continue
+            violations.append(
+                Violation(
+                    rule_id=self.rule_id,
+                    message=(
+                        "Link text must name a result, object, or property, not a container "
+                        "or procedural placeholder."
+                    ),
+                    span=span,
+                    severity=self.settings.severity,
+                    layer=self.metadata.layer,
+                    evidence=RuleEvidence(
+                        features={
+                            "link_text": link_text,
+                            "signal": signal,
+                            "matched": matched,
+                        }
+                    ),
+                    confidence=0.92 if signal == "procedural_term" else 0.88,
+                    rewrite_tactics=(
+                        "Rewrite the link text to name the actual result or mathematical object.",
+                    ),
                 )
-                if signal is None:
-                    continue
-                violations.append(
-                    Violation(
-                        rule_id=self.rule_id,
-                        message=(
-                            "Link text must name a result, object, or property, not a container "
-                            "or procedural placeholder."
-                        ),
-                        span=_match_span(
-                            line,
-                            match.start("link_text"),
-                            match.end("link_text"),
-                        ),
-                        severity=self.settings.severity,
-                        layer=self.metadata.layer,
-                        evidence=RuleEvidence(
-                            features={
-                                "link_text": link_text,
-                                "signal": signal,
-                                "matched": matched,
-                            }
-                        ),
-                        confidence=0.92 if signal == "procedural_term" else 0.88,
-                        rewrite_tactics=(
-                            "Rewrite the link text to name the actual result or mathematical object.",
-                        ),
-                    )
-                )
+            )
         return violations
 
 
@@ -235,15 +236,31 @@ def _as_string_tuple(raw: object, field: str) -> tuple[str, ...] | None:
     return tuple(raw)
 
 
-def _match_span(line, start: int, end: int) -> Span:
-    """Match span."""
-    return Span(
-        start=line.span.start + start,
-        end=line.span.start + end,
-        start_line=line.span.start_line,
-        start_column=line.span.start_column + start,
-        end_line=line.span.start_line,
-        end_column=line.span.start_column + end,
+def _locate(by_line, source: str, start: int, end: int) -> tuple[str, Span] | None:
+    """Return the masked text of a source range and its span, or None outside the lines read.
+
+    The range may cross lines: the text of each line is masked outside its excluded spans, and a
+    line break reads as a space. A range on a line of a code block is not read.
+    """
+    first = source.count("\n", 0, start) + 1
+    last = source.count("\n", 0, end) + 1
+    pieces = []
+    for number in range(first, last + 1):
+        line = by_line.get(number)
+        if line is None or any(kind.value == "code_block" for kind in line.container_kinds):
+            return None
+        probe = line_text_outside_excluded(line)
+        low = max(start, line.span.start) - line.span.start
+        high = min(end, line.span.start + len(line.text)) - line.span.start
+        pieces.append(probe[low:high])
+    head, tail = by_line[first], by_line[last]
+    return " ".join(pieces), Span(
+        start=start,
+        end=end,
+        start_line=first,
+        start_column=head.span.start_column + start - head.span.start,
+        end_line=last,
+        end_column=tail.span.start_column + end - tail.span.start,
     )
 
 

@@ -632,6 +632,28 @@ def test_surface_generic_link_text_rule_emits_on_procedural_term(
     assert violations[0].evidence.features["signal"] == "procedural_term"
 
 
+def test_surface_generic_link_text_rule_reads_a_text_crossing_a_line(
+    registry, language_pack, research_profile
+) -> None:
+    source = "The bound follows from the [normality\nspecialization](#^note) of the model.\n"
+    document = _parse(language_pack, source)
+    context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
+    rule = registry.instantiate(research_profile.rules["reference.generic_link_text"])
+    (violation,) = rule.check(document, context)
+    assert (violation.span.start_line, violation.span.end_line) == (1, 2)
+    assert source[violation.span.start : violation.span.end] == "normality\nspecialization"
+
+
+def test_surface_generic_link_text_rule_leaves_embeds_and_wikilinks(
+    registry, language_pack, research_profile
+) -> None:
+    source = "![normality specialization](f.png) and [[note|normality specialization]]\n"
+    document = _parse(language_pack, source)
+    context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
+    rule = registry.instantiate(research_profile.rules["reference.generic_link_text"])
+    assert rule.check(document, context) == []
+
+
 def test_surface_generic_link_text_rule_uses_configurable_reference_labels(
     registry, language_pack
 ) -> None:

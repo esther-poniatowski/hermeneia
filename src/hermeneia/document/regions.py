@@ -9,6 +9,7 @@ the inline regions of one paragraph.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Mapping, Sequence
 
 from merismos import Region, Span as RegionSpan, inline_regions, segment
@@ -19,6 +20,7 @@ INLINE_MATH_KIND = "inline-math"
 DISPLAY_MATH_KIND = "display-math"
 LINK_KIND = "link"
 DESTINATION_KIND = "link-destination"
+LINK_TEXT_KIND = "link-text"
 
 
 @dataclass(frozen=True)
@@ -86,6 +88,31 @@ def paragraph_regions(source: str, line_spans: Sequence[tuple[int, int]]) -> tup
     """
     spans = [RegionSpan(start, end) for start, end in line_spans]
     return inline_regions(source, spans).regions
+
+
+@lru_cache(maxsize=16)
+def markdown_link_texts(source: str) -> tuple[Region, ...]:
+    """Return the text regions of the Markdown links of a source, embeds and wikilinks left out.
+
+    The segmentation is kept for the last sources read, since several rules read one document.
+
+    Examples
+    --------
+    >>> source = "See [the bound](a.md), ![a figure](f.png) and [[note|alias]]."
+    >>> [source[r.range.start : r.range.end] for r in markdown_link_texts(source)]
+    ['the bound']
+    """
+    segmentation = segment(source, "markdown")
+    links = segmentation.select([LINK_KIND])
+    texts = []
+    for region in segmentation.select([LINK_TEXT_KIND]):
+        holders = [link for link in links if link.range.contains(region.range)]
+        if not holders:
+            continue
+        link = max(holders, key=lambda holder: holder.range.start)
+        if link.attributes.get("syntax") == "markdown" and not link.attributes.get("embed"):
+            texts.append(region)
+    return tuple(texts)
 
 
 def is_closed(region: Region) -> bool:
