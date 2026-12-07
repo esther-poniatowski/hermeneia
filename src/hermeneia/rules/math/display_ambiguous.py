@@ -1,9 +1,15 @@
-"""Ambiguous display-math delimiter checks."""
+"""Ambiguous display-math delimiter checks.
+
+The delimiters are those of the display formulas located by Merismos: the opening of each formula,
+and the closing of each closed formula. A line holding three delimiters or more joins two formulas.
+A delimiter inside a sentence that no later delimiter closes stays literal, so it is not counted.
+"""
 
 from __future__ import annotations
 
-import re
+from collections import Counter
 
+from hermeneia.document.regions import display_delimiters, display_formulas
 from hermeneia.rules.base import (
     Layer,
     RuleEvidence,
@@ -15,8 +21,6 @@ from hermeneia.rules.base import (
     Violation,
 )
 from hermeneia.rules.common import span_from_lines
-
-DISPLAY_DELIMITER_RE = re.compile(r"(?<!\\)\$\$")
 
 
 class DisplayAmbiguousRule(SourcePatternRule):
@@ -50,12 +54,15 @@ class DisplayAmbiguousRule(SourcePatternRule):
         object
             Resulting value produced by this call.
         """
-        _ = doc, ctx
+        _ = ctx
         violations: list[Violation] = []
+        delimiters_by_line = Counter(
+            doc.source.count("\n", 0, offset) + 1
+            for region in display_formulas(doc.source)
+            for offset in display_delimiters(region)
+        )
         for line in lines:
-            if any(kind.value == "code_block" for kind in line.container_kinds):
-                continue
-            delimiter_count = len(DISPLAY_DELIMITER_RE.findall(line.text))
+            delimiter_count = delimiters_by_line.get(line.span.start_line, 0)
             if delimiter_count < 3:
                 continue
             violations.append(

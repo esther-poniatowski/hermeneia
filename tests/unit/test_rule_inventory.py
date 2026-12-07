@@ -516,7 +516,7 @@ def test_surface_boilerplate_opener_rule_emits(registry, language_pack, research
 
 
 def test_math_display_ambiguous_rule_emits(registry, language_pack, research_profile) -> None:
-    source = "$$ a $$ $$\n"
+    source = "$$ a $$ and $$ b $$\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["math.display_ambiguous"])
@@ -540,6 +540,29 @@ def test_math_display_unclosed_rule_emits_and_closed_display_passes(
         research_profile, language_pack, FeatureStore(closed, closed.indexes)
     )
     assert rule.check(closed, closed_context) == []
+
+
+def test_math_display_rules_read_the_formulas_of_merismos(
+    registry, language_pack, research_profile
+) -> None:
+    unclosed = registry.instantiate(research_profile.rules["math.display_unclosed"])
+    ambiguous = registry.instantiate(research_profile.rules["math.display_ambiguous"])
+
+    def lines(rule, source: str) -> list[int]:
+        document = _parse(language_pack, source)
+        context = RuleContext(
+            research_profile, language_pack, FeatureStore(document, document.indexes)
+        )
+        return [violation.span.start_line for violation in rule.check(document, context)]
+
+    # A delimiter inside a code span opens no formula.
+    assert lines(unclosed, "Write `$$` to open.\n\n$$\na\n$$\n") == []
+    assert lines(ambiguous, "Write `$$` or `$$` around $$a$$.\n") == []
+    # A delimiter inside the frontmatter opens no formula.
+    assert lines(unclosed, "---\nnote: costs $$\n---\nText.\n") == []
+    # A delimiter in a sentence that no later delimiter closes stays literal, as in Obsidian.
+    assert lines(unclosed, "$$ a $$ $$\n") == []
+    assert lines(ambiguous, "$$ a $$ $$\n") == []
 
 
 def test_math_inline_math_rule_emits_on_equation_like_inline(

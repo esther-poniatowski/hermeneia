@@ -1,9 +1,13 @@
-"""Unclosed display-math delimiter checks."""
+"""Unclosed display-math delimiter checks.
+
+The display formulas come from Merismos, which reads a delimiter as Obsidian does. A delimiter that
+no later delimiter closes opens a formula running to the end of its container when it opens a line,
+and stays literal inside a sentence. The rule reports each formula left unclosed.
+"""
 
 from __future__ import annotations
 
-import re
-
+from hermeneia.document.regions import display_formulas, is_closed
 from hermeneia.rules.base import (
     Layer,
     RuleEvidence,
@@ -15,8 +19,6 @@ from hermeneia.rules.base import (
     Violation,
 )
 from hermeneia.rules.common import span_from_lines
-
-DISPLAY_DELIMITER_RE = re.compile(r"(?<!\\)\$\$")
 
 
 class DisplayUnclosedRule(SourcePatternRule):
@@ -50,19 +52,15 @@ class DisplayUnclosedRule(SourcePatternRule):
         object
             Resulting value produced by this call.
         """
-        _ = doc, ctx
+        _ = ctx
         violations: list[Violation] = []
-        open_line = None
-        for line in lines:
-            if any(kind.value == "code_block" for kind in line.container_kinds):
+        by_line = {line.span.start_line: line for line in lines}
+        for region in display_formulas(doc.source):
+            if is_closed(region):
                 continue
-            delimiter_count = len(DISPLAY_DELIMITER_RE.findall(line.text))
-            if delimiter_count % 2 == 1:
-                if open_line is None:
-                    open_line = line
-                else:
-                    open_line = None
-        if open_line is not None:
+            open_line = by_line.get(doc.source.count("\n", 0, region.range.start) + 1)
+            if open_line is None:
+                continue
             violations.append(
                 Violation(
                     rule_id=self.rule_id,

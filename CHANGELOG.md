@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Hermeneia takes the regions of its sources from [Merismos](https://github.com/esther-poniatowski/merismos), and its own segmentation is deleted. markdown-it still parses the blocks of a Markdown document.
 
+- **Breaking:** the rules `math.display_unclosed` and `math.display_ambiguous` read the display formulas of Merismos, and their own pattern of a delimiter is deleted. A `$$` inside a code span, a code block or the frontmatter is no longer counted. A `$$` inside a sentence that no later `$$` closes, which Obsidian shows as text, opens no formula, so neither rule reports it. `math.display_unclosed` reports each unclosed formula on its opening line, and `math.display_ambiguous` counts the delimiters of the located formulas on each line.
 - The rule `reference.generic_link_text` reads the text of each Markdown link from the regions of Merismos, and its own pattern of a link is deleted. A link text crossing a line break is now read, a link written in the frontmatter is no longer read, and an embed and a wikilink stay unread.
 - **Breaking:** the code spans, the formulas and the link destinations of a paragraph or a heading come from the inline regions of Merismos. A `$` followed by a space opens no formula, and the destination of a link no longer includes its title.
 - **Breaking:** a callout opens an admonition whatever the case of its type, such as `[!note]`, and its fold sign leaves the title.

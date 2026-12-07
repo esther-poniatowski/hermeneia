@@ -1,9 +1,9 @@
 """Regions of a Markdown source, taken from Merismos.
 
 Merismos segments a source into typed regions, and markdown-it parses its blocks into the document
-model. This module answers the questions that the block parser asks about the regions: the lines
-of the frontmatter, the display formulas filling whole lines, the callout opening a quotation, and
-the inline regions of one paragraph.
+model. This module answers the questions that the block parser and the rules ask about the
+regions: the lines of the frontmatter, the display formulas and their delimiters, the callout
+opening a quotation, the inline regions of one paragraph, and the text of each link.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Mapping, Sequence
 
-from merismos import Region, Span as RegionSpan, inline_regions, segment
+from merismos import Region, Segmentation, Span as RegionSpan, inline_regions, segment
 
 #: Kinds of the inline regions masked out of the prose of a sentence.
 CODE_KIND = "inline-code"
@@ -56,7 +56,7 @@ def source_regions(source: str) -> SourceRegions:
     >>> regions.frontmatter_lines, dict(regions.display_blocks)
     ((0, 3), {(5, 0): 7})
     """
-    segmentation = segment(source, "markdown")
+    segmentation = _segmentation(source)
     frontmatter_lines = None
     display_blocks: dict[tuple[int, int], int] = {}
     for region in segmentation.select(["frontmatter"]):
@@ -91,10 +91,47 @@ def paragraph_regions(source: str, line_spans: Sequence[tuple[int, int]]) -> tup
 
 
 @lru_cache(maxsize=16)
+def _segmentation(source: str) -> Segmentation:
+    """Return the segmentation of a Markdown source, kept for the last sources read.
+
+    Several rules read the regions of one document, so the source is segmented once.
+    """
+    return segment(source, "markdown")
+
+
+def display_formulas(source: str) -> tuple[Region, ...]:
+    """Return the display formulas of a source, closed or not, in source order.
+
+    Merismos reads a display delimiter as Obsidian does. A delimiter that no later delimiter closes
+    opens a formula running to the end of its container when it opens a line, and stays literal
+    inside a sentence.
+
+    Examples
+    --------
+    >>> [is_closed(region) for region in display_formulas("$$x$$ and\\n\\n$$\\ny\\n")]
+    [True, False]
+    """
+    return _segmentation(source).select([DISPLAY_MATH_KIND])
+
+
+def display_delimiters(region: Region) -> tuple[int, ...]:
+    """Return the source offset of each delimiter of a display formula, opening first.
+
+    A closed formula has an opening and a closing delimiter, and an unclosed formula its opening
+    delimiter only.
+
+    Examples
+    --------
+    >>> [display_delimiters(region) for region in display_formulas("$$x$$ $$y$$")]
+    [(0, 3), (6, 9)]
+    """
+    if is_closed(region) and region.content is not None:
+        return (region.range.start, region.content.end)
+    return (region.range.start,)
+
+
 def markdown_link_texts(source: str) -> tuple[Region, ...]:
     """Return the text regions of the Markdown links of a source, embeds and wikilinks left out.
-
-    The segmentation is kept for the last sources read, since several rules read one document.
 
     Examples
     --------
@@ -102,7 +139,7 @@ def markdown_link_texts(source: str) -> tuple[Region, ...]:
     >>> [source[r.range.start : r.range.end] for r in markdown_link_texts(source)]
     ['the bound']
     """
-    segmentation = segment(source, "markdown")
+    segmentation = _segmentation(source)
     links = segmentation.select([LINK_KIND])
     texts = []
     for region in segmentation.select([LINK_TEXT_KIND]):
