@@ -621,6 +621,26 @@ def test_surface_see_link_rule_emits(registry, language_pack, research_profile) 
     assert violations[0].rule_id == "reference.see_link"
 
 
+def test_surface_see_link_rule_reads_the_links_of_merismos(
+    registry, language_pack, research_profile
+) -> None:
+    rule = registry.instantiate(research_profile.rules["reference.see_link"])
+
+    def phrases(source: str) -> list[str]:
+        document = _parse(language_pack, source)
+        context = RuleContext(
+            research_profile, language_pack, FeatureStore(document, document.indexes)
+        )
+        return [
+            violation.evidence.features["phrase"] for violation in rule.check(document, context)
+        ]
+
+    # Each link led by "see" is reported, a wikilink included.
+    assert phrases("See [the bound](a.md), and see: [[note]].\n") == ["see [", "see: ["]
+    # A bracket opening no link, a footnote and an embed are not links.
+    assert phrases("See [the bound] below, see [^1] and see ![a figure](f.png).\n") == []
+
+
 def test_surface_generic_link_text_rule_emits(registry, language_pack, research_profile) -> None:
     source = "[Lemma (Boundary bound)](#^lemma-two)\n"
     document = _parse(language_pack, source)

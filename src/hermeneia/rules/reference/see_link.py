@@ -1,10 +1,15 @@
-"""See-link scaffolding checks."""
+"""See-link scaffolding checks.
+
+The links come from Merismos: a Markdown link or a wikilink, an embed left out. The rule reports
+the word "see", with an optional colon, ending the text of a line before a link.
+"""
 
 from __future__ import annotations
 
 import re
 
 from hermeneia.document.model import Span
+from hermeneia.document.regions import source_links
 from hermeneia.rules.base import (
     Layer,
     RuleEvidence,
@@ -17,7 +22,7 @@ from hermeneia.rules.base import (
 )
 from hermeneia.rules.common import line_text_outside_excluded
 
-SEE_LINK_RE = re.compile(r"\bsee\b\s*:?\s*\[", re.IGNORECASE)
+SEE_LEAD_RE = re.compile(r"\bsee\b\s*:?\s*$", re.IGNORECASE)
 
 
 class SeeLinkRule(SourcePatternRule):
@@ -51,16 +56,20 @@ class SeeLinkRule(SourcePatternRule):
         object
             Resulting value produced by this call.
         """
-        _ = doc, ctx
+        _ = ctx
         violations: list[Violation] = []
-        for line in lines:
-            if any(kind.value in {"code_block", "display_math"} for kind in line.container_kinds):
+        by_line = {line.span.start_line: line for line in lines}
+        for link in source_links(doc.source):
+            line = by_line.get(doc.source.count("\n", 0, link.range.start) + 1)
+            if line is None or any(
+                kind.value in {"code_block", "display_math"} for kind in line.container_kinds
+            ):
                 continue
-            probe = line_text_outside_excluded(line)
-            match = SEE_LINK_RE.search(probe)
+            column = link.range.start - line.span.start
+            match = SEE_LEAD_RE.search(line_text_outside_excluded(line)[:column])
             if match is None:
                 continue
-            phrase = match.group(0)
+            phrase = line.text[match.start() : column + 1]
             violations.append(
                 Violation(
                     rule_id=self.rule_id,
@@ -68,7 +77,7 @@ class SeeLinkRule(SourcePatternRule):
                         "Avoid 'See [link]' scaffolding; integrate the reference into the "
                         "sentence with descriptive anchor text."
                     ),
-                    span=_match_span(line, match.start(), match.end()),
+                    span=_match_span(line, match.start(), column + 1),
                     severity=self.settings.severity,
                     layer=self.metadata.layer,
                     evidence=RuleEvidence(features={"phrase": phrase.lower()}),

@@ -3,7 +3,7 @@
 Merismos segments a source into typed regions, and markdown-it parses its blocks into the document
 model. This module answers the questions that the block parser and the rules ask about the
 regions: the lines of the frontmatter, the display formulas and their delimiters, the callout
-opening a quotation, the inline regions of one paragraph, and the text of each link.
+opening a quotation, the inline regions of one paragraph, the links, and the text of each link.
 """
 
 from __future__ import annotations
@@ -128,6 +128,22 @@ def display_delimiters(region: Region) -> tuple[int, ...]:
     if is_closed(region) and region.content is not None:
         return (region.range.start, region.content.end)
     return (region.range.start,)
+
+
+def source_links(source: str) -> tuple[Region, ...]:
+    """Return the links of a source, Markdown links and wikilinks, embeds left out.
+
+    Examples
+    --------
+    >>> source = "See [the bound](a.md), ![a figure](f.png) and [[note|alias]]."
+    >>> [source[r.range.start : r.range.end] for r in source_links(source)]
+    ['[the bound](a.md)', '[[note|alias]]']
+    """
+    return tuple(
+        link
+        for link in _segmentation(source).select([LINK_KIND])
+        if not link.attributes.get("embed")
+    )
 
 
 def markdown_link_texts(source: str) -> tuple[Region, ...]:
