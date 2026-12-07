@@ -598,16 +598,6 @@ def test_surface_see_link_rule_emits(registry, language_pack, research_profile) 
     assert violations[0].rule_id == "reference.see_link"
 
 
-def test_surface_raw_anchor_rule_emits(registry, language_pack, research_profile) -> None:
-    source = "Use ^lemma-two for the cross-reference.\n"
-    document = _parse(language_pack, source)
-    context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
-    rule = registry.instantiate(research_profile.rules["reference.raw_anchor"])
-    violations = rule.check(document, context)
-    assert len(violations) == 1
-    assert violations[0].rule_id == "reference.raw_anchor"
-
-
 def test_surface_generic_link_text_rule_emits(registry, language_pack, research_profile) -> None:
     source = "[Lemma (Boundary bound)](#^lemma-two)\n"
     document = _parse(language_pack, source)

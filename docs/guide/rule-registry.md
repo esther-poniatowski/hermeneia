@@ -66,7 +66,6 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `reference.citation_as_agent` | Citation-as-agent ban | Citations should support claims, not act as grammatical subjects or containers (style matching is configurable: key/year, numeric, author-year, or custom regex). | "[bernardi2020] shows ..." / "from [bernardi2020]" | "The decoder transfers across contexts [bernardi2020]." |
 | `reference.citation_tail_parenthetical` | Tail citation placement | Citation tags should appear at the end of the supported statement (style matching is configurable). | "In [bernardi2020], transfer appears." | "Transfer appears across contexts [bernardi2020]." |
 | `reference.see_link` | "See [link]" scaffolding control | Standalone "See" link lead-ins add indirection and weak rhetorical integration. | "See [Lemma 2](#^lemma-two)." | "Lemma 2 gives the bound [link]." |
-| `reference.raw_anchor` | Raw-anchor token ban | Raw `^anchor` tokens in prose are implementation artifacts, not reader-facing references. | "Use ^lemma-two for details." | "Use [Lemma 2](#^lemma-two) for details." |
 | `reference.generic_link_text` | Generic/procedural link text control | Label-only links and procedural/container labels hide what the link contributes. | `[Lemma (Bound)](#^lemma-two)` / `[normality specialization](...)` | `[Boundary bound in Lemma 2](#^lemma-two)` / `[normal overlaps yield independent mode contributions](...)` |
 | `syntax.missing_relative_pronoun` | Relative pronoun required | When a noun is followed directly by the subject of its relative clause, that subject is first parsed as a new constituent. | "the tests an answer must pass" | "the tests that an answer must pass" |
 | `syntax.object_relative` | Object relative control | An object relative holds two noun phrases and an open dependency until its verb arrives. | "the specifications that each layer fixes" | "the specifications of each layer" |
@@ -159,3 +158,4 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 - Most language-sensitive pattern inventories are provided by the active language pack.
 - See [Configuration](configuration.md) for activation and override semantics.
 - A link whose fragment names a heading instead of a block anchor is reported by [Anagraphe](https://github.com/esther-poniatowski/anagraphe/blob/main/docs/guide/references.md) as `heading-fragment`, which owns the checks of link targets.
+- A block anchor token `^name` written in the prose in place of a link is reported by Anagraphe as `raw-anchor`.

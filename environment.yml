@@ -44,5 +44,5 @@ dependencies:
       # The tests check each findings log with the interface elenchos.profile, without the extra
       # validate.
       - elenchos @ git+https://github.com/esther-poniatowski/elenchos.git@3f9fad9f820a208cc9db595612c3757f8aaf586a
-      - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@d83532af6dcfb74a92564611a6abec6ea07c919c#subdirectory=packages/read-python
+      - anagraphe-read @ git+https://github.com/esther-poniatowski/anagraphe.git@3fa49104ab4cf04f1d8720c3a44da133ce5ccd28#subdirectory=packages/read-python
 variables:

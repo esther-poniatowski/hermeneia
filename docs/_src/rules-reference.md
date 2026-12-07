@@ -75,14 +75,6 @@ Reference-layer rules covering citations, cross-references, link text, and ancho
    :show-inheritance:
 ```
 
-## Raw anchor
-
-```{eval-rst}
-.. automodule:: hermeneia.rules.reference.raw_anchor
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
 
 ## See-link
 

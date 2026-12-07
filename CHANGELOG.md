@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Removed (link targets)
 
+- **Breaking:** the rule `reference.raw_anchor` is deleted, and leaves the four profiles. [Anagraphe](https://github.com/esther-poniatowski/anagraphe) now reports a block anchor token `^name` written in the prose as `raw-anchor`, for every anchor name. A configuration naming the rule is rejected as naming an unknown rule.
 - **Breaking:** the rule `reference.heading_link` is deleted, and leaves the four profiles. [Anagraphe](https://github.com/esther-poniatowski/anagraphe) reports a fragment naming a heading as `heading-fragment`, for every link syntax and every fragment without a caret. A configuration naming the rule is rejected as naming an unknown rule.
 
 ### Changed (findings log)
