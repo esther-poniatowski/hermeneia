@@ -668,19 +668,19 @@ def test_surface_generic_link_text_rule_emits_on_procedural_term(
 def test_surface_generic_link_text_rule_reads_a_text_crossing_a_line(
     registry, language_pack, research_profile
 ) -> None:
-    source = "The bound follows from the [normality\nspecialization](#^note) of the model.\n"
+    source = "The bound follows from the [cache\nspecialization](#^note) of the model.\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.generic_link_text"])
     (violation,) = rule.check(document, context)
     assert (violation.span.start_line, violation.span.end_line) == (1, 2)
-    assert source[violation.span.start : violation.span.end] == "normality\nspecialization"
+    assert source[violation.span.start : violation.span.end] == "cache\nspecialization"
 
 
 def test_surface_generic_link_text_rule_leaves_embeds_and_wikilinks(
     registry, language_pack, research_profile
 ) -> None:
-    source = "![normality specialization](f.png) and [[note|normality specialization]]\n"
+    source = "![cache specialization](f.png) and [[note|cache specialization]]\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.generic_link_text"])
@@ -1219,7 +1219,7 @@ def test_audience_imprecise_quantifier_without_citation_rule_emits(
 def test_reference_citation_as_agent_rule_emits_on_subject_citation(
     registry, language_pack, research_profile
 ) -> None:
-    source = "[bernardi2020] shows that the decoder transfers.\n"
+    source = "[author2020] shows that the decoder transfers.\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_as_agent"])
@@ -1233,7 +1233,7 @@ def test_reference_citation_as_agent_rule_emits_on_subject_citation(
 def test_reference_citation_as_agent_rule_emits_on_preposition_object(
     registry, language_pack, research_profile
 ) -> None:
-    source = "The proof follows from [bernardi2020].\n"
+    source = "The proof follows from [author2020].\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_as_agent"])
@@ -1276,7 +1276,7 @@ def test_reference_citation_as_agent_rule_supports_numeric_bracket_style(
 def test_reference_citation_tail_parenthetical_rule_emits_on_mid_sentence_citation(
     registry, language_pack, research_profile
 ) -> None:
-    source = "In [bernardi2020], the decoder transfers across contexts.\n"
+    source = "In [author2020], the decoder transfers across contexts.\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_tail_parenthetical"])
@@ -1288,7 +1288,7 @@ def test_reference_citation_tail_parenthetical_rule_emits_on_mid_sentence_citati
 def test_reference_citation_tail_parenthetical_rule_accepts_tail_citation(
     registry, language_pack, research_profile
 ) -> None:
-    source = "The decoder transfers across contexts [bernardi2020].\n"
+    source = "The decoder transfers across contexts [author2020].\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_tail_parenthetical"])
@@ -1376,7 +1376,7 @@ def test_vocabulary_filler_noun_scaffolding_rule_emits(
 def test_vocabulary_cardinality_framing_rule_emits(
     registry, language_pack, research_profile
 ) -> None:
-    source = "Three levels organize the observable taxonomy.\n"
+    source = "Three levels organize the item taxonomy.\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["vocabulary.cardinality_framing"])
@@ -1451,8 +1451,8 @@ def test_passive_voice_rule_allows_topic_preserving_passive(
     registry, language_pack, research_profile
 ) -> None:
     source = (
-        "The linear decoder captures transfer across tasks.\n"
-        "This transfer is captured by a linear decoder under perturbation.\n"
+        "The cache holds the index of every file across runs.\n"
+        "This index is held by the cache of the reader across runs.\n"
     )
     document = _annotate(language_pack, research_profile, _parse(language_pack, source))
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))

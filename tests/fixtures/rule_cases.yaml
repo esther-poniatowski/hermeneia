@@ -3,16 +3,16 @@
 
 syntax.missing_relative_pronoun:
   fires:
-    - "The tests an answer must pass are listed."
-    - "The variants it accounts for are rare."
+    - "The checks a file must pass are listed."
+    - "The cases it stands for are rare."
   passes:
-    - "The tests that an answer must pass are listed."
-    - "The tests passed by every answer are listed."
+    - "The checks that a file must pass are listed."
+    - "The checks passed by every file are listed."
 
 syntax.object_relative:
   fires:
-    - "The tests that an answer must pass are listed."
-    - "A kind that no case can hold is listed."
+    - "The checks that a file must pass are listed."
+    - "A key that no file can hold is listed."
   passes:
     - "The rule that fixes the key is stated once."
     - "The symbols already declared are typed."
@@ -26,39 +26,39 @@ syntax.relative_tail_claim:
 
 syntax.condition_in_subject:
   fires:
-    - "A kind that no case can hold is listed with its reason."
-    - "A label that each reader applies differently does not qualify."
+    - "A key that no file can hold is listed with its reason."
+    - "A name that each tool spells differently does not qualify."
   passes:
-    - "When no case can hold a kind, the registry lists the kind."
-    - "The label that each reader applies is recorded."
+    - "When no file can hold a key, the index lists the key."
+    - "The name that each tool spells is recorded."
 
 reference.free_relative:
   fires:
-    - "What a candidate proposes is a system."
-    - "The duplicate restated what the value sets already carried."
-    - "The operator set was the one list written twice."
+    - "What a parser returns is a tree."
+    - "The copy restated what the index already held."
+    - "The key list was the one list written twice."
   passes:
     - "The checker records what changed in the last run."
     - "What does the checker report?"
     - "On the one hand, the bound holds."
-    - "A candidate proposes a system."
+    - "A parser returns a tree."
     - "The key `what` stays quoted as code."
 
 syntax.counterfactual_detour:
   fires:
-    - "A parallel vocabulary would have had to draw its own distinctions."
-    - "Had these declarations been deleted, the content was lost."
+    - "A second index would have had to store its own keys."
+    - "Had these entries been deleted, the content was lost."
   passes:
-    - "The declarations keep the typed content on record."
+    - "The entries keep the content on disk."
     - "Would the bound have held without the assumption?"
 
 linkage.adverbial_position:
   fires:
-    - "A researcher writing a law therefore names the declared quantities."
-    - "A reader can then find every declaration in one table."
+    - "A user writing a query therefore names the declared fields."
+    - "A user can then find every entry in one table."
   passes:
-    - "Therefore, a researcher names the declared quantities."
-    - "If the sequence converges, then the bound holds."
+    - "Therefore, a user names the declared fields."
+    - "If the list is sorted, then the search halts."
     - "The checker uses a table instead of a list."
     - "The bound holds; however, the constant grows."
     - "| Key | Words |\n| --- | --- |\n| connector | a sentence opening on `therefore` or `hence` |\n"
@@ -66,9 +66,9 @@ linkage.adverbial_position:
 
 vocabulary.aphorism:
   fires:
-    - "A proposed answer is a model, and a model is a system."
+    - "A parser is a function, and a function is a map."
   passes:
-    - "A candidate answer proposes a model of the target system."
+    - "A parser maps a text to a tree."
 
 linkage.indefinite_opening:
   fires:
@@ -106,4 +106,4 @@ vocabulary.vague_phrasing:
   fires:
     - "The gain varies in different ways."
   passes:
-    - "The gain decreases with the variance."
+    - "The rate decreases with the load."
