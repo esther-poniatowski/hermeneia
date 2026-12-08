@@ -525,7 +525,7 @@ def _align_escaped(raw_segment: str, content: str, cursor: int) -> list[int] | N
 
     Examples
     --------
-    >>> _align_escaped("a $N_{S}\\{0\\}$ b", "$N_{S}{0}$ b", 0)
+    >>> _align_escaped("a $M_{K}\\{0\\}$ b", "$M_{K}{0}$ b", 0)
     [2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15]
     """
     if not content:

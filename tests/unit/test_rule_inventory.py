@@ -1219,7 +1219,7 @@ def test_audience_imprecise_quantifier_without_citation_rule_emits(
 def test_reference_citation_as_agent_rule_emits_on_subject_citation(
     registry, language_pack, research_profile
 ) -> None:
-    source = "[author2020] shows that the decoder transfers.\n"
+    source = "[author2020] shows that the parser halts.\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_as_agent"])
@@ -1262,7 +1262,7 @@ def test_reference_citation_as_agent_rule_supports_numeric_bracket_style(
         ),
         language_pack,
     )
-    source = "[12] shows that the decoder transfers.\n"
+    source = "[12] shows that the parser halts.\n"
     document = _parse(language_pack, source)
     context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["reference.citation_as_agent"])
@@ -1276,7 +1276,7 @@ def test_reference_citation_as_agent_rule_supports_numeric_bracket_style(
 def test_reference_citation_tail_parenthetical_rule_emits_on_mid_sentence_citation(
     registry, language_pack, research_profile
 ) -> None:
-    source = "In [author2020], the decoder transfers across contexts.\n"
+    source = "In [author2020], the parser halts on every input.\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_tail_parenthetical"])
@@ -1288,7 +1288,7 @@ def test_reference_citation_tail_parenthetical_rule_emits_on_mid_sentence_citati
 def test_reference_citation_tail_parenthetical_rule_accepts_tail_citation(
     registry, language_pack, research_profile
 ) -> None:
-    source = "The decoder transfers across contexts [author2020].\n"
+    source = "The parser halts on every input [author2020].\n"
     document = _parse(language_pack, source)
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(research_profile.rules["reference.citation_tail_parenthetical"])
@@ -1314,7 +1314,7 @@ def test_reference_citation_tail_parenthetical_rule_supports_author_year_parenth
         ),
         language_pack,
     )
-    source = "In (Smith, 2020), the decoder transfers across contexts.\n"
+    source = "In (Smith, 2020), the parser halts on every input.\n"
     document = _parse(language_pack, source)
     context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["reference.citation_tail_parenthetical"])
@@ -1341,7 +1341,7 @@ def test_reference_citation_tail_parenthetical_rule_accepts_tail_author_year_par
         ),
         language_pack,
     )
-    source = "The decoder transfers across contexts (Smith, 2020).\n"
+    source = "The parser halts on every input (Smith, 2020).\n"
     document = _parse(language_pack, source)
     context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["reference.citation_tail_parenthetical"])
