@@ -33,12 +33,12 @@ def test_a_dollar_before_a_space_opens_no_formula(language_pack) -> None:
 
 
 def test_a_formula_after_escapes_keeps_its_source_offsets(language_pack) -> None:
-    source = "Arrays of $N_{S}\\{0,1\\}$ bits hold $x$ values.\n"
+    source = "Tables of $M_{K}\\{0,1\\}$ cells hold $x$ values.\n"
     document = _parse(language_pack, source)
     nodes = _nodes(document, InlineKind.INLINE_MATH)
     last = source.index("$x$")
     assert [(node.span.start, node.span.end) for node in nodes] == [(10, 24), (last, last + 3)]
-    assert [node.text for node in nodes] == ["$N_{S}{0,1}$", "$x$"]
+    assert [node.text for node in nodes] == ["$M_{K}{0,1}$", "$x$"]
 
 
 def test_a_link_destination_is_located_without_its_title(language_pack) -> None:

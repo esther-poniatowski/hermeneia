@@ -105,13 +105,11 @@ def test_frontmatter_keys_are_linted_on_their_lines(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     note = tmp_path / "note.md"
-    note.write_text(
-        '---\npurpose: "fixes the rules of the vault."\n---\n# Note\n', encoding="utf-8"
-    )
+    note.write_text('---\nsummary: "lists the options of a run."\n---\n# Note\n', encoding="utf-8")
     assert "structure.field_form" not in _lint(str(note), "--rule", "structure.field_form")
     (tmp_path / "hermeneia.yml").write_text(
-        "inputs:\n  frontmatter_keys: [purpose]\n"
-        "rules:\n  overrides:\n    structure.field_form: {options: {forms: {purpose: gloss}}}\n",
+        "inputs:\n  frontmatter_keys: [summary]\n"
+        "rules:\n  overrides:\n    structure.field_form: {options: {forms: {summary: gloss}}}\n",
         encoding="utf-8",
     )
     result = CliRunner().invoke(

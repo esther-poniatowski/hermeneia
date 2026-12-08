@@ -19,7 +19,7 @@ from hermeneia.document.structured import project
 from hermeneia.rules.base import RuleContext
 
 YAML = """\
-# settings of the checkers; one block
+# options of the run; one block
 # continued on a second line
 skip:
   code:
@@ -30,9 +30,9 @@ skip:
   links:
     gloss: the target of a link, whose text stays scanned
 template:
-  holds: EXPRESSION OVER DECLARED SYMBOLS
+  holds: NAME OF THE ITEM
 rationale: "The checker reads the value. It reports a mismatch."
-name: the link checker.
+name: the item reader.
 """
 
 PYTHON = '''\
@@ -158,10 +158,10 @@ def test_paragraph_rules_leave_structured_sources_alone(
 
 NOTE = """\
 ---
-role: note
-purpose: "fixes the settings read by the checkers."
-contribution:
-  - the gain decays as the variance grows
+x: 1
+summary: "lists the options of a run."
+points:
+  - the rate falls as the load grows
   - The bound holds for every gain
 title: Not projected
 ---
@@ -172,11 +172,11 @@ title: Not projected
 def test_frontmatter_projection_keeps_the_selected_keys_on_their_lines() -> None:
     from hermeneia.document.structured import project_frontmatter
 
-    fields = project_frontmatter(NOTE, frozenset({"purpose", "contribution"})).fields
+    fields = project_frontmatter(NOTE, frozenset({"summary", "points"})).fields
     assert [(item.key, item.source_line) for item in fields] == [
-        ("purpose", 3),
-        ("contribution", 5),
-        ("contribution", 6),
+        ("summary", 3),
+        ("points", 5),
+        ("points", 6),
     ]
 
 
@@ -190,14 +190,14 @@ def test_declared_forms_outrank_the_inferred_form(registry, language_pack) -> No
             "rules": {
                 "overrides": {
                     "structure.field_form": {
-                        "options": {"forms": {"purpose": "gloss", "contribution": "gloss"}}
+                        "options": {"forms": {"summary": "gloss", "points": "gloss"}}
                     }
                 }
             }
         }
     )
     profile = ProfileResolver(registry).resolve(config, language_pack)
-    projection = project_frontmatter(NOTE, frozenset({"purpose", "contribution"}))
+    projection = project_frontmatter(NOTE, frozenset({"summary", "points"}))
     document = MarkdownDocumentParser(language_pack).parse(
         ParseRequest(
             source=projection.markdown,
@@ -212,6 +212,6 @@ def test_declared_forms_outrank_the_inferred_form(registry, language_pack) -> No
     context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["structure.field_form"])
     lines = sorted(document.source_line(v.span.start_line) for v in rule.check(document, context))
-    # the purpose closes on a period and the second contribution opens on a capital; the first
-    # contribution, a lowercase clause with a subject, passes as a declared entry
+    # the summary closes on a period and the second point opens on a capital; the first
+    # point, a lowercase clause with a subject, passes as a declared entry
     assert lines == [3, 6]
