@@ -41,7 +41,7 @@ THE_ONE_RE = re.compile(r"\bthe\s+ones?\b(?!\s+hand\b)(?!-)", re.IGNORECASE)
 class FreeRelativeRule(AnnotatedRule):
     """Report a free relative or the pronoun "the one" standing for an unnamed object.
 
-    "What a candidate proposes is a system" names the object by its role in a clause, so
+    "What a parser returns is a tree" names the object by its role in a clause, so
     the reader parses the clause before learning what the sentence is about. An indirect question
     completing a verb of asking or knowing ("records what changed") is admitted.
     """

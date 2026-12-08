@@ -29,9 +29,9 @@ CLAUSE_BREAKS = frozenset({";", ":", "—", "("})
 class AdverbialPositionRule(AnnotatedRule):
     """Report a sentence adverbial reached in the middle of its sentence.
 
-    "A researcher writing a law therefore names …" relates two sentences, yet the relation arrives
+    "A user writing a query therefore names …" relates two sentences, yet the relation arrives
     after the reader has parsed the clause carrying it. The adverbial belongs at the boundary:
-    "Therefore, a researcher …".
+    "Therefore, a user …".
     """
 
     metadata = clause_metadata(

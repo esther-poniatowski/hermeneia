@@ -17,7 +17,7 @@ COPULA_CHAIN_RE = re.compile(
 class AphorismRule(AnnotatedRule):
     """Report a chain of copulas, the commonest construction of an aphorism.
 
-    "A proposed answer is a model, and a model is a system" compresses an argument into a memorable
+    "A parser is a function, and a function is a map" compresses an argument into a memorable
     form, and leaves the reader to reconstruct the claim that it stands for.
     """
 

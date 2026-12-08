@@ -103,8 +103,8 @@ def _declared_forms(raw: object) -> dict[str, str]:
 
     Examples
     --------
-    >>> _declared_forms({"purpose": "gloss"})
-    {'purpose': 'gloss'}
+    >>> _declared_forms({"summary": "gloss"})
+    {'summary': 'gloss'}
     """
     if raw is None:
         return {}
@@ -127,9 +127,9 @@ def _declared_problem(
     Examples
     --------
     >>> from hermeneia.document.model import FieldKind, FieldString
-    >>> _declared_problem("gloss", FieldString(FieldKind.VALUE, "purpose", "the gain decays.", 1, 1))[0]
+    >>> _declared_problem("gloss", FieldString(FieldKind.VALUE, "summary", "the rate falls.", 1, 1))[0]
     'gloss_period'
-    >>> _declared_problem("paragraph", FieldString(FieldKind.VALUE, "note", "The gain decays.", 1, 1)) is None
+    >>> _declared_problem("paragraph", FieldString(FieldKind.VALUE, "note", "The rate falls.", 1, 1)) is None
     True
     """
     text = item.text.strip().strip("\"'")

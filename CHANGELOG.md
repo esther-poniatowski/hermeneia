@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - The tests check every SARIF log with `elenchos.profile`, from Elenchos pinned in `environment.yml`, and no longer restate a rule of the findings profile. The logs already conform, so the identity of every finding stays the same.
 
+### Changed (samples)
+
+- The rule cases, the tests and the docstrings replace the samples taken from consumers by neutral ones. The sentences of the rule cases and the examples of the rule docstrings no longer quote the writing rules or the notes of a consumer. The frontmatter samples use the keys `summary` and `points`, and the citation samples use the key `author2020`. Each case keeps the construction that its rule reads, and no rule changes.
+
 ### Changed (field paths)
 
 - **Breaking:** the key `select` of `terminology.files` is a field-path pattern, converted by `anagraphe-read`, and Hermeneia's own converter is deleted. A sequence crossed by the pattern is named by `[*]`, as in `terms[*].label`, instead of being crossed implicitly. A text that is no field-path pattern is rejected when the configuration is loaded.

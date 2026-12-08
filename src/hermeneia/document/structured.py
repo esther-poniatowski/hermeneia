@@ -170,7 +170,7 @@ def project_frontmatter(source: str, keys: frozenset[str]) -> Projection:
     """Project the values of selected keys of the YAML frontmatter of a Markdown document.
 
     The body of the document is analysed as Markdown. Its frontmatter holds data, except for the
-    keys whose values a project writes as prose, such as a purpose. Those values are projected like
+    keys whose values a project writes as prose, such as a summary. Those values are projected like
     the values of a YAML source, located on their lines of the document.
 
     Parameters
@@ -187,9 +187,9 @@ def project_frontmatter(source: str, keys: frozenset[str]) -> Projection:
 
     Examples
     --------
-    >>> text = '---\\nrole: note\\npurpose: "fixes the settings read by the checkers"\\n---\\n# Note\\n'
-    >>> [(f.key, f.source_line) for f in project_frontmatter(text, frozenset({"purpose"})).fields]
-    [('purpose', 3)]
+    >>> text = '---\\nx: 1\\nsummary: "lists the options of a run"\\n---\\n# Note\\n'
+    >>> [(f.key, f.source_line) for f in project_frontmatter(text, frozenset({"summary"})).fields]
+    [('summary', 3)]
     """
     if not keys:
         return Projection()
@@ -210,7 +210,7 @@ def _is_prose(text: str) -> bool:
     --------
     >>> _is_prose("the terms of a project")
     True
-    >>> _is_prose("utils/schemas/index-types")
+    >>> _is_prose("docs/items/item-1")
     False
     """
     if len(text.split()) < 3 or not WORDS_RE.search(text):

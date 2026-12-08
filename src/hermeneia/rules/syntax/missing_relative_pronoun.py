@@ -15,7 +15,7 @@ from hermeneia.rules.clauses import (
 class MissingRelativePronounRule(AnnotatedRule):
     """Report a noun followed directly by the subject of its relative clause.
 
-    In "the tests an answer must pass", a reader first parses "an answer" as a new constituent, and
+    In "the checks a file must pass", a reader first parses "a file" as a new constituent, and
     backtracks when the relative verb arrives.
     """
 

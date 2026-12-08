@@ -23,9 +23,9 @@ INDEFINITE_DETERMINERS = frozenset({"a", "an", "any", "every", "no", "each"})
 class ConditionInSubjectRule(AnnotatedRule):
     """Report an indefinite subject restricted by a relative clause, before the main verb.
 
-    "A kind that no case can hold is listed" describes a case rather than a referent, yet no word
+    "A key that no file can hold is listed" describes a case rather than a referent, yet no word
     of the sentence marks the subject as a case: the reader searches for an antecedent, finds none,
-    and rereads. The rewrite states the condition as a clause, "When no case can hold a kind, …".
+    and rereads. The rewrite states the condition as a clause, "When no file can hold a key, …".
     """
 
     metadata = clause_metadata(

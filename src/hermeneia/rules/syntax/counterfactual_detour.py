@@ -16,7 +16,7 @@ COUNTERFACTUAL_RE = re.compile(
 class CounterfactualDetourRule(AnnotatedRule):
     """Report a counterfactual construction outside a question.
 
-    "A parallel vocabulary would have had to draw its own distinctions" describes the behavior of an
+    "A second index would have had to store its own keys" describes the behavior of an
     unrealized alternative, and leaves the reader to recover the actual fact. When the
     counterfactual is itself the content, as in a what-if analysis or a proof by contradiction, the
     reader of the finding admits it.

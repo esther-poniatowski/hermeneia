@@ -21,7 +21,7 @@ CONSEQUENCE_MARKERS = frozenset({"therefore", "so", "thus", "hence", "consequent
 class UnstatedModalityRule(AnnotatedRule):
     """Report a consequence whose main verb carries no modal.
 
-    "Therefore, a researcher names only the declared quantities" reads as a report of fact, although
+    "Therefore, a user names only the declared fields" reads as a report of fact, although
     the sentence may state an obligation or a possibility. A finding is a question: a fact or a
     definition takes the indicative.
     """
