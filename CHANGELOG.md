@@ -42,7 +42,7 @@ Hermeneia takes the regions of its sources from [Merismos](https://github.com/es
 - **Breaking:** a callout opens an admonition whatever the case of its type, such as `[!note]`, and its fold sign leaves the title.
 - The display formulas, the frontmatter and the callouts of a Markdown document come from Merismos. A frontmatter closed by `...` is no longer read.
 - The text of a paragraph holding backslash escapes keeps the source offsets of its characters, so the findings after an escape move to their exact columns.
-- The string values of a YAML file and of a frontmatter come from Merismos, which names the key holding each value. The lines of a folded block scalar map to their source lines.
+- The string values of a YAML file and of a frontmatter come from Merismos, which names the key holding each value since its release 0.2.0, the lowest that Hermeneia admits. The lines of a folded block scalar map to their source lines.
 - **Breaking:** the comments of a YAML file, the docstrings and comments of a Python module, and the subject and body of a commit message come from Merismos. A docstring is dedented before its entries are read, so the specification lines of an indented docstring are left out. A commit message keeps a body line shaped like a trailer, and loses only its final block of trailers. A source that does not parse in its format contributes no string.
 
 ### Changed (command line)

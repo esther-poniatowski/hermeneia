@@ -39,7 +39,7 @@ dependencies:
       # finds the root and the configuration file
       - hodegos @ git+https://github.com/esther-poniatowski/hodegos.git@a151a28010058fda08a652aea345422037ff0d3c
       # locates the code, the mathematics, the links and the prose strings of a source
-      - merismos @ git+https://github.com/esther-poniatowski/merismos.git@c6ac3381a5031d3fcb3d52a22c52d1f67eb2b141
+      - merismos @ git+https://github.com/esther-poniatowski/merismos.git@d8b2396a9c4330e3d87bf1906e964bc13c58ea08
       # The tests check each findings log with the interface elenchos.profile, without the extra
       # validate.
       - elenchos @ git+https://github.com/esther-poniatowski/elenchos.git@3f9fad9f820a208cc9db595612c3757f8aaf586a
