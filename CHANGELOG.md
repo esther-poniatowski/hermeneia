@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed (options and configuration)
+
+- **Breaking:** without `--profile`, `hermeneia lint` applies the key `profile.name` of the configuration. The default `research` of the option formerly took precedence over the key, so the key had no effect. A configuration naming another profile now changes the active rules and their settings. The option still takes precedence when it is given.
+- **Breaking:** without `--experimental`, `hermeneia lint` applies the key `runtime.experimental_rules` of the configuration. The absent option formerly disabled the experimental rules, whatever the key. A configuration setting the key to `true` now runs the experimental rules that it activates.
+
 ### Removed (link targets)
 
 - **Breaking:** the rule `reference.raw_anchor` is deleted, and leaves the four profiles. [Anagraphe](https://github.com/esther-poniatowski/anagraphe) now reports a block anchor token `^name` written in the prose as `raw-anchor`, for every anchor name. A configuration naming the rule is rejected as naming an unknown rule.

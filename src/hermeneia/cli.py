@@ -9,6 +9,7 @@ from pathlib import Path
 import typer
 
 from hermeneia import __version__, info
+from hermeneia.config.defaults import DEFAULT_PROFILE
 from hermeneia.config.loader import discover_configuration, load_project_config
 from hermeneia.config.profile import CliOverrides, ProfileResolver
 from hermeneia.config.schema import ProjectConfig
@@ -42,8 +43,13 @@ def cli_info() -> None:
 @app.command("lint")
 def cli_lint(
     targets: list[Path] = typer.Argument(..., exists=True, readable=True, resolve_path=True),
-    profile: str = typer.Option(
-        "research", "--profile", help="Profile preset to resolve before user overrides."
+    profile: str | None = typer.Option(
+        None,
+        "--profile",
+        help=(
+            "Profile preset to resolve before user overrides; default: profile.name of the "
+            f"configuration, else {DEFAULT_PROFILE}."
+        ),
     ),
     config: Path | None = typer.Option(
         None,
@@ -55,7 +61,12 @@ def cli_lint(
         ),
     ),
     output_format: str | None = typer.Option(
-        None, "--format", help="Output format: text, compact, json or sarif."
+        None,
+        "--format",
+        help=(
+            "Output format: text, compact, json or sarif; default: reporting.format of the "
+            "configuration, else text."
+        ),
     ),
     output: Path | None = typer.Option(
         None, "--output", "-o", help="File receiving the report, instead of standard output."
@@ -77,7 +88,14 @@ def cli_lint(
     load_rules: list[str] = typer.Option(
         [], "--load-rules", help="External rule modules exposing register(registry)."
     ),
-    experimental: bool = typer.Option(False, "--experimental", help="Enable experimental rules."),
+    experimental: bool | None = typer.Option(
+        None,
+        "--experimental",
+        help=(
+            "Enable experimental rules; default: runtime.experimental_rules of the "
+            "configuration, else disabled."
+        ),
+    ),
     fail_on: Severity = typer.Option(
         Severity.ERROR,
         "--fail-on",
@@ -90,7 +108,10 @@ def cli_lint(
     kinds: list[str] = typer.Option(
         [],
         "--kind",
-        help="Source kinds collected from a directory (markdown, yaml, python, commit).",
+        help=(
+            "Source kinds collected from a directory (markdown, yaml, python, commit); default: "
+            "inputs.kinds of the configuration, else markdown."
+        ),
     ),
     no_exclude: bool = typer.Option(
         False, "--no-exclude", help="Collect the directories excluded by inputs.exclude_dirs."
@@ -102,8 +123,8 @@ def cli_lint(
     ----------
     targets : list[Path]
         Files or directories to analyse, relative to the current folder.
-    profile : str
-        Resolved profile controlling rule behavior.
+    profile : str | None
+        Profile preset, overriding ``profile.name``; the configuration decides when absent.
     config : Path | None
         Configuration file; the one that Hodegos finds below the root when absent.
     output_format : str | None
@@ -118,8 +139,9 @@ def cli_lint(
         Input value for ``disable_rule``.
     load_rules : list[str]
         Input value for ``load_rules``.
-    experimental : bool
-        Input value for ``experimental``.
+    experimental : bool | None
+        Whether to enable the experimental rules, overriding ``runtime.experimental_rules``; the
+        configuration decides when absent.
     fail_on : Severity
         Input value for ``fail_on``.
     changed : bool
