@@ -16,37 +16,37 @@ Built-in profile and runtime defaults.
 
 ### *class* hermeneia.config.defaults.ProfilePreset(name, audience, genre, section, register, active_rules, rule_overrides=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Profilepreset.
 
 <a id="hermeneia.config.defaults.ProfilePreset.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.config.defaults.ProfilePreset.audience"></a>
 
-#### audience *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### audience *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.config.defaults.ProfilePreset.genre"></a>
 
-#### genre *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### genre *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.config.defaults.ProfilePreset.section"></a>
 
-#### section *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### section *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.config.defaults.ProfilePreset.register"></a>
 
-#### register *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### register *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.config.defaults.ProfilePreset.active_rules"></a>
 
-#### active_rules *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### active_rules *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 <a id="hermeneia.config.defaults.ProfilePreset.rule_overrides"></a>
 
-#### rule_overrides *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [object](https://docs.python.org/3/library/functions.html#object)]]*
+#### rule_overrides *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [object](https://docs.python.org/3/builtins/functions.html#object)]]*
 
 <a id="module-hermeneia.config.schema"></a>
 
@@ -60,7 +60,7 @@ Strict configuration parsing and validation.
 
 ### *exception* hermeneia.config.schema.ConfigError
 
-Bases: [`ValueError`](https://docs.python.org/3/library/exceptions.html#ValueError)
+Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError)
 
 Raised when a configuration file is structurally invalid.
 
@@ -80,44 +80,44 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="hermeneia.config.schema.ProfileConfig.name"></a>
 
-#### name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Profile name.
 
 <a id="hermeneia.config.schema.ProfileConfig.audience"></a>
 
-#### audience *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### audience *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Configured audience profile.
 
 <a id="hermeneia.config.schema.ProfileConfig.genre"></a>
 
-#### genre *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### genre *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Configured writing genre.
 
 <a id="hermeneia.config.schema.ProfileConfig.section"></a>
 
-#### section *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### section *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Section-oriented profile policy.
 
 <a id="hermeneia.config.schema.ProfileConfig.register_name"></a>
 
-#### register_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### register_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Optional register profile name.
 
 <a id="hermeneia.config.schema.ProfileConfig.register"></a>
 
-#### *property* register *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### *property* register *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Register.
 
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str) | None
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str) | None
 
 <a id="hermeneia.config.schema.LanguageConfig"></a>
 
@@ -129,13 +129,13 @@ Languageconfig.
 
 <a id="hermeneia.config.schema.LanguageConfig.code"></a>
 
-#### code *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### code *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Language code for the active language pack.
 
 <a id="hermeneia.config.schema.LanguageConfig.pack"></a>
 
-#### pack *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### pack *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Language pack implementation identifier.
 
@@ -161,7 +161,7 @@ Embedding backend identifier.
 
 <a id="hermeneia.config.schema.EmbeddingConfig.model"></a>
 
-#### model *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### model *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Model name used by the backend.
 
@@ -199,7 +199,7 @@ Enable debug-mode diagnostics.
 
 <a id="hermeneia.config.schema.RuntimeConfig.external_rule_modules"></a>
 
-#### external_rule_modules *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### external_rule_modules *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 External modules that contribute rules.
 
@@ -225,37 +225,37 @@ Ruleoverrideconfig.
 
 <a id="hermeneia.config.schema.RuleOverrideConfig.enabled"></a>
 
-#### enabled *: StrictBool | [None](https://docs.python.org/3/library/constants.html#None)*
+#### enabled *: StrictBool | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Whether the feature is enabled.
 
 <a id="hermeneia.config.schema.RuleOverrideConfig.severity"></a>
 
-#### severity *: [Severity](rules-base.md#hermeneia.rules.base.Severity) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### severity *: [Severity](rules-base.md#hermeneia.rules.base.Severity) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Severity assigned to the rule.
 
 <a id="hermeneia.config.schema.RuleOverrideConfig.weight"></a>
 
-#### weight *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### weight *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Rule weight used by scoring.
 
 <a id="hermeneia.config.schema.RuleOverrideConfig.options"></a>
 
-#### options *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [object](https://docs.python.org/3/library/functions.html#object)]*
+#### options *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [object](https://docs.python.org/3/builtins/functions.html#object)]*
 
 Rule-specific option mapping.
 
 <a id="hermeneia.config.schema.RuleOverrideConfig.extra_patterns"></a>
 
-#### extra_patterns *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### extra_patterns *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 Additional user-defined patterns.
 
 <a id="hermeneia.config.schema.RuleOverrideConfig.silenced_patterns"></a>
 
-#### silenced_patterns *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### silenced_patterns *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 Patterns excluded from matching.
 
@@ -275,27 +275,27 @@ Rulesconfig.
 
 <a id="hermeneia.config.schema.RulesConfig.active"></a>
 
-#### active *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...] | [None](https://docs.python.org/3/library/constants.html#None)*
+#### active *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...] | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 Explicitly activated rule identifiers.
+
+<a id="hermeneia.config.schema.RulesConfig.disabled"></a>
+
+#### disabled *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
+
+Explicitly disabled rule identifiers.
+
+<a id="hermeneia.config.schema.RulesConfig.overrides"></a>
+
+#### overrides *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [RuleOverrideConfig](#hermeneia.config.schema.RuleOverrideConfig)]*
+
+Per-rule override configuration.
 
 <a id="hermeneia.config.schema.RulesConfig.model_config"></a>
 
 #### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
 
 Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
-
-<a id="hermeneia.config.schema.RulesConfig.disabled"></a>
-
-#### disabled *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
-
-Explicitly disabled rule identifiers.
-
-<a id="hermeneia.config.schema.RulesConfig.overrides"></a>
-
-#### overrides *: [dict](https://docs.python.org/3/library/stdtypes.html#dict)[[str](https://docs.python.org/3/library/stdtypes.html#str), [RuleOverrideConfig](#hermeneia.config.schema.RuleOverrideConfig)]*
-
-Per-rule override configuration.
 
 <a id="hermeneia.config.schema.ScoringConfig"></a>
 
@@ -305,23 +305,23 @@ Bases: `_ConfigModel`
 
 Scoringconfig.
 
-<a id="hermeneia.config.schema.ScoringConfig.model_config"></a>
-
-#### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
-
-Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
-
 <a id="hermeneia.config.schema.ScoringConfig.aggregation"></a>
 
-#### aggregation *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### aggregation *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Score aggregation strategy.
 
 <a id="hermeneia.config.schema.ScoringConfig.output"></a>
 
-#### output *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]*
+#### output *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
 
 Output configuration block.
+
+<a id="hermeneia.config.schema.ScoringConfig.model_config"></a>
+
+#### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
 
 <a id="hermeneia.config.schema.SuggestionConfig"></a>
 
@@ -345,7 +345,7 @@ Whether the feature is enabled.
 
 <a id="hermeneia.config.schema.SuggestionConfig.default_mode"></a>
 
-#### default_mode *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### default_mode *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Default suggestion mode.
 
@@ -365,19 +365,74 @@ Configuration for the model, should be a dictionary conforming to [ConfigDict][p
 
 <a id="hermeneia.config.schema.ReportingConfig.format"></a>
 
-#### format *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### format *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Report output format.
 
 <a id="hermeneia.config.schema.ReportingConfig.sort_by"></a>
 
-#### sort_by *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### sort_by *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Diagnostic sorting strategy.
 
+<a id="hermeneia.config.schema.InputsConfig"></a>
+
+### *class* hermeneia.config.schema.InputsConfig(\*, kinds=('markdown',), exclude_dirs=(), frontmatter_keys=())
+
+Bases: `_ConfigModel`
+
+Sources collected from a directory target.
+
+<a id="hermeneia.config.schema.InputsConfig.model_config"></a>
+
+#### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
+
+<a id="hermeneia.config.schema.InputsConfig.kinds"></a>
+
+#### kinds *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
+
+markdown, yaml, python or commit.
+
+* **Type:**
+  Source kinds collected from a directory
+
+<a id="hermeneia.config.schema.InputsConfig.exclude_dirs"></a>
+
+#### exclude_dirs *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
+
+Directory names skipped at any depth, such as backups or an inbox.
+
+<a id="hermeneia.config.schema.InputsConfig.frontmatter_keys"></a>
+
+#### frontmatter_keys *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
+
+Keys of the YAML frontmatter of a Markdown document whose values are linted as prose.
+
+<a id="hermeneia.config.schema.TerminologyConfig"></a>
+
+### *class* hermeneia.config.schema.TerminologyConfig(\*, terms=())
+
+Bases: `_ConfigModel`
+
+Terms of a project, read as named quantities rather than as process nouns.
+
+<a id="hermeneia.config.schema.TerminologyConfig.model_config"></a>
+
+#### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
+
+<a id="hermeneia.config.schema.TerminologyConfig.terms"></a>
+
+#### terms *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]*
+
+The terms, one word each, since the rules compare single words.
+
 <a id="hermeneia.config.schema.ProjectConfig"></a>
 
-### *class* hermeneia.config.schema.ProjectConfig(\*, profile=<factory>, language=<factory>, runtime=<factory>, rules=<factory>, scoring=<factory>, suggestions=<factory>, reporting=<factory>)
+### *class* hermeneia.config.schema.ProjectConfig(\*, profile=<factory>, language=<factory>, runtime=<factory>, rules=<factory>, scoring=<factory>, suggestions=<factory>, reporting=<factory>, inputs=<factory>, terminology=<factory>)
 
 Bases: `_ConfigModel`
 
@@ -431,6 +486,18 @@ Suggestion configuration block.
 
 Reporting configuration block.
 
+<a id="hermeneia.config.schema.ProjectConfig.inputs"></a>
+
+#### inputs *: [InputsConfig](#hermeneia.config.schema.InputsConfig)*
+
+Input-collection configuration block.
+
+<a id="hermeneia.config.schema.ProjectConfig.terminology"></a>
+
+#### terminology *: [TerminologyConfig](#hermeneia.config.schema.TerminologyConfig)*
+
+Terminology configuration block.
+
 <a id="hermeneia.config.schema.parse_project_config"></a>
 
 ### hermeneia.config.schema.parse_project_config(raw)
@@ -438,7 +505,7 @@ Reporting configuration block.
 Validate a raw mapping and return the typed config object.
 
 * **Parameters:**
-  **raw** (*Mapping* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,* [*object*](https://docs.python.org/3/library/functions.html#object) *]*  *|* *None*) – Raw value before validation.
+  **raw** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*object*](https://docs.python.org/3/builtins/functions.html#object) *]*  *|* *None*) – Raw value before validation.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -456,35 +523,35 @@ Resolved profile construction with strict merge semantics.
 
 ### *class* hermeneia.config.profile.CliOverrides(profile_name=None, rule_ids=(), disabled_rule_ids=(), reporting_format=None, enable_experimental=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Clioverrides.
 
 <a id="hermeneia.config.profile.CliOverrides.profile_name"></a>
 
-#### profile_name *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### profile_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.config.profile.CliOverrides.rule_ids"></a>
 
-#### rule_ids *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### rule_ids *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.config.profile.CliOverrides.disabled_rule_ids"></a>
 
-#### disabled_rule_ids *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### disabled_rule_ids *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.config.profile.CliOverrides.reporting_format"></a>
 
-#### reporting_format *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### reporting_format *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.config.profile.CliOverrides.enable_experimental"></a>
 
-#### enable_experimental *: [bool](https://docs.python.org/3/library/functions.html#bool) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### enable_experimental *: [bool](https://docs.python.org/3/builtins/functions.html#bool) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.config.profile.ProfileResolver"></a>
 
 ### *class* hermeneia.config.profile.ProfileResolver(registry)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Merge rule defaults, language defaults, profile defaults, and overrides.
 
@@ -518,7 +585,55 @@ Resolve.
 
 ## Loader
 
-YAML configuration loading.
+YAML configuration loading, and the location of the root and of the configuration file.
+
+The root of a run is the folder from which Hermeneia finds its configuration file. The paths
+written in that file and the paths of a SARIF log resolve against the root. Hodegos locates the
+root and the file, as its specification states:
+[https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md)
+
+The root is the first folder of this order:
+
+- the option `--root`;
+- the folder named by the environment variable `HERMENEIA_ROOT`;
+- the nearest ancestor of the current folder holding the configuration file at one of its places;
+- the current folder.
+
+The configuration file `hermeneia.yml` lies at one of three places of the root: the root itself,
+its subfolder `.config/`, or its subfolder `config/`. Two places holding the file are an error,
+unless `--config` names another file. A file kept in any other folder is named by `--config`.
+
+<a id="hermeneia.config.loader.TOOL"></a>
+
+### hermeneia.config.loader.TOOL *= Tool(name='hermeneia', extensions=('yml',), pyproject=False, stacked=False)*
+
+the file `hermeneia.yml` and the variable
+`HERMENEIA_ROOT`.
+
+* **Type:**
+  Convention of Hermeneia for Hodegos
+
+<a id="hermeneia.config.loader.discover_configuration"></a>
+
+### hermeneia.config.loader.discover_configuration(root=None, config=None, cwd=None, environ=None)
+
+Return the root of a run and its configuration file, located through Hodegos.
+
+* **Parameters:**
+  * **root** (*Path* *|* *None*) – Value of the option `--root`, relative to the current folder. When None, Hodegos takes
+    the root from `HERMENEIA_ROOT` or searches for it.
+  * **config** (*Path* *|* *None*) – Value of the option `--config`, relative to the current folder.
+  * **cwd** (*Path* *|* *None*) – Current folder; the working directory of the process when absent.
+  * **environ** (*Mapping* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,* [*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*  *|* *None*) – Environment variables; those of the process when absent.
+* **Returns:**
+  The resolved root, and the configuration file. The file is `config` when named, else the
+  single place of the root holding `hermeneia.yml`. A root without the file at any place
+  gives None, and the built-in defaults apply.
+* **Return type:**
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[Path, Path | None]
+* **Raises:**
+  [**ConfigError**](#hermeneia.config.schema.ConfigError) – If Hodegos rejects the request, or if the root names no folder. Hodegos rejects a named
+      file that does not exist, and two places holding the file.
 
 <a id="hermeneia.config.loader.load_project_config"></a>
 
@@ -527,7 +642,7 @@ YAML configuration loading.
 Load project config.
 
 * **Parameters:**
-  **path** (*Path* *|* *None*) – Filesystem path used by this operation.
+  **path** (*Path* *|* *None*) – Path of the configuration file; the built-in defaults apply when absent.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**

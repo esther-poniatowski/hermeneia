@@ -33,13 +33,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.abstract_compound_modifier.register"></a>
 
@@ -48,7 +48,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.abstract_framing"></a>
 
@@ -79,13 +79,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.abstract_framing.register"></a>
 
@@ -94,7 +94,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.assumption_hypothesis_framing"></a>
 
@@ -125,13 +125,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.assumption_hypothesis_framing.register"></a>
 
@@ -140,7 +140,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.boilerplate_opener"></a>
 
@@ -171,12 +171,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.boilerplate_opener.register"></a>
 
@@ -185,7 +185,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.cardinality_framing"></a>
 
@@ -256,13 +256,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.concrete_subject.register"></a>
 
@@ -271,7 +271,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.contraction"></a>
 
@@ -302,13 +302,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.contraction.register"></a>
 
@@ -317,7 +317,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.double_negative"></a>
 
@@ -348,13 +348,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.double_negative.register"></a>
 
@@ -363,7 +363,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.filler_noun_scaffolding"></a>
 
@@ -434,13 +434,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.indefinite_reference.register"></a>
 
@@ -449,7 +449,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.nominalization"></a>
 
@@ -469,7 +469,7 @@ Nominalizationrule.
 
 <a id="hermeneia.rules.vocabulary.nominalization.NominalizationRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.nominalization', label='Nominalization obscures direct action', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'allow_adjective_position_exception': True, 'allow_lexicalized_noun_exception': True, 'extra_lexicalized_nouns': ()}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('nominalization', 'support_verb', 'signal_type'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.nominalization', label='Nominalization obscures direct action', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'allow_adjective_position_exception': True, 'allow_lexicalized_noun_exception': True, 'extra_lexicalized_nouns': ()}, profiles_active=frozenset(), abstain_when_flags=frozenset({'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('nominalization', 'support_verb', 'signal_type'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -480,12 +480,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.nominalization.register"></a>
 
@@ -494,7 +494,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.noun_cluster"></a>
 
@@ -514,7 +514,7 @@ Nounclusterrule.
 
 <a id="hermeneia.rules.vocabulary.noun_cluster.NounClusterRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.noun_cluster', label='Sentence contains an overloaded noun cluster', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'max_cluster_tokens': 4}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('cluster_length', 'cluster'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.noun_cluster', label='Sentence contains an overloaded noun cluster', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'max_cluster_tokens': 4}, profiles_active=frozenset(), abstain_when_flags=frozenset({'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('cluster_length', 'cluster'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -525,12 +525,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.noun_cluster.register"></a>
 
@@ -539,7 +539,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.prep_chain"></a>
 
@@ -570,12 +570,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.prep_chain.register"></a>
 
@@ -584,7 +584,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.redundant_leadin"></a>
 
@@ -615,13 +615,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.redundant_leadin.register"></a>
 
@@ -630,7 +630,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.stacked_nominalization_chain"></a>
 
@@ -661,12 +661,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.stacked_nominalization_chain.register"></a>
 
@@ -675,7 +675,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.vague_phrasing"></a>
 
@@ -706,13 +706,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.vague_phrasing.register"></a>
 
@@ -721,7 +721,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.vague_procedural_nominalization"></a>
 
@@ -752,13 +752,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.vague_procedural_nominalization.register"></a>
 
@@ -767,7 +767,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.vocabulary.verbose_preamble"></a>
 
@@ -798,13 +798,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.vocabulary.verbose_preamble.register"></a>
 
@@ -813,4 +813,61 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.vocabulary.aphorism"></a>
+
+<a id="aphorism"></a>
+
+## Aphorism
+
+Rule reporting a claim compressed into a chain of copulas.
+
+<a id="hermeneia.rules.vocabulary.aphorism.COPULA_CHAIN_RE"></a>
+
+### hermeneia.rules.vocabulary.aphorism.COPULA_CHAIN_RE *= re.compile('\\\\bis\\\\s+(?:a|an|the)\\\\s+(?P<term>[a-z][\\\\w-]\*),?\\\\s+and\\\\s+(?:a|an|the|every)\\\\s+(?P=term)\\\\s+is\\\\b', re.IGNORECASE)*
+
+the second copula restarts on the predicate of the first.
+
+* **Type:**
+  “X is a Y, and a Y is …”
+
+<a id="hermeneia.rules.vocabulary.aphorism.AphorismRule"></a>
+
+### *class* hermeneia.rules.vocabulary.aphorism.AphorismRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report a chain of copulas, the commonest construction of an aphorism.
+
+“A parser is a function, and a function is a map” compresses an argument into a memorable
+form, and leaves the reader to reconstruct the claim that it stands for.
+
+<a id="hermeneia.rules.vocabulary.aphorism.AphorismRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.aphorism', label='State the claim literally, not as an aphorism', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.vocabulary.aphorism.AphorismRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each chain of copulas restarting on the predicate of the first one.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One violation per chain.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.vocabulary.aphorism.register"></a>
+
+### hermeneia.rules.vocabulary.aphorism.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

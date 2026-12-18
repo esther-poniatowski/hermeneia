@@ -33,12 +33,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.reference.bare_pronoun_opening.register"></a>
 
@@ -47,7 +47,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.reference.citation_as_agent"></a>
 
@@ -178,13 +178,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.reference.cross_reference.register"></a>
 
@@ -193,7 +193,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.reference.generic_link_text"></a>
 
@@ -202,6 +202,9 @@ Register.
 ## Generic link text
 
 Generic/procedural link-text checks.
+
+Merismos locates the text of each Markdown link, embeds and wikilinks left out. The rule reads that
+text with its code spans and formulas masked, as every source-pattern rule reads a line.
 
 <a id="hermeneia.rules.reference.generic_link_text.GenericLinkTextRule"></a>
 
@@ -230,13 +233,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.reference.generic_link_text.register"></a>
 
@@ -245,7 +248,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.reference.generic_one"></a>
 
@@ -276,12 +279,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.reference.generic_one.register"></a>
 
@@ -290,53 +293,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
-
-<a id="module-hermeneia.rules.reference.heading_link"></a>
-
-<a id="heading-link"></a>
-
-## Heading link
-
-Heading-slug link checks.
-
-<a id="hermeneia.rules.reference.heading_link.HeadingLinkRule"></a>
-
-### *class* hermeneia.rules.reference.heading_link.HeadingLinkRule(settings)
-
-Bases: [`SourcePatternRule`](rules-base.md#hermeneia.rules.base.SourcePatternRule)
-
-Headinglinkrule.
-
-<a id="hermeneia.rules.reference.heading_link.HeadingLinkRule.metadata"></a>
-
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='reference.heading_link', label='Avoid heading-slug fragments in markdown links', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_A: 'class_a'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('target',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
-
-Configured value for `metadata`.
-
-<a id="hermeneia.rules.reference.heading_link.HeadingLinkRule.check_source"></a>
-
-#### check_source(lines, doc, ctx)
-
-Check source.
-
-* **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
-* **Returns:**
-  Resulting value produced by this call.
-* **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
-
-<a id="hermeneia.rules.reference.heading_link.register"></a>
-
-### hermeneia.rules.reference.heading_link.register(registry)
-
-Register.
-
-* **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.reference.personal_pronoun"></a>
 
@@ -367,13 +324,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.reference.personal_pronoun.register"></a>
 
@@ -382,53 +339,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
-
-<a id="module-hermeneia.rules.reference.raw_anchor"></a>
-
-<a id="raw-anchor"></a>
-
-## Raw anchor
-
-Raw block-anchor token checks.
-
-<a id="hermeneia.rules.reference.raw_anchor.RawAnchorRule"></a>
-
-### *class* hermeneia.rules.reference.raw_anchor.RawAnchorRule(settings)
-
-Bases: [`SourcePatternRule`](rules-base.md#hermeneia.rules.base.SourcePatternRule)
-
-Rawanchorrule.
-
-<a id="hermeneia.rules.reference.raw_anchor.RawAnchorRule.metadata"></a>
-
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='reference.raw_anchor', label='Avoid raw anchor tokens in running prose', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_A: 'class_a'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('anchor',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
-
-Configured value for `metadata`.
-
-<a id="hermeneia.rules.reference.raw_anchor.RawAnchorRule.check_source"></a>
-
-#### check_source(lines, doc, ctx)
-
-Check source.
-
-* **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
-* **Returns:**
-  Resulting value produced by this call.
-* **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
-
-<a id="hermeneia.rules.reference.raw_anchor.register"></a>
-
-### hermeneia.rules.reference.raw_anchor.register(registry)
-
-Register.
-
-* **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.reference.see_link"></a>
 
@@ -437,6 +348,9 @@ Register.
 ## See-link
 
 See-link scaffolding checks.
+
+The links come from Merismos: a Markdown link or a wikilink, an embed left out. The rule reports
+the word “see”, with an optional colon, ending the text of a line before a link.
 
 <a id="hermeneia.rules.reference.see_link.SeeLinkRule"></a>
 
@@ -459,13 +373,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.reference.see_link.register"></a>
 
@@ -474,7 +388,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.reference.structural_metalanguage"></a>
 
@@ -515,3 +429,70 @@ Check source.
 ### hermeneia.rules.reference.structural_metalanguage.register(registry)
 
 Register.
+
+<a id="module-hermeneia.rules.reference.free_relative"></a>
+
+<a id="free-relative"></a>
+
+## Free relative
+
+Rule reporting a clause or a pronoun standing where a sentence must name its object.
+
+<a id="hermeneia.rules.reference.free_relative.FREE_RELATIVE_WORDS"></a>
+
+### hermeneia.rules.reference.free_relative.FREE_RELATIVE_WORDS *= frozenset({'what', 'whatever', 'whichever'})*
+
+Words heading a free relative.
+
+<a id="hermeneia.rules.reference.free_relative.QUESTION_VERBS"></a>
+
+### hermeneia.rules.reference.free_relative.QUESTION_VERBS *= frozenset({'ask', 'check', 'decide', 'determine', 'examine', 'explain', 'find', 'know', 'learn', 'record', 'report', 'see', 'show', 'specify', 'state', 'tell', 'test', 'understand', 'verify', 'wonder'})*
+
+Verbs of asking or knowing, whose indirect question names no object by design.
+
+<a id="hermeneia.rules.reference.free_relative.THE_ONE_RE"></a>
+
+### hermeneia.rules.reference.free_relative.THE_ONE_RE *= re.compile('\\\\bthe\\\\s+ones?\\\\b(?!\\\\s+hand\\\\b)(?!-)', re.IGNORECASE)*
+
+“the one” or “the ones” in place of a noun, except in “on the one hand”.
+
+<a id="hermeneia.rules.reference.free_relative.FreeRelativeRule"></a>
+
+### *class* hermeneia.rules.reference.free_relative.FreeRelativeRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report a free relative or the pronoun “the one” standing for an unnamed object.
+
+“What a parser returns is a tree” names the object by its role in a clause, so
+the reader parses the clause before learning what the sentence is about. An indirect question
+completing a verb of asking or knowing (“records what changed”) is admitted.
+
+<a id="hermeneia.rules.reference.free_relative.FreeRelativeRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='reference.free_relative', label='Name the object instead of a free relative', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.reference.free_relative.FreeRelativeRule.check"></a>
+
+#### check(doc, ctx)
+
+Report free relatives outside questions, and each “the one” standing for a noun.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One violation per free relative or pronoun.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.reference.free_relative.register"></a>
+
+### hermeneia.rules.reference.free_relative.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

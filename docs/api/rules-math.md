@@ -33,12 +33,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.assumption_motivation_order.register"></a>
 
@@ -47,7 +47,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.bare_symbol"></a>
 
@@ -78,13 +78,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.bare_symbol.register"></a>
 
@@ -93,7 +93,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.consecutive_display_blocks_without_bridge"></a>
 
@@ -124,12 +124,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.consecutive_display_blocks_without_bridge.register"></a>
 
@@ -138,7 +138,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.display_ambiguous"></a>
 
@@ -147,6 +147,10 @@ Register.
 ## Display ambiguous
 
 Ambiguous display-math delimiter checks.
+
+The delimiters are those of the display formulas located by Merismos: the opening of each formula,
+and the closing of each closed formula. A line holding three delimiters or more joins two formulas.
+A delimiter inside a sentence that no later delimiter closes stays literal, so it is not counted.
 
 <a id="hermeneia.rules.math.display_ambiguous.DisplayAmbiguousRule"></a>
 
@@ -169,13 +173,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.display_ambiguous.register"></a>
 
@@ -184,7 +188,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.display_followup_interpretation"></a>
 
@@ -215,12 +219,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.display_followup_interpretation.register"></a>
 
@@ -229,7 +233,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.display_math"></a>
 
@@ -260,13 +264,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.display_math.register"></a>
 
@@ -275,7 +279,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.display_unclosed"></a>
 
@@ -284,6 +288,10 @@ Register.
 ## Display unclosed
 
 Unclosed display-math delimiter checks.
+
+The display formulas come from Merismos, which reads a delimiter as Obsidian does. A delimiter that
+no later delimiter closes opens a formula running to the end of its container when it opens a line,
+and stays literal inside a sentence. The rule reports each formula left unclosed.
 
 <a id="hermeneia.rules.math.display_unclosed.DisplayUnclosedRule"></a>
 
@@ -306,13 +314,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.display_unclosed.register"></a>
 
@@ -321,7 +329,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.imperative_opening"></a>
 
@@ -352,13 +360,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.imperative_opening.register"></a>
 
@@ -367,7 +375,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.inline_math"></a>
 
@@ -398,13 +406,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.inline_math.register"></a>
 
@@ -413,7 +421,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.proof_marker"></a>
 
@@ -444,13 +452,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.proof_marker.register"></a>
 
@@ -459,7 +467,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.proof_placement_context"></a>
 
@@ -490,12 +498,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.proof_placement_context.register"></a>
 
@@ -504,7 +512,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.prose_math"></a>
 
@@ -535,13 +543,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.prose_math.register"></a>
 
@@ -550,7 +558,7 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.math.shorthand"></a>
 
@@ -581,13 +589,13 @@ Configured value for `metadata`.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Source lines involved in this computation.
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **lines** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Source lines involved in this computation.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.math.shorthand.register"></a>
 
@@ -596,4 +604,4 @@ Check source.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

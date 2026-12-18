@@ -16,25 +16,25 @@ Acronym-definition and acronym-overuse checks.
 
 ### *class* hermeneia.rules.terminology.acronym_burden.AcronymDefinition(acronym, full_form, sentence_id, sentence_ordinal)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Acronymdefinition.
 
 <a id="hermeneia.rules.terminology.acronym_burden.AcronymDefinition.acronym"></a>
 
-#### acronym *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### acronym *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.terminology.acronym_burden.AcronymDefinition.full_form"></a>
 
-#### full_form *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### full_form *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.terminology.acronym_burden.AcronymDefinition.sentence_id"></a>
 
-#### sentence_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### sentence_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.terminology.acronym_burden.AcronymDefinition.sentence_ordinal"></a>
 
-#### sentence_ordinal *: [int](https://docs.python.org/3/library/functions.html#int)*
+#### sentence_ordinal *: [int](https://docs.python.org/3/builtins/functions.html#int)*
 
 <a id="hermeneia.rules.terminology.acronym_burden.AcronymBurdenRule"></a>
 
@@ -63,12 +63,12 @@ alias of `_AcronymBurdenOptions`
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.terminology.acronym_burden.register"></a>
 
@@ -77,7 +77,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.terminology.definition_before_use"></a>
 
@@ -108,12 +108,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.terminology.definition_before_use.register"></a>
 
@@ -122,7 +122,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.terminology.jargon_density"></a>
 
@@ -153,12 +153,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.terminology.jargon_density.register"></a>
 
@@ -167,4 +167,4 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

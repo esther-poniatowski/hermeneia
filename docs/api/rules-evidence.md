@@ -33,12 +33,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.evidence.claim_calibration.register"></a>
 
@@ -47,7 +47,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.evidence.imprecise_quantifier_without_citation"></a>
 
@@ -78,12 +78,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.evidence.imprecise_quantifier_without_citation.register"></a>
 
@@ -92,7 +92,7 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.evidence.qualitative_claim_without_quant_support"></a>
 
@@ -123,12 +123,12 @@ Configured value for `metadata`.
 Check.
 
 * **Parameters:**
-  * **doc** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Document instance to inspect.
-  * **ctx** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule evaluation context.
+  * **doc** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Document instance to inspect.
+  * **ctx** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule evaluation context.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [object](https://docs.python.org/3/library/functions.html#object)
+  [object](https://docs.python.org/3/builtins/functions.html#object)
 
 <a id="hermeneia.rules.evidence.qualitative_claim_without_quant_support.register"></a>
 
@@ -137,4 +137,4 @@ Check.
 Register.
 
 * **Parameters:**
-  **registry** ([*object*](https://docs.python.org/3/library/functions.html#object)) – Rule registry used to resolve implementations.
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

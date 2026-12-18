@@ -16,7 +16,7 @@ Revision planning from violations.
 
 ### *class* hermeneia.suggest.planner.RevisionPlanner(default_mode=SuggestionMode.TACTIC_ONLY)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Revisionplanner.
 
@@ -36,7 +36,7 @@ Initialize the instance.
 Build.
 
 * **Parameters:**
-  **violations** ([*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*Violation*](rules-base.md#hermeneia.rules.base.Violation) *]*) – Input value for `violations`.
+  **violations** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*Violation*](rules-base.md#hermeneia.rules.base.Violation) *]*) – Input value for `violations`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -54,17 +54,17 @@ Guarded candidate rewrites.
 
 ### *class* hermeneia.suggest.template.RewriteCandidate(tactic, candidate_rewrite=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Rewritecandidate.
 
 <a id="hermeneia.suggest.template.RewriteCandidate.tactic"></a>
 
-#### tactic *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### tactic *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.suggest.template.RewriteCandidate.candidate_rewrite"></a>
 
-#### candidate_rewrite *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### candidate_rewrite *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.suggest.template.rewrite_for_contraction"></a>
 
@@ -73,7 +73,7 @@ Rewritecandidate.
 Rewrite for contraction.
 
 * **Parameters:**
-  **contraction** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *None*) – Input value for `contraction`.
+  **contraction** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – Input value for `contraction`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -97,8 +97,8 @@ Rewrite for proof marker.
 Rewrite for nominalization.
 
 * **Parameters:**
-  * **nominalization** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *None*) – Input value for `nominalization`.
-  * **support_verb** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *None*) – Input value for `support_verb`.
+  * **nominalization** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – Input value for `nominalization`.
+  * **support_verb** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – Input value for `support_verb`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -111,8 +111,8 @@ Rewrite for nominalization.
 Rewrite for passive voice.
 
 * **Parameters:**
-  * **actor** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *None*) – Input value for `actor`.
-  * **participle** ([*str*](https://docs.python.org/3/library/stdtypes.html#str) *|* *None*) – Input value for `participle`.
+  * **actor** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – Input value for `actor`.
+  * **participle** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – Input value for `participle`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -125,7 +125,7 @@ Rewrite for passive voice.
 Tactic only.
 
 * **Parameters:**
-  **message** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input value for `message`.
+  **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input value for `message`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**

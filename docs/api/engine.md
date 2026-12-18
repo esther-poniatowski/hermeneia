@@ -16,43 +16,43 @@ Rule dispatch over a parsed, annotated document.
 
 ### *class* hermeneia.engine.detector.RuleDiagnostic(code, rule_id, message)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Rulediagnostic.
 
 <a id="hermeneia.engine.detector.RuleDiagnostic.code"></a>
 
-#### code *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### code *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.engine.detector.RuleDiagnostic.rule_id"></a>
 
-#### rule_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### rule_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.engine.detector.RuleDiagnostic.message"></a>
 
-#### message *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### message *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.engine.detector.DetectionResult"></a>
 
 ### *class* hermeneia.engine.detector.DetectionResult(violations, diagnostics=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Detectionresult.
 
 <a id="hermeneia.engine.detector.DetectionResult.violations"></a>
 
-#### violations *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[Violation](rules-base.md#hermeneia.rules.base.Violation), ...]*
+#### violations *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Violation](rules-base.md#hermeneia.rules.base.Violation), ...]*
 
 <a id="hermeneia.engine.detector.DetectionResult.diagnostics"></a>
 
-#### diagnostics *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[RuleDiagnostic](#hermeneia.engine.detector.RuleDiagnostic), ...]* *= ()*
+#### diagnostics *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[RuleDiagnostic](#hermeneia.engine.detector.RuleDiagnostic), ...]* *= ()*
 
 <a id="hermeneia.engine.detector.RuleDetector"></a>
 
 ### *class* hermeneia.engine.detector.RuleDetector(registry)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Ruledetector.
 
@@ -76,11 +76,17 @@ Detect.
   * **profile** ([*ResolvedProfile*](rules-base.md#hermeneia.rules.base.ResolvedProfile)) – Resolved profile controlling rule behavior.
   * **language_pack** ([*LanguagePack*](language.md#hermeneia.language.base.LanguagePack)) – Input value for `language_pack`.
   * **features** ([*FeatureStore*](document.md#hermeneia.document.indexes.FeatureStore)) – Input value for `features`.
-  * **debug_mode** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Input value for `debug_mode`.
+  * **debug_mode** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Input value for `debug_mode`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
   [DetectionResult](#hermeneia.engine.detector.DetectionResult)
+
+<a id="hermeneia.engine.detector.SENTENCE_LAYERS"></a>
+
+### hermeneia.engine.detector.SENTENCE_LAYERS *= frozenset({Layer.LOCAL_DISCOURSE, Layer.SURFACE_STYLE})*
+
+Layers of the rules applied to a structured source, whose strings are independent of each other.
 
 <a id="module-hermeneia.engine.registry"></a>
 
@@ -94,7 +100,7 @@ Application-layer rule registry.
 
 ### *class* hermeneia.engine.registry.RuleRegistration(metadata, rule_cls)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Ruleregistration.
 
@@ -104,13 +110,13 @@ Ruleregistration.
 
 <a id="hermeneia.engine.registry.RuleRegistration.rule_cls"></a>
 
-#### rule_cls *: [type](https://docs.python.org/3/library/functions.html#type)[[BaseRule](rules-base.md#hermeneia.rules.base.BaseRule)]*
+#### rule_cls *: [type](https://docs.python.org/3/builtins/functions.html#type)[[BaseRule](rules-base.md#hermeneia.rules.base.BaseRule)]*
 
 <a id="hermeneia.engine.registry.RuleRegistry"></a>
 
 ### *class* hermeneia.engine.registry.RuleRegistry
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Ruleregistry.
 
@@ -127,7 +133,7 @@ Initialize the instance.
 Add.
 
 * **Parameters:**
-  **rule_cls** ([*type*](https://docs.python.org/3/library/functions.html#type) *[*[*BaseRule*](rules-base.md#hermeneia.rules.base.BaseRule) *]*) – Input value for `rule_cls`.
+  **rule_cls** ([*type*](https://docs.python.org/3/builtins/functions.html#type) *[*[*BaseRule*](rules-base.md#hermeneia.rules.base.BaseRule) *]*) – Input value for `rule_cls`.
 
 <a id="hermeneia.engine.registry.RuleRegistry.get"></a>
 
@@ -136,7 +142,7 @@ Add.
 Get.
 
 * **Parameters:**
-  **rule_id** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input value for `rule_id`.
+  **rule_id** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input value for `rule_id`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -164,7 +170,7 @@ All.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[RuleRegistration](#hermeneia.engine.registry.RuleRegistration), …]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[RuleRegistration](#hermeneia.engine.registry.RuleRegistration), …]
 
 <a id="hermeneia.engine.registry.RuleRegistry.rule_ids"></a>
 
@@ -175,7 +181,7 @@ Rule ids.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), …]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), …]
 
 <a id="module-hermeneia.engine.runner"></a>
 
@@ -187,45 +193,57 @@ Application-level analysis orchestration.
 
 <a id="hermeneia.engine.runner.AnalysisInput"></a>
 
-### *class* hermeneia.engine.runner.AnalysisInput(path, source)
+### *class* hermeneia.engine.runner.AnalysisInput(path, source, source_kind=SourceKind.MARKDOWN, fields=(), line_map=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
-Analysisinput.
+One source to analyse, projected to Markdown when it is a structured file.
 
 <a id="hermeneia.engine.runner.AnalysisInput.path"></a>
 
-#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/library/constants.html#None)*
+#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 <a id="hermeneia.engine.runner.AnalysisInput.source"></a>
 
-#### source *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### source *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+<a id="hermeneia.engine.runner.AnalysisInput.source_kind"></a>
+
+#### source_kind *: [SourceKind](document.md#hermeneia.document.model.SourceKind)* *= 'markdown'*
+
+<a id="hermeneia.engine.runner.AnalysisInput.fields"></a>
+
+#### fields *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[FieldString](document.md#hermeneia.document.model.FieldString), ...]* *= ()*
+
+<a id="hermeneia.engine.runner.AnalysisInput.line_map"></a>
+
+#### line_map *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), ...]* *= ()*
 
 <a id="hermeneia.engine.runner.OperationalDiagnostic"></a>
 
 ### *class* hermeneia.engine.runner.OperationalDiagnostic(code, message, path=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Operationaldiagnostic.
 
 <a id="hermeneia.engine.runner.OperationalDiagnostic.code"></a>
 
-#### code *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### code *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.engine.runner.OperationalDiagnostic.message"></a>
 
-#### message *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### message *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.engine.runner.OperationalDiagnostic.path"></a>
 
-#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.engine.runner.AnalysisResult"></a>
 
 ### *class* hermeneia.engine.runner.AnalysisResult(document, profile, violations, report, diagnostics=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Analysisresult.
 
@@ -239,7 +257,7 @@ Analysisresult.
 
 <a id="hermeneia.engine.runner.AnalysisResult.violations"></a>
 
-#### violations *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[Violation](rules-base.md#hermeneia.rules.base.Violation), ...]*
+#### violations *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[Violation](rules-base.md#hermeneia.rules.base.Violation), ...]*
 
 <a id="hermeneia.engine.runner.AnalysisResult.report"></a>
 
@@ -247,29 +265,29 @@ Analysisresult.
 
 <a id="hermeneia.engine.runner.AnalysisResult.diagnostics"></a>
 
-#### diagnostics *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[OperationalDiagnostic](#hermeneia.engine.runner.OperationalDiagnostic), ...]* *= ()*
+#### diagnostics *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[OperationalDiagnostic](#hermeneia.engine.runner.OperationalDiagnostic), ...]* *= ()*
 
 <a id="hermeneia.engine.runner.BatchAnalysisResult"></a>
 
 ### *class* hermeneia.engine.runner.BatchAnalysisResult(results, diagnostics=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Batchanalysisresult.
 
 <a id="hermeneia.engine.runner.BatchAnalysisResult.results"></a>
 
-#### results *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[AnalysisResult](#hermeneia.engine.runner.AnalysisResult), ...]*
+#### results *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[AnalysisResult](#hermeneia.engine.runner.AnalysisResult), ...]*
 
 <a id="hermeneia.engine.runner.BatchAnalysisResult.diagnostics"></a>
 
-#### diagnostics *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[OperationalDiagnostic](#hermeneia.engine.runner.OperationalDiagnostic), ...]* *= ()*
+#### diagnostics *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[OperationalDiagnostic](#hermeneia.engine.runner.OperationalDiagnostic), ...]* *= ()*
 
 <a id="hermeneia.engine.runner.AnnotationResult"></a>
 
 ### *class* hermeneia.engine.runner.AnnotationResult(document, diagnostics=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Annotationresult.
 
@@ -279,31 +297,31 @@ Annotationresult.
 
 <a id="hermeneia.engine.runner.AnnotationResult.diagnostics"></a>
 
-#### diagnostics *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### diagnostics *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.engine.runner.AnalysisPolicy"></a>
 
 ### *class* hermeneia.engine.runner.AnalysisPolicy(scoring_aggregation='hierarchical', scoring_output=frozenset({'global_score', 'layer_scores', 'violation_list'}), debug_mode=False, suggestions_enabled=True, suggestion_default_mode=SuggestionMode.TACTIC_ONLY)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Analysispolicy.
 
 <a id="hermeneia.engine.runner.AnalysisPolicy.scoring_aggregation"></a>
 
-#### scoring_aggregation *: [str](https://docs.python.org/3/library/stdtypes.html#str)* *= 'hierarchical'*
+#### scoring_aggregation *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)* *= 'hierarchical'*
 
 <a id="hermeneia.engine.runner.AnalysisPolicy.scoring_output"></a>
 
-#### scoring_output *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({'global_score', 'layer_scores', 'violation_list'})*
+#### scoring_output *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({'global_score', 'layer_scores', 'violation_list'})*
 
 <a id="hermeneia.engine.runner.AnalysisPolicy.debug_mode"></a>
 
-#### debug_mode *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### debug_mode *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 <a id="hermeneia.engine.runner.AnalysisPolicy.suggestions_enabled"></a>
 
-#### suggestions_enabled *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= True*
+#### suggestions_enabled *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= True*
 
 <a id="hermeneia.engine.runner.AnalysisPolicy.suggestion_default_mode"></a>
 
@@ -327,13 +345,13 @@ Annotate.
   * **document** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
   * **profile** ([*ResolvedProfile*](rules-base.md#hermeneia.rules.base.ResolvedProfile)) – Resolved profile controlling rule behavior.
 * **Raises:**
-  [**NotImplementedError**](https://docs.python.org/3/library/exceptions.html#NotImplementedError) – Raised under documented error conditions.
+  [**NotImplementedError**](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) – Raised under documented error conditions.
 
 <a id="hermeneia.engine.runner.AnalysisRunner"></a>
 
 ### *class* hermeneia.engine.runner.AnalysisRunner(parser, annotator, registry, language_pack, embedding_backend, policy=None)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Concrete orchestration for parse -> annotate -> feature -> detect -> score -> report.
 
@@ -358,7 +376,7 @@ Initialize the instance.
 Analyze.
 
 * **Parameters:**
-  * **inputs** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*AnalysisInput*](#hermeneia.engine.runner.AnalysisInput) *,*  *...* *]*) – Input value for `inputs`.
+  * **inputs** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*AnalysisInput*](#hermeneia.engine.runner.AnalysisInput) *,*  *...* *]*) – Input value for `inputs`.
   * **profile** ([*ResolvedProfile*](rules-base.md#hermeneia.rules.base.ResolvedProfile)) – Resolved profile controlling rule behavior.
 * **Returns:**
   Resulting value produced by this call.

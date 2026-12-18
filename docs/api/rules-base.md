@@ -136,17 +136,17 @@ Suggestionmode.
 
 ### *class* hermeneia.rules.base.RuleMetadata(rule_id, label, layer, tractability, kind, default_severity, supported_languages, default_weight=1.0, default_options=<factory>, profiles_active=frozenset({}), abstain_when_flags=frozenset({}), evidence_fields=(), suggestion_mode=SuggestionMode.TACTIC_ONLY, experimental=False)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Rulemetadata.
 
 <a id="hermeneia.rules.base.RuleMetadata.rule_id"></a>
 
-#### rule_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### rule_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.RuleMetadata.label"></a>
 
-#### label *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### label *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.RuleMetadata.layer"></a>
 
@@ -166,27 +166,27 @@ Rulemetadata.
 
 <a id="hermeneia.rules.base.RuleMetadata.supported_languages"></a>
 
-#### supported_languages *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]*
+#### supported_languages *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 <a id="hermeneia.rules.base.RuleMetadata.default_weight"></a>
 
-#### default_weight *: [float](https://docs.python.org/3/library/functions.html#float)* *= 1.0*
+#### default_weight *: [float](https://docs.python.org/3/builtins/functions.html#float)* *= 1.0*
 
 <a id="hermeneia.rules.base.RuleMetadata.default_options"></a>
 
-#### default_options *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [object](https://docs.python.org/3/library/functions.html#object)]*
+#### default_options *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [object](https://docs.python.org/3/builtins/functions.html#object)]*
 
 <a id="hermeneia.rules.base.RuleMetadata.profiles_active"></a>
 
-#### profiles_active *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({})*
+#### profiles_active *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({})*
 
 <a id="hermeneia.rules.base.RuleMetadata.abstain_when_flags"></a>
 
-#### abstain_when_flags *: [frozenset](https://docs.python.org/3/library/stdtypes.html#frozenset)[[str](https://docs.python.org/3/library/stdtypes.html#str)]* *= frozenset({})*
+#### abstain_when_flags *: [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= frozenset({})*
 
 <a id="hermeneia.rules.base.RuleMetadata.evidence_fields"></a>
 
-#### evidence_fields *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### evidence_fields *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.rules.base.RuleMetadata.suggestion_mode"></a>
 
@@ -194,47 +194,47 @@ Rulemetadata.
 
 <a id="hermeneia.rules.base.RuleMetadata.experimental"></a>
 
-#### experimental *: [bool](https://docs.python.org/3/library/functions.html#bool)* *= False*
+#### experimental *: [bool](https://docs.python.org/3/builtins/functions.html#bool)* *= False*
 
 <a id="hermeneia.rules.base.RuleEvidence"></a>
 
 ### *class* hermeneia.rules.base.RuleEvidence(features, score=None, threshold=None, upstream_limits=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Ruleevidence.
 
 <a id="hermeneia.rules.base.RuleEvidence.features"></a>
 
-#### features *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
+#### features *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [Any](https://docs.python.org/3/library/typing.html#typing.Any)]*
 
 <a id="hermeneia.rules.base.RuleEvidence.score"></a>
 
-#### score *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### score *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.rules.base.RuleEvidence.threshold"></a>
 
-#### threshold *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### threshold *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.rules.base.RuleEvidence.upstream_limits"></a>
 
-#### upstream_limits *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### upstream_limits *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.rules.base.Violation"></a>
 
 ### *class* hermeneia.rules.base.Violation(rule_id, message, span, severity, layer, evidence=None, confidence=None, rationale=None, rewrite_tactics=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Violation.
 
 <a id="hermeneia.rules.base.Violation.rule_id"></a>
 
-#### rule_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### rule_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.Violation.message"></a>
 
-#### message *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### message *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.Violation.span"></a>
 
@@ -250,25 +250,25 @@ Violation.
 
 <a id="hermeneia.rules.base.Violation.evidence"></a>
 
-#### evidence *: [RuleEvidence](#hermeneia.rules.base.RuleEvidence) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### evidence *: [RuleEvidence](#hermeneia.rules.base.RuleEvidence) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.rules.base.Violation.confidence"></a>
 
-#### confidence *: [float](https://docs.python.org/3/library/functions.html#float) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### confidence *: [float](https://docs.python.org/3/builtins/functions.html#float) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.rules.base.Violation.rationale"></a>
 
-#### rationale *: [str](https://docs.python.org/3/library/stdtypes.html#str) | [None](https://docs.python.org/3/library/constants.html#None)* *= None*
+#### rationale *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.rules.base.Violation.rewrite_tactics"></a>
 
-#### rewrite_tactics *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### rewrite_tactics *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings"></a>
 
 ### *class* hermeneia.rules.base.ResolvedRuleSettings(metadata, enabled, severity, weight, options=<factory>, extra_patterns=(), silenced_patterns=())
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Resolvedrulesettings.
 
@@ -278,7 +278,7 @@ Resolvedrulesettings.
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.enabled"></a>
 
-#### enabled *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### enabled *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.severity"></a>
 
@@ -286,19 +286,19 @@ Resolvedrulesettings.
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.weight"></a>
 
-#### weight *: [float](https://docs.python.org/3/library/functions.html#float)*
+#### weight *: [float](https://docs.python.org/3/builtins/functions.html#float)*
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.options"></a>
 
-#### options *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [object](https://docs.python.org/3/library/functions.html#object)]*
+#### options *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [object](https://docs.python.org/3/builtins/functions.html#object)]*
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.extra_patterns"></a>
 
-#### extra_patterns *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### extra_patterns *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.silenced_patterns"></a>
 
-#### silenced_patterns *: [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), ...]* *= ()*
+#### silenced_patterns *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]* *= ()*
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.int_option"></a>
 
@@ -307,12 +307,12 @@ Resolvedrulesettings.
 Int option.
 
 * **Parameters:**
-  * **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input value for `key`.
-  * **default** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Input value for `default`.
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input value for `key`.
+  * **default** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Input value for `default`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.float_option"></a>
 
@@ -321,12 +321,12 @@ Int option.
 Float option.
 
 * **Parameters:**
-  * **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input value for `key`.
-  * **default** ([*float*](https://docs.python.org/3/library/functions.html#float)) – Input value for `default`.
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input value for `key`.
+  * **default** ([*float*](https://docs.python.org/3/builtins/functions.html#float)) – Input value for `default`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [float](https://docs.python.org/3/library/functions.html#float)
+  [float](https://docs.python.org/3/builtins/functions.html#float)
 
 <a id="hermeneia.rules.base.ResolvedRuleSettings.bool_option"></a>
 
@@ -335,58 +335,58 @@ Float option.
 Bool option.
 
 * **Parameters:**
-  * **key** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input value for `key`.
-  * **default** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Input value for `default`.
+  * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input value for `key`.
+  * **default** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Input value for `default`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 * **Raises:**
-  [**ValueError**](https://docs.python.org/3/library/exceptions.html#ValueError) – Raised under documented error conditions.
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – Raised under documented error conditions.
 
 <a id="hermeneia.rules.base.ResolvedProfile"></a>
 
 ### *class* hermeneia.rules.base.ResolvedProfile(profile_name, audience, genre, section, register, language, strict_validation, enable_experimental, rules)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Resolvedprofile.
 
 <a id="hermeneia.rules.base.ResolvedProfile.profile_name"></a>
 
-#### profile_name *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### profile_name *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.audience"></a>
 
-#### audience *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### audience *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.genre"></a>
 
-#### genre *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### genre *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.section"></a>
 
-#### section *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### section *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.register"></a>
 
-#### register *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### register *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.language"></a>
 
-#### language *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### language *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.strict_validation"></a>
 
-#### strict_validation *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### strict_validation *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.enable_experimental"></a>
 
-#### enable_experimental *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### enable_experimental *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="hermeneia.rules.base.ResolvedProfile.rules"></a>
 
-#### rules *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/library/stdtypes.html#str), [ResolvedRuleSettings](#hermeneia.rules.base.ResolvedRuleSettings)]*
+#### rules *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [ResolvedRuleSettings](#hermeneia.rules.base.ResolvedRuleSettings)]*
 
 <a id="hermeneia.rules.base.ResolvedProfile.active_rules"></a>
 
@@ -397,27 +397,27 @@ Active rules.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[ResolvedRuleSettings](#hermeneia.rules.base.ResolvedRuleSettings), …]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[ResolvedRuleSettings](#hermeneia.rules.base.ResolvedRuleSettings), …]
 
 <a id="hermeneia.rules.base.RuntimeCapabilities"></a>
 
 ### *class* hermeneia.rules.base.RuntimeCapabilities(embeddings_available, debug_mode, experimental_rules_enabled)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Runtime capability flags available during rule execution.
 
 <a id="hermeneia.rules.base.RuntimeCapabilities.embeddings_available"></a>
 
-#### embeddings_available *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### embeddings_available *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="hermeneia.rules.base.RuntimeCapabilities.debug_mode"></a>
 
-#### debug_mode *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### debug_mode *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="hermeneia.rules.base.RuntimeCapabilities.experimental_rules_enabled"></a>
 
-#### experimental_rules_enabled *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### experimental_rules_enabled *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 <a id="hermeneia.rules.base.RuntimeCapabilities.defaults"></a>
 
@@ -434,7 +434,7 @@ Defaults.
 
 ### *class* hermeneia.rules.base.RuleContext(profile, language_pack, features, capabilities=<factory>)
 
-Bases: [`object`](https://docs.python.org/3/library/functions.html#object)
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Shared runtime context passed to rule evaluations.
 
@@ -456,36 +456,36 @@ Shared runtime context passed to rule evaluations.
 
 <a id="hermeneia.rules.base.RuleContext.embeddings_available"></a>
 
-#### *property* embeddings_available *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### *property* embeddings_available *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Embeddings available.
 
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="hermeneia.rules.base.RuleContext.debug_mode"></a>
 
-#### *property* debug_mode *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### *property* debug_mode *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Debug mode.
 
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="hermeneia.rules.base.RuleContext.enable_experimental"></a>
 
-#### *property* enable_experimental *: [bool](https://docs.python.org/3/library/functions.html#bool)*
+#### *property* enable_experimental *: [bool](https://docs.python.org/3/builtins/functions.html#bool)*
 
 Enable experimental.
 
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="hermeneia.rules.base.BaseRule"></a>
 
@@ -506,7 +506,7 @@ Configured value for `metadata`.
 
 <a id="hermeneia.rules.base.BaseRule.options_model"></a>
 
-#### options_model *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[[type](https://docs.python.org/3/library/functions.html#type)[[object](https://docs.python.org/3/library/functions.html#object)] | [None](https://docs.python.org/3/library/constants.html#None)]* *= None*
+#### options_model *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[[type](https://docs.python.org/3/builtins/functions.html#type)[[object](https://docs.python.org/3/builtins/functions.html#object)] | [None](https://docs.python.org/3/builtins/constants.html#None)]* *= None*
 
 Configured value for `options_model`.
 
@@ -518,14 +518,14 @@ Initialize the instance.
 
 <a id="hermeneia.rules.base.BaseRule.rule_id"></a>
 
-#### *property* rule_id *: [str](https://docs.python.org/3/library/stdtypes.html#str)*
+#### *property* rule_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
 
 Rule id.
 
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="hermeneia.rules.base.BaseRule.should_abstain"></a>
 
@@ -534,11 +534,11 @@ Rule id.
 Should abstain.
 
 * **Parameters:**
-  **annotation_flags** ([*frozenset*](https://docs.python.org/3/library/stdtypes.html#frozenset) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Input value for `annotation_flags`.
+  **annotation_flags** ([*frozenset*](https://docs.python.org/3/builtins/stdtypes.html#frozenset) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Input value for `annotation_flags`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="hermeneia.rules.base.BaseRule.check"></a>
 
@@ -565,7 +565,7 @@ Rule base class for source-line and source-span checks.
 Check source.
 
 * **Parameters:**
-  * **lines** ([*list*](https://docs.python.org/3/library/stdtypes.html#list) *[*[*SourceLine*](document.md#hermeneia.document.model.SourceLine) *]*) – Source lines involved in this computation.
+  * **lines** ([*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*SourceLine*](document.md#hermeneia.document.model.SourceLine) *]*) – Source lines involved in this computation.
   * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
   * **ctx** ([*RuleContext*](#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
 
@@ -581,23 +581,23 @@ Check.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [list](https://docs.python.org/3/library/stdtypes.html#list)[[Violation](#hermeneia.rules.base.Violation)]
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](#hermeneia.rules.base.Violation)]
 
 <a id="hermeneia.rules.base.AnnotatedRule"></a>
 
 ### *class* hermeneia.rules.base.AnnotatedRule(settings)
 
-Bases: [`BaseRule`](#hermeneia.rules.base.BaseRule)
+Bases: [`BaseRule`](#hermeneia.rules.base.BaseRule), [`ABC`](https://docs.python.org/3/library/abc.html#abc.ABC)
 
-Annotatedrule.
+Abstract base of the rules that read the linguistic annotation of sentences.
 
 <a id="hermeneia.rules.base.HeuristicSemanticRule"></a>
 
 ### *class* hermeneia.rules.base.HeuristicSemanticRule(settings)
 
-Bases: [`BaseRule`](#hermeneia.rules.base.BaseRule)
+Bases: [`BaseRule`](#hermeneia.rules.base.BaseRule), [`ABC`](https://docs.python.org/3/library/abc.html#abc.ABC)
 
-Heuristicsemanticrule.
+Abstract base of the rules that approximate a semantic criterion by a heuristic.
 
 <a id="module-hermeneia.rules.common"></a>
 
@@ -626,7 +626,7 @@ Iter blocks.
 
 * **Parameters:**
   * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
-  * **kinds** ([*set*](https://docs.python.org/3/library/stdtypes.html#set) *[*[*BlockKind*](document.md#hermeneia.document.model.BlockKind) *]*  *|* *None*) – Input value for `kinds`.
+  * **kinds** ([*set*](https://docs.python.org/3/builtins/stdtypes.html#set) *[*[*BlockKind*](document.md#hermeneia.document.model.BlockKind) *]*  *|* *None*) – Input value for `kinds`.
 * **Yields:**
   *Iterable[Block]* – Items yielded by this iterator.
 
@@ -641,7 +641,7 @@ Sentence word count.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [int](https://docs.python.org/3/library/functions.html#int)
+  [int](https://docs.python.org/3/builtins/functions.html#int)
 
 <a id="hermeneia.rules.common.sentence_lemmas"></a>
 
@@ -654,7 +654,7 @@ Sentence lemmas.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [set](https://docs.python.org/3/library/stdtypes.html#set)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [set](https://docs.python.org/3/builtins/stdtypes.html#set)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="hermeneia.rules.common.matched_sentence_markers"></a>
 
@@ -664,11 +664,11 @@ Matched sentence markers.
 
 * **Parameters:**
   * **sentence** ([*Sentence*](document.md#hermeneia.document.model.Sentence)) – Input value for `sentence`.
-  * **markers** (*Iterable* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Input value for `markers`.
+  * **markers** (*Iterable* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Input value for `markers`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), …]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), …]
 
 <a id="hermeneia.rules.common.sentence_has_marker"></a>
 
@@ -678,11 +678,11 @@ Sentence has marker.
 
 * **Parameters:**
   * **sentence** ([*Sentence*](document.md#hermeneia.document.model.Sentence)) – Input value for `sentence`.
-  * **markers** (*Iterable* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Input value for `markers`.
+  * **markers** (*Iterable* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Input value for `markers`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="hermeneia.rules.common.text_has_marker"></a>
 
@@ -691,12 +691,12 @@ Sentence has marker.
 Text has marker.
 
 * **Parameters:**
-  * **text** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Text content to process.
-  * **markers** (*Iterable* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Input value for `markers`.
+  * **text** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Text content to process.
+  * **markers** (*Iterable* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Input value for `markers`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [bool](https://docs.python.org/3/library/functions.html#bool)
+  [bool](https://docs.python.org/3/builtins/functions.html#bool)
 
 <a id="hermeneia.rules.common.line_text_outside_excluded"></a>
 
@@ -709,7 +709,7 @@ Line text outside excluded.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="hermeneia.rules.common.match_allowed"></a>
 
@@ -719,11 +719,11 @@ Match allowed.
 
 * **Parameters:**
   * **line** ([*SourceLine*](document.md#hermeneia.document.model.SourceLine)) – Input value for `line`.
-  * **pattern** ([*re.Pattern*](https://docs.python.org/3/library/re.html#re.Pattern) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Input value for `pattern`.
+  * **pattern** ([*re.Pattern*](https://docs.python.org/3/library/re.html#re.Pattern) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Input value for `pattern`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [re.Match](https://docs.python.org/3/library/re.html#re.Match)[[str](https://docs.python.org/3/library/stdtypes.html#str)] | None
+  [re.Match](https://docs.python.org/3/library/re.html#re.Match)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)] | None
 
 <a id="hermeneia.rules.common.block_text"></a>
 
@@ -736,7 +736,7 @@ Block text.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 <a id="hermeneia.rules.common.previous_prose_block"></a>
 
@@ -746,7 +746,7 @@ Previous prose block.
 
 * **Parameters:**
   * **blocks** (*Sequence* *[*[*Block*](document.md#hermeneia.document.model.Block) *]*) – Input value for `blocks`.
-  * **before_index** ([*int*](https://docs.python.org/3/library/functions.html#int)) – Input value for `before_index`.
+  * **before_index** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Input value for `before_index`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
@@ -763,7 +763,7 @@ Upstream limits.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), …]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), …]
 
 <a id="hermeneia.rules.common.span_from_lines"></a>
 
@@ -803,7 +803,7 @@ Walk the built-in rule packages and call register(registry) where present.
 Load a plugin module exposing the same register(registry) protocol.
 
 * **Parameters:**
-  * **module_name** ([*str*](https://docs.python.org/3/library/stdtypes.html#str)) – Input value for `module_name`.
+  * **module_name** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Input value for `module_name`.
   * **registry** ([*RuleRegistry*](engine.md#hermeneia.engine.registry.RuleRegistry)) – Rule registry used to resolve implementations.
 
 <a id="module-hermeneia.rules.patterns"></a>
@@ -821,11 +821,11 @@ Shared regex skeleton builders for rule matching.
 Normalize phrases.
 
 * **Parameters:**
-  **phrases** (*Iterable* *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *]*) – Input value for `phrases`.
+  **phrases** (*Iterable* *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *]*) – Input value for `phrases`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [tuple](https://docs.python.org/3/library/stdtypes.html#tuple)[[str](https://docs.python.org/3/library/stdtypes.html#str), …]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), …]
 
 <a id="hermeneia.rules.patterns.compile_leading_phrase_regex"></a>
 
@@ -834,11 +834,11 @@ Normalize phrases.
 Compile leading phrase regex.
 
 * **Parameters:**
-  **phrases** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Input value for `phrases`.
+  **phrases** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Input value for `phrases`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="hermeneia.rules.patterns.compile_inline_phrase_regex"></a>
 
@@ -847,11 +847,11 @@ Compile leading phrase regex.
 Compile inline phrase regex.
 
 * **Parameters:**
-  **phrases** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Input value for `phrases`.
+  **phrases** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Input value for `phrases`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="hermeneia.rules.patterns.compile_structured_leading_term_regex"></a>
 
@@ -860,11 +860,11 @@ Compile inline phrase regex.
 Compile structured leading term regex.
 
 * **Parameters:**
-  **terms** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Input value for `terms`.
+  **terms** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Input value for `terms`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="hermeneia.rules.patterns.compile_prefixed_term_regex"></a>
 
@@ -873,13 +873,13 @@ Compile structured leading term regex.
 Compile prefixed term regex.
 
 * **Parameters:**
-  * **prefixes** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Input value for `prefixes`.
-  * **terms** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Input value for `terms`.
-  * **anchored** ([*bool*](https://docs.python.org/3/library/functions.html#bool)) – Input value for `anchored`.
+  * **prefixes** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Input value for `prefixes`.
+  * **terms** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Input value for `terms`.
+  * **anchored** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – Input value for `anchored`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
 <a id="hermeneia.rules.patterns.compile_hyphen_suffix_regex"></a>
 
@@ -888,8 +888,151 @@ Compile prefixed term regex.
 Compile hyphen suffix regex.
 
 * **Parameters:**
-  **suffixes** ([*tuple*](https://docs.python.org/3/library/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/library/stdtypes.html#str) *,*  *...* *]*) – Input value for `suffixes`.
+  **suffixes** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *,*  *...* *]*) – Input value for `suffixes`.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/library/stdtypes.html#str)]
+  [re.Pattern](https://docs.python.org/3/library/re.html#re.Pattern)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
+
+<a id="module-hermeneia.rules.clauses"></a>
+
+<a id="clause-helpers"></a>
+
+## Clause helpers
+
+Clause-level helpers shared by the rules reading the dependency tree of a sentence.
+
+The annotator stores, for each token, the index of its head within the same sentence, so a sentence
+holds a complete dependency tree. The helpers below locate relative clauses, their relativizers and
+their subjects in that tree, for the rules governing relative clauses and subjects.
+
+<a id="hermeneia.rules.clauses.RELATIVIZERS"></a>
+
+### hermeneia.rules.clauses.RELATIVIZERS *= frozenset({'that', 'which', 'who', 'whom', 'whose'})*
+
+Words introducing a relative clause.
+
+<a id="hermeneia.rules.clauses.SUBJECTS"></a>
+
+### hermeneia.rules.clauses.SUBJECTS *= frozenset({'csubj', 'csubjpass', 'nsubj', 'nsubjpass'})*
+
+Dependency labels of a grammatical subject.
+
+<a id="hermeneia.rules.clauses.OBJECTS"></a>
+
+### hermeneia.rules.clauses.OBJECTS *= frozenset({'dobj', 'obj', 'pobj'})*
+
+Dependency labels of an object of a verb or a preposition.
+
+<a id="hermeneia.rules.clauses.MODALS"></a>
+
+### hermeneia.rules.clauses.MODALS *= frozenset({'can', 'could', 'may', 'might', 'must', 'shall', 'should', 'will', 'would'})*
+
+Modal auxiliaries stating an obligation, an ability or a possibility.
+
+<a id="hermeneia.rules.clauses.PROSE_BLOCKS"></a>
+
+### hermeneia.rules.clauses.PROSE_BLOCKS *= frozenset({BlockKind.ADMONITION, BlockKind.BLOCK_QUOTE, BlockKind.FOOTNOTE, BlockKind.LIST_ITEM, BlockKind.PARAGRAPH, BlockKind.TABLE_CELL})*
+
+Blocks holding prose, as opposed to code, mathematics or containers.
+
+<a id="hermeneia.rules.clauses.RelativeClause"></a>
+
+### *class* hermeneia.rules.clauses.RelativeClause(head, verb, relativizer, subject)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A relative clause, located by token indices within its sentence.
+
+* **Parameters:**
+  * **head** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Noun modified by the clause.
+  * **verb** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Verb heading the clause.
+  * **relativizer** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *|* *None*) – Word introducing the clause, absent when the clause omits it.
+  * **subject** ([*int*](https://docs.python.org/3/builtins/functions.html#int) *|* *None*) – Subject of the clause other than its relativizer, present in an object relative.
+
+<a id="hermeneia.rules.clauses.RelativeClause.head"></a>
+
+#### head *: [int](https://docs.python.org/3/builtins/functions.html#int)*
+
+<a id="hermeneia.rules.clauses.RelativeClause.verb"></a>
+
+#### verb *: [int](https://docs.python.org/3/builtins/functions.html#int)*
+
+<a id="hermeneia.rules.clauses.RelativeClause.relativizer"></a>
+
+#### relativizer *: [int](https://docs.python.org/3/builtins/functions.html#int) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+<a id="hermeneia.rules.clauses.RelativeClause.subject"></a>
+
+#### subject *: [int](https://docs.python.org/3/builtins/functions.html#int) | [None](https://docs.python.org/3/builtins/constants.html#None)*
+
+<a id="hermeneia.rules.clauses.prose_sentences"></a>
+
+### hermeneia.rules.clauses.prose_sentences(doc)
+
+Yield each prose sentence with its block and its position in that block.
+
+<a id="hermeneia.rules.clauses.in_inline_code"></a>
+
+### hermeneia.rules.clauses.in_inline_code(sentence, token)
+
+Whether a token lies inside an inline code span.
+
+A code span quotes material and states no claim. A paragraph masks its code spans as inline
+nodes, whereas a table cell keeps their backticks in its text, so a token preceded by an odd
+number of backticks lies inside a span.
+
+<a id="hermeneia.rules.clauses.children"></a>
+
+### hermeneia.rules.clauses.children(tokens, index)
+
+Return the indices of the tokens whose head is the token at `index`.
+
+<a id="hermeneia.rules.clauses.root"></a>
+
+### hermeneia.rules.clauses.root(tokens)
+
+Return the index of the root of a sentence.
+
+The annotator may record the root as its own head instead of leaving its head empty, so both
+forms are read as the root.
+
+<a id="hermeneia.rules.clauses.first_word"></a>
+
+### hermeneia.rules.clauses.first_word(tokens)
+
+Return the index of the first alphabetic token of a sentence.
+
+<a id="hermeneia.rules.clauses.lemma"></a>
+
+### hermeneia.rules.clauses.lemma(token)
+
+Return the lowercase lemma of a token, or its text when no lemma is known.
+
+<a id="hermeneia.rules.clauses.relative_clauses"></a>
+
+### hermeneia.rules.clauses.relative_clauses(tokens)
+
+Locate the relative clauses of a sentence.
+
+A clause is a verb labelled `relcl` whose head precedes it. Its relativizer is a relative
+word standing between the head and the verb, and its subject is a subject of the verb other than
+that relativizer.
+
+<a id="hermeneia.rules.clauses.token_span"></a>
+
+### hermeneia.rules.clauses.token_span(tokens, start, end)
+
+Return the source span running from the token at `start` to the token at `end`.
+
+<a id="hermeneia.rules.clauses.finding"></a>
+
+### hermeneia.rules.clauses.finding(rule, span, message, check, tactic, confidence=0.75)
+
+Build a violation of a rule, with the check that fired and one rewrite tactic.
+
+<a id="hermeneia.rules.clauses.clause_metadata"></a>
+
+### hermeneia.rules.clauses.clause_metadata(rule_id, label, severity=Severity.WARNING, layer=Layer.SURFACE_STYLE)
+
+Return the metadata of a clause-level rule, a soft heuristic reading the dependency tree.

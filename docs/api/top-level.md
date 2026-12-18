@@ -17,4 +17,4 @@ Format diagnostic information on package and platform.
 * **Returns:**
   Resulting value produced by this call.
 * **Return type:**
-  [str](https://docs.python.org/3/library/stdtypes.html#str)
+  [str](https://docs.python.org/3/builtins/stdtypes.html#str)
