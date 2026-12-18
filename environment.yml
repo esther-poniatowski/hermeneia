@@ -14,10 +14,10 @@ dependencies:
   - spacy=3.8.*            # NLP annotation runtime
   - spacy-model-en_core_web_sm=3.8.0  # pinned English spaCy model
   # Development tools
-  - black                  # code formatting
-  - mypy                   # static type checking
+  - black==26.10.1         # code formatting
+  - mypy==2.4.1            # static type checking
   - mypy_extensions
-  - pylint                 # code linting
+  - pylint==4.1.3          # code linting
   - pyright                # static type analysis
   # Testing
   - pytest
