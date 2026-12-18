@@ -1,5 +1,4 @@
-"""Language-pack contracts and shared settings.
-"""
+"""Language-pack contracts and shared settings."""
 
 from __future__ import annotations
 

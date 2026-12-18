@@ -933,19 +933,11 @@ def test_math_proof_placement_context_rule_emits(registry, language_pack, resear
     assert violations[0].rule_id == "math.proof_placement_context"
 
 
-def test_math_display_followup_interpretation_rule_emits(
-    registry, language_pack
-) -> None:
-    source = (
-        "We derive the bound:\n\n$$\na=b+c+d+e+f+g\n$$\n\n" "The claim is immediate.\n"
-    )
+def test_math_display_followup_interpretation_rule_emits(registry, language_pack) -> None:
+    source = "We derive the bound:\n\n$$\na=b+c+d+e+f+g\n$$\n\n" "The claim is immediate.\n"
     document = _parse(language_pack, source)
-    profile = _profile_for_rule(
-        registry, language_pack, "math.display_followup_interpretation"
-    )
-    context = RuleContext(
-        profile, language_pack, FeatureStore(document, document.indexes)
-    )
+    profile = _profile_for_rule(registry, language_pack, "math.display_followup_interpretation")
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["math.display_followup_interpretation"])
     violations = rule.check(document, context)
     assert len(violations) == 1
@@ -974,12 +966,8 @@ def test_math_display_followup_interpretation_rule_accepts_interpretive_followup
         "The equation shows how the correction term controls the residual.\n"
     )
     document = _parse(language_pack, source)
-    profile = _profile_for_rule(
-        registry, language_pack, "math.display_followup_interpretation"
-    )
-    context = RuleContext(
-        profile, language_pack, FeatureStore(document, document.indexes)
-    )
+    profile = _profile_for_rule(registry, language_pack, "math.display_followup_interpretation")
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["math.display_followup_interpretation"])
     violations = rule.check(document, context)
     assert violations == []
@@ -990,12 +978,8 @@ def test_math_display_followup_interpretation_rule_skips_bare_pronoun_followup(
 ) -> None:
     source = "We derive the bound:\n\n$$\na=b+c+d+e+f+g\n$$\n\nIt follows.\n"
     document = _parse(language_pack, source)
-    profile = _profile_for_rule(
-        registry, language_pack, "math.display_followup_interpretation"
-    )
-    context = RuleContext(
-        profile, language_pack, FeatureStore(document, document.indexes)
-    )
+    profile = _profile_for_rule(registry, language_pack, "math.display_followup_interpretation")
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
     rule = registry.instantiate(profile.rules["math.display_followup_interpretation"])
     violations = rule.check(document, context)
     assert violations == []

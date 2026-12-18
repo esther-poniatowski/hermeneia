@@ -1,5 +1,4 @@
-"""Guarded candidate rewrites.
-"""
+"""Guarded candidate rewrites."""
 
 from __future__ import annotations
 

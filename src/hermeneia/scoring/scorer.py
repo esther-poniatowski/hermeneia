@@ -1,5 +1,4 @@
-"""Hierarchical scoring over violation sets.
-"""
+"""Hierarchical scoring over violation sets."""
 
 from __future__ import annotations
 

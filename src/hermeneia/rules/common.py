@@ -1,5 +1,4 @@
-"""Shared helper logic for built-in rules.
-"""
+"""Shared helper logic for built-in rules."""
 
 from __future__ import annotations
 

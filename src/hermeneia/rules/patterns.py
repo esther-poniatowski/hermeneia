@@ -1,5 +1,4 @@
-"""Shared regex skeleton builders for rule matching.
-"""
+"""Shared regex skeleton builders for rule matching."""
 
 from __future__ import annotations
 

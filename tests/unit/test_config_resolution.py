@@ -206,9 +206,7 @@ def test_display_followup_interpretation_is_opt_in(registry, language_pack) -> N
         assert "math.display_followup_interpretation" not in profile.rules
 
     explicit_profile = resolver.resolve(
-        parse_project_config(
-            {"rules": {"active": ["math.display_followup_interpretation"]}}
-        ),
+        parse_project_config({"rules": {"active": ["math.display_followup_interpretation"]}}),
         language_pack,
     )
     assert "math.display_followup_interpretation" in explicit_profile.rules

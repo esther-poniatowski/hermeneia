@@ -1,5 +1,4 @@
-"""Rule-domain types and base classes.
-"""
+"""Rule-domain types and base classes."""
 
 from __future__ import annotations
 

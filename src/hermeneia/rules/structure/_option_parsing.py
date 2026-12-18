@@ -1,5 +1,4 @@
-"""Shared option parsing helpers for structure rules.
-"""
+"""Shared option parsing helpers for structure rules."""
 
 from __future__ import annotations
 

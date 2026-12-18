@@ -1,5 +1,4 @@
-"""Document indexes and shared feature computations.
-"""
+"""Document indexes and shared feature computations."""
 
 from __future__ import annotations
 
