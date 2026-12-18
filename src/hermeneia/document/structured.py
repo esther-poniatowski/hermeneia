@@ -15,10 +15,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Sequence
 
-import yaml
-from anagraphe_read import PointerError, from_pointer
 from merismos import DecodedString, MerismosError, Region, Segmentation, segment
 
 from hermeneia.document.model import FieldKind, FieldString, SourceKind
@@ -223,10 +221,10 @@ def _project_yaml(
 ) -> None:
     """Project the comments and the string values of a YAML source, in source order.
 
-    Merismos locates the comments and the string values, each value with the JSON Pointer of its
-    node. When ``keys`` is given, only the values held by those keys are projected, without
-    comments. The ``offset`` shifts every line, for a YAML block embedded in a longer file. A source
-    that does not parse as YAML holds no string.
+    Merismos locates the comments and the string values, each value with the key holding it, which
+    is the key of the sequence for an item. When ``keys`` is given, only the values held by those
+    keys are projected, without comments. The ``offset`` shifts every line, for a YAML block
+    embedded in a longer file. A source that does not parse as YAML holds no string.
     """
     try:
         segmentation = segment(source, "yaml")
@@ -251,10 +249,10 @@ def _project_yaml(
             entries.append(_entry(number, FieldKind.COMMENT, None, [comment]))
     if block:
         entries.append(_entry(block_start, FieldKind.COMMENT, None, block))
-    documents = _documents(source)
     for region in segmentation.select(["yaml-value"]):
         decoded = region.string
-        key = _holding_key(region, documents)
+        holder = region.attributes.get("key")
+        key = holder if isinstance(holder, str) else None
         if decoded is None or not decoded.pieces or (keys is not None and key not in keys):
             continue
         kind = FieldKind.LABEL if key in LABEL_KEYS else FieldKind.VALUE
@@ -273,37 +271,6 @@ def _entry(
 ) -> tuple[int, FieldKind, str | None, list[str], list[int]]:
     """Return an entry whose lines follow each other in the source from a first line."""
     return line, kind, key, text_lines, list(range(line, line + len(text_lines)))
-
-
-def _documents(source: str) -> list[Any]:
-    """Return the documents of a YAML source, or none when PyYAML cannot construct them."""
-    try:
-        return list(yaml.safe_load_all(source))
-    except yaml.YAMLError:
-        return []
-
-
-def _holding_key(region: Region, documents: list[Any]) -> str | None:
-    """Return the key holding a value: the last key of its field path, as Anagraphe reads its pointer.
-
-    The value of a sequence is held by the key of the sequence. A value whose document is not
-    constructed, or whose pointer crosses a key of another type than a string, has no key.
-
-    Examples
-    --------
-    >>> from merismos import Span
-    >>> region = Region("yaml-value", Span(9, 12), attributes={"pointer": "/aliases/0"})
-    >>> _holding_key(region, [{"aliases": ["the gain"]}])
-    'aliases'
-    """
-    index = region.attributes.get("document", 0)
-    if not isinstance(index, int) or not 0 <= index < len(documents):
-        return None
-    try:
-        path = from_pointer(str(region.attributes.get("pointer", "")), documents[index])
-    except PointerError:
-        return None
-    return next((segment for segment in reversed(path) if isinstance(segment, str)), None)
 
 
 def _yaml_comments(source: str, segmentation: Segmentation) -> dict[int, tuple[bool, str]]:

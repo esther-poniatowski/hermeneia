@@ -20,9 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - The rule cases, the tests and the docstrings replace the samples taken from consumers by neutral ones. The sentences of the rule cases and the examples of the rule docstrings no longer quote the writing rules or the notes of a consumer. The frontmatter samples use the keys `summary` and `points`, and the citation samples use the key `author2020`. Each case keeps the construction that its rule reads, and no rule changes.
 
-### Changed (field paths)
+### Removed (term files)
 
-- **Breaking:** the key `select` of `terminology.files` is a field-path pattern, converted by `anagraphe-read`, and Hermeneia's own converter is deleted. A sequence crossed by the pattern is named by `[*]`, as in `terms[*].label`, instead of being crossed implicitly. A text that is no field-path pattern is rejected when the configuration is loaded.
+- **Breaking:** the key `terminology.files` is deleted, and a configuration holding it is rejected. The key supposed that the project keeps a glossary in YAML. A project lists its terms under `terminology.terms`. Only a term of one word has an effect, since the rules compare single words.
+- Hermeneia no longer requires `anagraphe-read`.
 
 ### Changed (regions)
 
@@ -36,7 +37,7 @@ Hermeneia takes the regions of its sources from [Merismos](https://github.com/es
 - **Breaking:** a callout opens an admonition whatever the case of its type, such as `[!note]`, and its fold sign leaves the title.
 - The display formulas, the frontmatter and the callouts of a Markdown document come from Merismos. A frontmatter closed by `...` is no longer read.
 - The text of a paragraph holding backslash escapes keeps the source offsets of its characters, so the findings after an escape move to their exact columns.
-- The string values of a YAML file and of a frontmatter come from Merismos, and the key holding each value is the last key of its field path, derived by `anagraphe-read` from its JSON Pointer. The lines of a folded block scalar map to their source lines.
+- The string values of a YAML file and of a frontmatter come from Merismos, which names the key holding each value. The lines of a folded block scalar map to their source lines.
 - **Breaking:** the comments of a YAML file, the docstrings and comments of a Python module, and the subject and body of a commit message come from Merismos. A docstring is dedented before its entries are read, so the specification lines of an indented docstring are left out. A commit message keeps a body line shaped like a trailer, and loses only its final block of trailers. A source that does not parse in its format contributes no string.
 
 ### Changed (command line)
@@ -47,7 +48,6 @@ The command line follows the command-line conventions of the workspace. The form
 - **Breaking:** [Hodegos](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md) locates the root of the run and the file `hermeneia.yml`. The file lies at one of three places: the root, its subfolder `.config/`, or its subfolder `config/`. Two places holding the file are an error naming both. `discover_configuration` replaces `resolve_root` and `find_settings`.
 - **Breaking:** `config/tools/hermeneia.yml` is no longer read. A configuration file kept outside the three places of the root is named by `--config`, relative to the current folder.
 - The configuration file is no longer searched upwards from the first target. The root of the run is resolved from `--root`, then the environment variable `HERMENEIA_ROOT`, then the nearest ancestor of the current folder holding the configuration file, then the current folder.
-- The `path` globs of `terminology.files` resolve against the root of the run, no longer against the folder of the configuration file.
 - `--root` names the root of the run in every format; it no longer requires `--format sarif`, and takes the short form `-r`.
 - `--output` writes the report of every format, and takes the short form `-o`; `--config` takes the short form `-c`.
 - `--version` and `-v` print the version; they formerly stopped on a missing command.

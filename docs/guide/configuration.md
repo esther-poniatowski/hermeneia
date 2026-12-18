@@ -372,7 +372,7 @@ If `output` omits both `layer_scores` and `global_score`, score computation is s
 | `exclude_dirs` | list of names | `[]` | Directory names skipped at any depth, such as `_backup` or `_inbox` |
 | `frontmatter_keys` | list of keys | `[]` | Keys of the YAML frontmatter of a Markdown document whose values are linted as prose, such as `purpose` |
 
-A structured source is projected to Markdown before analysis, one paragraph per prose string, and each finding is located on its source line. [Merismos](https://github.com/esther-poniatowski/merismos) locates the string values and the comments, the docstrings, and the subject and body of a commit message. The key holding a value is the last key of its field path, which `anagraphe-read` derives from the JSON Pointer given by Merismos. A source that does not parse in its format contributes no string. The prose strings depend on the kind of source:
+A structured source is projected to Markdown before analysis, one paragraph per prose string, and each finding is located on its source line. [Merismos](https://github.com/esther-poniatowski/merismos) locates the string values and the comments, the docstrings, and the subject and body of a commit message. Merismos also names the key holding each value, which is the key of the sequence for an item. A source that does not parse in its format contributes no string. The prose strings depend on the kind of source:
 
 - a YAML file contributes its string values of at least three words and its comments, each block of consecutive comment lines being read as one string;
 - a Python module contributes its docstrings and its comments, without the section headers, the specification lines of entries and the doctests of its docstrings, and without the comments holding a directive, such as `noqa`;
@@ -392,18 +392,15 @@ rules:
 
 ### Terminology
 
-`terminology` declares the terms of a project. The nominalization rule reads each declared term as a named quantity and exempts it.
+`terminology` declares the terms of a project. The rules `vocabulary.nominalization` and `vocabulary.stacked_nominalization_chain` read each declared term as a named quantity and exempt it. Both rules compare single words, so a term of several words has no effect.
 
 | Field | Type | Default | Control |
 | --- | --- | --- | --- |
 | `terms` | list of terms | `[]` | Terms listed in the configuration |
-| `files` | list of `{path, select}` | `[]` | Files declaring terms: `path` is a glob relative to the root, and `select` a [field-path pattern](https://github.com/esther-poniatowski/anagraphe/blob/main/docs/specification/field-paths.md) of Anagraphe, where `*` names every value of a mapping and `[*]` every item of a sequence, such as `terms.*.label`. A sequence named by the pattern yields its items |
 
 ```yaml
 terminology:
   terms: [finding, violation]
-  files:
-    - {path: "lexicon/*.glossary.yml", select: "terms.*.label"}
 ```
 
 ## Merge and Resolution Semantics

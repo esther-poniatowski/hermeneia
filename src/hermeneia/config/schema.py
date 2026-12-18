@@ -14,8 +14,6 @@ from pydantic import (
     field_validator,
 )
 
-from anagraphe_read import parse_field_path_pattern
-
 from hermeneia.config.defaults import DEFAULT_PROFILE
 from hermeneia.rules.base import Severity
 
@@ -178,30 +176,11 @@ class InputsConfig(_ConfigModel):
         return raw
 
 
-class LexiconFileConfig(_ConfigModel):
-    """One file declaring terms, and the path of the terms within it."""
-
-    path: str
-    """Glob of the files, relative to the root."""
-    select: str
-    """Field-path pattern of the terms within each file, as Anagraphe defines it, such as
-    ``terms.*.label``: ``*`` names every value of a mapping, and ``[*]`` every item of a sequence."""
-
-    @field_validator("select")
-    @classmethod
-    def _validate_select(cls, raw: str) -> str:
-        """Reject a text that is no field-path pattern, with the reason given by Anagraphe."""
-        parse_field_path_pattern(raw)
-        return raw
-
-
 class TerminologyConfig(_ConfigModel):
     """Terms of a project, read as named quantities rather than as process nouns."""
 
-    files: tuple[LexiconFileConfig, ...] = ()
-    """Files declaring the terms."""
     terms: tuple[str, ...] = ()
-    """Terms listed directly in the configuration."""
+    """The terms, one word each, since the rules compare single words."""
 
 
 class ProjectConfig(_ConfigModel):

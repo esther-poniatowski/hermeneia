@@ -21,7 +21,6 @@ from hermeneia.document.markdown import MarkdownDocumentParser
 from hermeneia.document.model import SourceKind
 from hermeneia.document.structured import project, project_frontmatter, source_kind
 from hermeneia.infrastructure.changes import changed_files, changed_lines
-from hermeneia.infrastructure.lexicon_files import load_terms
 from hermeneia.language.base import LanguagePack
 from hermeneia.report.annotations import build_excerpt
 from hermeneia.report.sarif import sarif_log
@@ -149,7 +148,7 @@ def cli_lint(
         language_registry = LanguageRegistry()
         language_pack = _with_terms(
             language_registry.get(project_config.language.code),
-            load_terms(project_config.terminology, run_root),
+            frozenset(term.lower() for term in project_config.terminology.terms),
         )
         resolved_profile = ProfileResolver(registry).resolve(
             project_config,

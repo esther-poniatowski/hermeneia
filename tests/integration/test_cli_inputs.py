@@ -70,18 +70,13 @@ def test_directory_collects_the_declared_kinds_outside_excluded_dirs(
     assert len(_lint(str(tmp_path), "--rule", "vocabulary.contraction", "--no-exclude")) == 3
 
 
-def test_terminology_files_exempt_project_terms(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_declared_terms_are_exempt(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     note = tmp_path / "note.md"
     note.write_text("The violation of the rule fails the run.\n", encoding="utf-8")
     assert "vocabulary.nominalization" in _lint(str(note), "--rule", "vocabulary.nominalization")
-    (tmp_path / "terms.yml").write_text("terms:\n  v: {label: violation}\n", encoding="utf-8")
-    # the configuration file lies in the subfolder config/, and its paths resolve against the root
-    (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "hermeneia.yml").write_text(
-        "terminology:\n  files:\n    - {path: terms.yml, select: terms.*.label}\n", encoding="utf-8"
+    (tmp_path / "hermeneia.yml").write_text(
+        "terminology:\n  terms: [Violation]\n", encoding="utf-8"
     )
     assert "vocabulary.nominalization" not in _lint(
         str(note), "--rule", "vocabulary.nominalization"
