@@ -379,9 +379,9 @@ class SourcePatternRule(BaseRule):
         return self.check_source(doc.source_lines, doc, ctx)
 
 
-class AnnotatedRule(BaseRule):
-    """Annotatedrule."""
+class AnnotatedRule(BaseRule, ABC):
+    """Abstract base of the rules that read the linguistic annotation of sentences."""
 
 
-class HeuristicSemanticRule(BaseRule):
-    """Heuristicsemanticrule."""
+class HeuristicSemanticRule(BaseRule, ABC):
+    """Abstract base of the rules that approximate a semantic criterion by a heuristic."""
