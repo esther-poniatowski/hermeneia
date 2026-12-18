@@ -72,7 +72,8 @@ class AdverbialPositionRule(AnnotatedRule):
                     finding(
                         self,
                         token.source_span,
-                        f"Move '{token.text}' to the front of its sentence: it relates this sentence to the previous one.",
+                        f"Move '{token.text}' to the front of its sentence: it relates this "
+                        "sentence to the previous one.",
                         "adverbial_inside_clause",
                         f"Rewrite as '{token.text.capitalize()}, …' at the start of the sentence.",
                     )

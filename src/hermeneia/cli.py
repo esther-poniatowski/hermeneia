@@ -261,6 +261,7 @@ def main_callback(
     version : bool
         Whether to print the version and exit; handled by ``_print_version``.
     """
+    _ = version
 
 
 def _with_terms(language_pack: LanguagePack, terms: frozenset[str]) -> LanguagePack:

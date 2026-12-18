@@ -62,7 +62,8 @@ class UnstatedModalityRule(AnnotatedRule):
                 finding(
                     self,
                     tokens[main].source_span,
-                    "Consequence in the indicative: write 'must' for a requirement or 'can' for a possibility, unless it states a fact.",
+                    "Consequence in the indicative: write 'must' for a requirement or 'can' for a "
+                    "possibility, unless it states a fact.",
                     "consequence_without_modal",
                     "Ask whether the sentence reports, obliges or permits, and choose the modal accordingly.",
                     confidence=0.4,

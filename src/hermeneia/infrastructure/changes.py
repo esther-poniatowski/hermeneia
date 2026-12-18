@@ -61,7 +61,7 @@ def changed_lines(path: Path, base: str) -> frozenset[int] | None:
         capture_output=True,
         check=False,
     )
-    if tracked.returncode != 0:
+    if tracked.returncode:
         return None
     return parse_hunks(_git(root, "diff", "-U0", base, "--", str(path)))
 
@@ -92,6 +92,6 @@ def _git(directory: Path, *args: str) -> str:
     result = subprocess.run(
         ["git", *args], cwd=directory, capture_output=True, text=True, check=False
     )
-    if result.returncode != 0:
-        raise ChangeError(result.stderr.strip() or f"git {' '.join(args)} failed")
+    if result.returncode:
+        raise ChangeError(result.stderr.strip() or f"git {" ".join(args)} failed")
     return result.stdout

@@ -64,7 +64,8 @@ class ConditionInSubjectRule(AnnotatedRule):
                     finding(
                         self,
                         token_span(tokens, clause.head, clause.verb),
-                        "The subject packs a condition: state it as a 'when' or 'if' clause, and the consequence as the main claim.",
+                        "The subject packs a condition: state it as a 'when' or 'if' clause, and "
+                        "the consequence as the main claim.",
                         "conditional_subject",
                         "Rewrite as 'When <condition>, <consequence>.'",
                     )

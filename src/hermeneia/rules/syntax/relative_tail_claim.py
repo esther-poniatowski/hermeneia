@@ -51,7 +51,8 @@ class RelativeTailClaimRule(AnnotatedRule):
                     finding(
                         self,
                         which.source_span,
-                        "Delete the ', which' clause: when the sentence loses its point, give the clause its own sentence.",
+                        "Delete the ', which' clause: when the sentence loses its point, give the "
+                        "clause its own sentence.",
                         "tail_which",
                         "Promote the claim of the clause to a sentence with a named subject.",
                     )

@@ -172,7 +172,7 @@ class InputsConfig(_ConfigModel):
         """Validate kinds."""
         unknown = sorted(set(raw) - {"markdown", "yaml", "python", "commit"})
         if unknown:
-            raise ValueError(f"unknown source kinds: {', '.join(unknown)}")
+            raise ValueError(f"unknown source kinds: {", ".join(unknown)}")
         return raw
 
 

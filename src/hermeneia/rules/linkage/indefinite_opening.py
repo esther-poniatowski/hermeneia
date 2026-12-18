@@ -46,7 +46,7 @@ class IndefiniteOpeningRule(AnnotatedRule):
         _ = ctx
         violations = []
         for _block, position, sentence in prose_sentences(doc):
-            if position == 0:
+            if not position:
                 continue
             tokens = sentence.tokens
             start = first_word(tokens)
