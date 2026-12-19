@@ -21,7 +21,7 @@ Three architecture decisions were taken on 2026-10-23:
 
 - the [reference style of hermeneia](../adr/0006-oikos-style-as-reference.md) is the oikos style;
 - the [specification of every prose rule](../adr/0007-rule-specifications-in-yaml.md) moves into a YAML file of hermeneia, and the Python code documents only the implementation;
-- [sentence-level prose](../adr/0008-geonexus-boundary.md) belongs to hermeneia, and no geonexus checker may carry that concern.
+- [sentence-level prose](../adr/0008-geonexus-boundary.md) belongs to hermeneia, apart from the form that a format fixes for its strings, as amended on 2026-12-19.
 
 ## Findings
 
@@ -91,7 +91,7 @@ The correspondence also exists in a second copy: the table of linter rules in th
 
 ### Overlap with geonexus
 
-Six kinds of finding of the geonexus checkers test the form of prose strings. hermeneia already tests that form through `structure.field_form`. Three further groups of kinds read words or link fragments, and their owner is undecided. The [changes needed in hermeneia](geonexus-boundary.md) are listed beside each kind.
+Six kinds of finding of the geonexus checkers test the form of prose strings. hermeneia already tests that form through `structure.field_form`. Three further groups of kinds read words or link fragments. The [report on the boundary](geonexus-boundary.md) names the owner of each kind, and none moves to hermeneia.
 
 ### Documentation and repository
 
