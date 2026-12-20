@@ -30,8 +30,7 @@ Hermeneia follows a layered architecture aligned with Domain, Application, Infra
   - optional embedding backend
   - runtime policy (scoring/suggestions/debug)
 
-Language-sensitive rule inventories are centralized in `language/en.py` via `LanguageLexicons`.
-Rule modules consume those inventories through `RuleContext` and shared pattern builders.
+Language-sensitive rule inventories are centralized in `language/en.py` via `LanguageLexicons`. Rule modules consume those inventories through `RuleContext` and shared pattern builders.
 
 ## Stability Contracts
 

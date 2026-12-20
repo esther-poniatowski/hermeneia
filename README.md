@@ -30,13 +30,9 @@ Audits technical prose for clarity.
 
 ### Motivation
 
-Technical and mathematical writing loose efficiency when readers cannot identify the main claim and its
-support quickly. Hermeneia helps writers diagnose clarity defects and prioritize revisions across
-drafting, review, and teaching workflows.
+Technical and mathematical writing loose efficiency when readers cannot identify the main claim and its support quickly. Hermeneia helps writers diagnose clarity defects and prioritize revisions across drafting, review, and teaching workflows.
 
-By contrast, generic grammar checkers mainly flag spelling, punctuation, and local grammar. They usually do not evaluate cross-sentence links, section progression, or equation-to-prose
-explanation. Hermeneia audits those higher-level signals and reports evidence, confidence, and
-rationale for each finding.
+By contrast, generic grammar checkers mainly flag spelling, punctuation, and local grammar. They usually do not evaluate cross-sentence links, section progression, or equation-to-prose explanation. Hermeneia audits those higher-level signals and reports evidence, confidence, and rationale for each finding.
 
 ### Advantages
 
@@ -119,8 +115,7 @@ Recommended reading order:
 | [Internals](docs/internals/index.md) | Architecture, pipeline, and extension seams |
 | [Architecture Decisions](docs/adr/index.md) | Accepted design decisions and rejected alternatives |
 
-Full API documentation and rendered guides are also available at
-[esther-poniatowski.github.io/hermeneia](https://esther-poniatowski.github.io/hermeneia/).
+Full API documentation and rendered guides are also available at [esther-poniatowski.github.io/hermeneia](https://esther-poniatowski.github.io/hermeneia/).
 
 ---
 
@@ -136,12 +131,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 **Author**: @esther-poniatowski
 
-For academic use, the GitHub "Cite this repository" feature generates citations in
-various formats. The [citation metadata](CITATION.cff) file is also available.
+For academic use, the GitHub "Cite this repository" feature generates citations in various formats. The [citation metadata](CITATION.cff) file is also available.
 
 ---
 
 ## License
 
-Hermeneia is licensed under the terms of the
-[GNU General Public License v3.0](LICENSE).
+Hermeneia is licensed under the terms of the [GNU General Public License v3.0](LICENSE).

@@ -1,8 +1,6 @@
 # CLI Reference
 
-This reference defines command grammar, option contracts, and exit codes.
-For run order and interpretation workflow, see [Usage](usage.md).
-For policy semantics, see [Configuration](configuration.md).
+This reference defines command grammar, option contracts, and exit codes. For run order and interpretation workflow, see [Usage](usage.md). For policy semantics, see [Configuration](configuration.md).
 
 ## Global Command
 

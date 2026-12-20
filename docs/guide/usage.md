@@ -1,7 +1,6 @@
 # Usage
 
-This guide presents the operational flow from first run to interpretation.
-It is task-oriented, while exact flag grammar is described in [CLI Reference](cli-reference.md).
+This guide presents the operational flow from first run to interpretation. It is task-oriented, while exact flag grammar is described in [CLI Reference](cli-reference.md).
 
 > [!NOTE]
 > Hermeneia reports findings as diagnostics linked to likely reader-comprehension cost and does not auto-rewrite source files by default.
@@ -81,8 +80,7 @@ Load external rule packs through explicit module registration:
 hermeneia lint notes.md --load-rules custom_rules.math_pack
 ```
 
-External modules must expose `register(registry)`.
-This extension point keeps custom rules inside the same scoring and reporting pipeline.
+External modules must expose `register(registry)`. This extension point keeps custom rules inside the same scoring and reporting pipeline.
 
 ## Control Output and CI Exit
 
@@ -129,7 +127,6 @@ This interpretation order aligns with the audit contract in [Prose Audit Protoco
 
 ### Use Metrics as Supporting Signals
 
-Readability metrics help prioritize revisions, but they do not prove argument quality on their own.
-For definitions, formulas, and interpretation limits, see [Metrics](metrics.md).
+Readability metrics help prioritize revisions, but they do not prove argument quality on their own. For definitions, formulas, and interpretation limits, see [Metrics](metrics.md).
 
 For complete command syntax, see [CLI Reference](cli-reference.md).

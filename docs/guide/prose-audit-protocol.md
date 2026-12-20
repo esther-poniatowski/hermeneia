@@ -1,10 +1,8 @@
 # Prose Audit Protocol
 
-This document defines how to audit technical prose quality with explicit evidence and deterministic reporting.
-It applies to technical, academic, mathematical, teaching, and pedagogical documents.
+This document defines how to audit technical prose quality with explicit evidence and deterministic reporting. It applies to technical, academic, mathematical, teaching, and pedagogical documents.
 
-It does not restate rule-level checks already encoded in hermeneia.
-Instead, it extends automated findings with review constraints that remain judgment-dependent.
+It does not restate rule-level checks already encoded in hermeneia. Instead, it extends automated findings with review constraints that remain judgment-dependent.
 
 ## Purpose
 
@@ -14,8 +12,7 @@ Automated criteria are maintained in:
 - [Rule Registry](rule-registry.md)
 - hermeneia configuration and profile defaults
 
-This protocol focuses on audit behavior that cannot be fully reduced to rule matching.
-Use it after the operational workflow in [Usage](usage.md).
+This protocol focuses on audit behavior that cannot be fully reduced to rule matching. Use it after the operational workflow in [Usage](usage.md).
 
 ## Scope
 

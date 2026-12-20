@@ -5,8 +5,7 @@
 
 ## Context
 
-Rules require both structural markdown context and NLP annotation while preserving exact source spans.
-Raw rescanning duplicates parser logic and breaks consistency across rule families.
+Rules require both structural markdown context and NLP annotation while preserving exact source spans. Raw rescanning duplicates parser logic and breaks consistency across rule families.
 
 ## Decision
 

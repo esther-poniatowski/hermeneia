@@ -1,8 +1,6 @@
 # Prose Metrics
 
-This page catalogs common prose metrics used to support readability diagnosis.
-These metrics are **proxies** for style, density, and processing burden; they do not directly measure conceptual difficulty or discourse quality.
-Use them alongside rule findings from [Rule Registry](rule-registry.md), not as standalone verdicts.
+This page catalogs common prose metrics used to support readability diagnosis. These metrics are **proxies** for style, density, and processing burden; they do not directly measure conceptual difficulty or discourse quality. Use them alongside rule findings from [Rule Registry](rule-registry.md), not as standalone verdicts.
 
 ---
 
@@ -120,8 +118,7 @@ Verb density approximates the degree of **predicative activity** in the text. It
 * whether the prose is action/process oriented
 * whether clauses are frequent relative to text length
 
-A higher verb density often suggests more events, assertions, or clause structure per unit of text.
-A lower verb density may suggest more nominal style, descriptive accumulation, or abstract noun-heavy prose.
+A higher verb density often suggests more events, assertions, or clause structure per unit of text. A lower verb density may suggest more nominal style, descriptive accumulation, or abstract noun-heavy prose.
 
 This is therefore a proxy for the contrast between **verbal/clausal style** and **nominal style**.
 
@@ -222,8 +219,7 @@ $$
 
 Interpretation: a value around 8 corresponds roughly to eighth-grade readability, a value around 12 to late secondary-school level, and so on.
 
-The Flesch Reading Ease (FRE) score is a related metric that also combines sentence length and
-syllable count. However, the output scale is inverted: **higher scores mean easier text**.
+The Flesch Reading Ease (FRE) score is a related metric that also combines sentence length and syllable count. However, the output scale is inverted: **higher scores mean easier text**.
 
 **Formula**::
 
@@ -261,8 +257,7 @@ $$
 \text{Gunning-Fog index}=0.4\left(\frac{\text{#Words}}{\text{#Sentences}}+100\frac{\text{#Complex Words}}{\text{#Words}}\right)
 $$
 
-The first term measures average sentence length.
-The second term measures the percentage of complex words.
+The first term measures average sentence length. The second term measures the percentage of complex words.
 
 ---
 

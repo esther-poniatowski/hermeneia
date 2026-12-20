@@ -1,8 +1,6 @@
 # Configuration
 
-Configuration defines the effective lint policy: which rules run, how overrides resolve, and which report fields are emitted.
-This page moves from structure to details: YAML shape, section responsibilities, field controls, then merge and validation behavior.
-For execution workflow, see [Usage](usage.md); for rule behavior examples, see [Rule Registry](rule-registry.md); for command flags, see [CLI Reference](cli-reference.md).
+Configuration defines the effective lint policy: which rules run, how overrides resolve, and which report fields are emitted. This page moves from structure to details: YAML shape, section responsibilities, field controls, then merge and validation behavior. For execution workflow, see [Usage](usage.md); for rule behavior examples, see [Rule Registry](rule-registry.md); for command flags, see [CLI Reference](cli-reference.md).
 
 ## Configuration File
 
@@ -21,8 +19,7 @@ hermeneia lint --config settings/tools/hermeneia.yml notes.md
 ```
 
 > [!NOTE]
-> The configuration file is strict YAML validated by Pydantic models, so unknown fields, unknown
-> rule ids, and type mismatches fail early.
+> The configuration file is strict YAML validated by Pydantic models, so unknown fields, unknown rule ids, and type mismatches fail early.
 
 ## Typical Format
 
@@ -209,8 +206,7 @@ This subsection documents frequently tuned options for recently added rules.
 | `citation_tag_pattern` | `str` | Regular expression used to match citation tags |
 | `citation_tag_patterns` | `list[str]` | Additional citation regex patterns merged with selected styles |
 
-Built-in `citation_styles` values are:
-`key_year_bracket`, `key_bracket`, `numeric_bracket`, `author_year_parenthetical`, `pandoc_citekey`.
+Built-in `citation_styles` values are: `key_year_bracket`, `key_bracket`, `numeric_bracket`, `author_year_parenthetical`, `pandoc_citekey`.
 
 Minimal example:
 
@@ -444,6 +440,4 @@ These checks prevent silent policy drift and keep rule behavior auditable across
 
 ## Heuristic Sensitivity Tuning
 
-The rule set mixes deterministic constraints and heuristic diagnostics.
-Specifically, deterministic checks encode direct policy requirements, whereas heuristic checks surface likely reader-friction signals.
-Accordingly, use severities, weights, and profile overrides to tune tolerance without disabling entire quality dimensions.
+The rule set mixes deterministic constraints and heuristic diagnostics. Specifically, deterministic checks encode direct policy requirements, whereas heuristic checks surface likely reader-friction signals. Accordingly, use severities, weights, and profile overrides to tune tolerance without disabling entire quality dimensions.

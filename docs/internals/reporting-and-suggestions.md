@@ -21,9 +21,7 @@ Scoring execution is policy-driven:
 4. audience fit
 5. surface style
 
-Deterministic templates are emitted only when preconditions are met (for example:
-contraction expansion, proof marker insertion, stable nominalization rewrites,
-passive voice with identifiable actor). Otherwise tactic-only guidance is emitted.
+Deterministic templates are emitted only when preconditions are met (for example: contraction expansion, proof marker insertion, stable nominalization rewrites, passive voice with identifiable actor). Otherwise tactic-only guidance is emitted.
 
 ## Report Payloads
 
@@ -33,5 +31,4 @@ passive voice with identifiable actor). Otherwise tactic-only guidance is emitte
 - optional scorecard (policy-controlled)
 - revision plan
 
-Text output includes source span annotations and evidence details.
-JSON output is structured for downstream tooling.
+Text output includes source span annotations and evidence details. JSON output is structured for downstream tooling.

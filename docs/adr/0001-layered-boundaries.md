@@ -5,8 +5,7 @@
 
 ## Context
 
-The project needs strong modularity, explicit failure boundaries, and predictable extension seams.
-Early monolithic designs mixed parsing, rule policy, I/O, and reporting concerns.
+The project needs strong modularity, explicit failure boundaries, and predictable extension seams. Early monolithic designs mixed parsing, rule policy, I/O, and reporting concerns.
 
 ## Decision
 

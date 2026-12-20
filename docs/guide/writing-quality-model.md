@@ -1,17 +1,12 @@
 # Writing Quality Model
 
-This guide explains how hermeneia models writing quality.
-The model links each rule family to a reader-facing effect, so findings stay tied to comprehension rather than isolated grammar form.
-Use this page as the conceptual bridge between [Usage](usage.md) and [Rule Registry](rule-registry.md).
+This guide explains how hermeneia models writing quality. The model links each rule family to a reader-facing effect, so findings stay tied to comprehension rather than isolated grammar form. Use this page as the conceptual bridge between [Usage](usage.md) and [Rule Registry](rule-registry.md).
 
 ## Rationale
 
-Technical and mathematical prose fails most often when readers cannot track the argument path.
-That failure appears at several scales: sentence phrasing, paragraph progression, section ordering, and audience calibration.
+Technical and mathematical prose fails most often when readers cannot track the argument path. That failure appears at several scales: sentence phrasing, paragraph progression, section ordering, and audience calibration.
 
-Generic grammar tools mostly detect local form errors such as agreement and punctuation.
-By contrast, hermeneia also checks discourse continuity, concept stability, structural dependency order, and pedagogical fit.
-Because these failures interact across scales, hermeneia organizes checks by layered quality priorities.
+Generic grammar tools mostly detect local form errors such as agreement and punctuation. By contrast, hermeneia also checks discourse continuity, concept stability, structural dependency order, and pedagogical fit. Because these failures interact across scales, hermeneia organizes checks by layered quality priorities.
 
 ## Quality Priorities and Rule Families
 
@@ -40,8 +35,7 @@ Together, these principles describe how a reader should move through the argumen
 
 ## Supporting Metrics
 
-Readability metrics are supporting signals, not standalone quality proof.
-For metric definitions, formulas, and interpretation limits, see [Metrics](metrics.md).
+Readability metrics are supporting signals, not standalone quality proof. For metric definitions, formulas, and interpretation limits, see [Metrics](metrics.md).
 
 ## How To Use This Model
 

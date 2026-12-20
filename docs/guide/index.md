@@ -1,7 +1,6 @@
 # User Guide
 
-This guide provides one connected path from setup to audit.
-Each page answers a distinct question, then hands off to the next decision point.
+This guide provides one connected path from setup to audit. Each page answers a distinct question, then hands off to the next decision point.
 
 Follow this sequence:
 

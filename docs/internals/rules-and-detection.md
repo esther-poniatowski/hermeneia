@@ -11,14 +11,9 @@ Hermeneia uses three distinct axes for rules. These axes are intentionally indep
 3. Runtime class (base type): execution strategy.
    - `SourcePatternRule`, `AnnotatedRule`, `HeuristicSemanticRule`
 
-Because these axes serve different purposes, they do not always align one-to-one.
-For example, `math.*` rules are math-scoped by namespace, but can map to different layers:
-`math.display_math` -> `surface_style`, `math.display_followup_interpretation` -> `local_discourse`,
-`math.proof_placement_context` -> `document_structure`, and
-`math.assumption_motivation_order` -> `audience_fit`.
+Because these axes serve different purposes, they do not always align one-to-one. For example, `math.*` rules are math-scoped by namespace, but can map to different layers: `math.display_math` -> `surface_style`, `math.display_followup_interpretation` -> `local_discourse`, `math.proof_placement_context` -> `document_structure`, and `math.assumption_motivation_order` -> `audience_fit`.
 
-Accordingly, rule placement is **not** based on textual unit alone (sentence/paragraph/section).
-A sentence-level check may belong to different namespaces depending on the phenomenon it diagnoses.
+Accordingly, rule placement is **not** based on textual unit alone (sentence/paragraph/section). A sentence-level check may belong to different namespaces depending on the phenomenon it diagnoses.
 
 ## Rule Taxonomy
 
@@ -28,9 +23,7 @@ Hermeneia supports three runtime rule base classes:
 - `AnnotatedRule`: parser-local sentence/token checks
 - `HeuristicSemanticRule`: bounded semantic heuristics over shared features
 
-Language-sensitive inventories are not defined ad hoc in rule modules. They are read from
-`RuleContext.language_pack.lexicons`, and rule modules consume shared regex builders from
-`rules/patterns.py` where phrase skeletons are needed.
+Language-sensitive inventories are not defined ad hoc in rule modules. They are read from `RuleContext.language_pack.lexicons`, and rule modules consume shared regex builders from `rules/patterns.py` where phrase skeletons are needed.
 
 ## Metadata Contract
 

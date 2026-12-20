@@ -13,8 +13,7 @@
 
 Current shipped pack: `en`.
 
-`LanguageLexicons` is the canonical source for language-sensitive inventories used by rules and
-index builders. It includes:
+`LanguageLexicons` is the canonical source for language-sensitive inventories used by rules and index builders. It includes:
 
 - claim markers and weak sentence-final words
 - transition connectors and reference heads
@@ -39,8 +38,7 @@ Language-sensitive regex skeletons are centralized in `rules/patterns.py`:
 - `compile_prefixed_term_regex(...)`
 - `compile_hyphen_suffix_regex(...)`
 
-Rules pass lexicon values from `RuleContext.language_pack` into these builders. This keeps rule
-modules focused on detection logic while keeping pattern inventories discoverable in one place.
+Rules pass lexicon values from `RuleContext.language_pack` into these builders. This keeps rule modules focused on detection logic while keeping pattern inventories discoverable in one place.
 
 ## Annotation Behavior
 
@@ -52,13 +50,10 @@ modules focused on detection logic while keeping pattern inventories discoverabl
 
 ## Reliability and Abstention
 
-Sentence flags from projection/source stages are designed to let rules abstain when
-parser reliability is reduced (heavy masking, symbol density, fragment contexts).
+Sentence flags from projection/source stages are designed to let rules abstain when parser reliability is reduced (heavy masking, symbol density, fragment contexts).
 
 The abstention policy keeps class-B/class-H diagnostics evidence-bearing and conservative rather than opaque.
 
 ## Marker Matching Semantics
 
-Marker checks in annotated rules use shared helpers (`rules/common.py`) that prefer lemma-aware
-matching when token annotations are available, with bounded string fallback otherwise. This avoids
-requiring every inflected form (`prove`, `proves`, `proved`, ...) to be listed explicitly.
+Marker checks in annotated rules use shared helpers (`rules/common.py`) that prefer lemma-aware matching when token annotations are available, with bounded string fallback otherwise. This avoids requiring every inflected form (`prove`, `proves`, `proved`, ...) to be listed explicitly.

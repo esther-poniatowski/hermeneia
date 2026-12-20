@@ -37,5 +37,4 @@ Schema validation test:
 
 - `tests/unit/test_benchmark_record.py`
 
-The benchmark record keeps evidence versioned and CI-checkable without introducing
-flaky runtime threshold assertions into normal test runs.
+The benchmark record keeps evidence versioned and CI-checkable without introducing flaky runtime threshold assertions into normal test runs.

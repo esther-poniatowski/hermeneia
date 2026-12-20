@@ -2,8 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/),
-and this project adheres to [Semantic Versioning](https://semver.org/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -83,12 +82,9 @@ The command line follows the command-line conventions of the workspace. The form
   - `citation_styles`
   - `citation_tag_pattern`
   - `citation_tag_patterns`
-- `reference.citation_as_agent` now validates and resolves citation detection from both selected
-  built-in citation styles and custom regex patterns.
-- `reference.citation_tail_parenthetical` now validates and resolves citation detection from both
-  selected built-in citation styles and custom regex patterns.
-- Configuration resolution now fails early for unknown `citation_styles` values in citation rule
-  overrides.
+- `reference.citation_as_agent` now validates and resolves citation detection from both selected built-in citation styles and custom regex patterns.
+- `reference.citation_tail_parenthetical` now validates and resolves citation detection from both selected built-in citation styles and custom regex patterns.
+- Configuration resolution now fails early for unknown `citation_styles` values in citation rule overrides.
 - Profile catalog includes an explicit `strict` profile variant for tighter prose constraints.
 
 ### Documentation

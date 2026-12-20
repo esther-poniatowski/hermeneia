@@ -5,8 +5,7 @@
 
 ## Context
 
-Configuration drives rule selection, thresholds, severities, and runtime behavior.
-Silent fallbacks or ambiguous merges make diagnostics non-auditable.
+Configuration drives rule selection, thresholds, severities, and runtime behavior. Silent fallbacks or ambiguous merges make diagnostics non-auditable.
 
 ## Decision
 

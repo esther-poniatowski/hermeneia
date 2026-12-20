@@ -1,7 +1,6 @@
 # Installation
 
-This page sets up a reproducible environment where `hermeneia` runs deterministically.
-It focuses on environment and package setup only; command workflow starts in [Usage](usage.md).
+This page sets up a reproducible environment where `hermeneia` runs deterministically. It focuses on environment and package setup only; command workflow starts in [Usage](usage.md).
 
 ## Prerequisites
 
@@ -51,5 +50,4 @@ pip install -e ".[semantic]"
 - The environment pins spaCy model compatibility for deterministic test behavior.
 - Without editable installation, commands can still run by setting `PYTHONPATH=src`.
 
-After setup, continue with [Usage](usage.md).
-Then use [Configuration](configuration.md) to tune policy defaults and overrides.
+After setup, continue with [Usage](usage.md). Then use [Configuration](configuration.md) to tune policy defaults and overrides.
