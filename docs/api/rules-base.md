@@ -1033,6 +1033,6 @@ Build a violation of a rule, with the check that fired and one rewrite tactic.
 
 <a id="hermeneia.rules.clauses.clause_metadata"></a>
 
-### hermeneia.rules.clauses.clause_metadata(rule_id, label, severity=Severity.WARNING, layer=Layer.SURFACE_STYLE)
+### hermeneia.rules.clauses.clause_metadata(rule_id, label, severity=Severity.WARNING, layer=Layer.SURFACE_STYLE, options=None)
 
 Return the metadata of a clause-level rule, a soft heuristic reading the dependency tree.

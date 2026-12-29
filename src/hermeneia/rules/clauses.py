@@ -8,7 +8,7 @@ their subjects in that tree, for the rules governing relative clauses and subjec
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Iterable, Mapping
 
 from hermeneia.document.model import Block, BlockKind, Document, InlineKind, Sentence, Span, Token
 from hermeneia.rules.base import (
@@ -197,6 +197,7 @@ def clause_metadata(
     label: str,
     severity: Severity = Severity.WARNING,
     layer: Layer = Layer.SURFACE_STYLE,
+    options: Mapping[str, object] | None = None,
 ) -> RuleMetadata:
     """Return the metadata of a clause-level rule, a soft heuristic reading the dependency tree."""
     return RuleMetadata(
@@ -207,5 +208,6 @@ def clause_metadata(
         kind=RuleKind.SOFT_HEURISTIC,
         default_severity=severity,
         supported_languages=frozenset({"en"}),
+        default_options=options or {},
         evidence_fields=("check",),
     )

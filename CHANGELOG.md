@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added (known subjects and modality)
+
+Five rules join the four profiles, at severity `info`. Each finding is a question, to be decided by reading the clause.
+
+- `linkage.clause_subject` reports an adverbial, comparative or relative clause whose subject may be new to the reader.
+- `linkage.displaced_topic` reports a definite noun phrase of the previous sentence repeated as an object behind a new subject.
+- `linkage.row_subject` reports the subject of a table cell absent from its row and from the text before the table.
+- `linkage.actor_indicative` reports an action of a reader, an author or a document stated in the indicative. The option `actors` replaces the list of these subjects.
+- `linkage.removed_modal` reports, under `--changed`, each line that lost a modal since the base revision.
+
 ### Fixed (options and configuration)
 
 - **Breaking:** without `--profile`, `hermeneia lint` applies the key `profile.name` of the configuration. The default `research` of the option formerly took precedence over the key, so the key had no effect. A configuration naming another profile now changes the active rules and their settings. The option still takes precedence when it is given.

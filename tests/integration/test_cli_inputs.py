@@ -52,6 +52,21 @@ def test_changed_reports_only_the_changed_lines(tmp_path: Path) -> None:
     assert changed.count("vocabulary.contraction") == 2
 
 
+def test_changed_reports_a_removed_modal(tmp_path: Path) -> None:
+    note = tmp_path / "note.md"
+    kept = "Each gain must stay positive.\n"
+    note.write_text("Each module can be loaded by its name.\n\n" + kept, encoding="utf-8")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "base")
+    note.write_text("Each module is loaded by its name.\n\n" + kept, encoding="utf-8")
+    rule = ("--rule", "linkage.removed_modal")
+    assert _lint(str(tmp_path), "--changed", *rule) == ["linkage.removed_modal"]
+    assert _lint(str(note), *rule) == []
+    note.write_text("Each module can now be loaded by its name.\n\n" + kept, encoding="utf-8")
+    assert _lint(str(tmp_path), "--changed", *rule) == []
+
+
 def test_directory_collects_the_declared_kinds_outside_excluded_dirs(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

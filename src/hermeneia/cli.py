@@ -21,7 +21,7 @@ from hermeneia.document.annotator import SpaCyDocumentAnnotator
 from hermeneia.document.markdown import MarkdownDocumentParser
 from hermeneia.document.model import SourceKind
 from hermeneia.document.structured import project, project_frontmatter, source_kind
-from hermeneia.infrastructure.changes import changed_files, changed_lines
+from hermeneia.infrastructure.changes import changed_files, changed_lines, replaced_lines
 from hermeneia.language.base import LanguagePack
 from hermeneia.report.annotations import build_excerpt
 from hermeneia.report.sarif import sarif_log
@@ -213,6 +213,15 @@ def cli_lint(
             if changed:
                 return
             raise typer.BadParameter("No analysable files were found at the requested target.")
+        if changed:
+            inputs = tuple(
+                (
+                    dataclasses.replace(item, base_lines=replaced_lines(item.path, base))
+                    if item.path is not None
+                    else item
+                )
+                for item in inputs
+            )
         batch = runner.analyze(inputs, resolved_profile)
         if changed:
             batch = _restrict_to_changes(batch, base)

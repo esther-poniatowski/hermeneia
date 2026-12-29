@@ -193,11 +193,14 @@ Application-level analysis orchestration.
 
 <a id="hermeneia.engine.runner.AnalysisInput"></a>
 
-### *class* hermeneia.engine.runner.AnalysisInput(path, source, source_kind=SourceKind.MARKDOWN, fields=(), line_map=())
+### *class* hermeneia.engine.runner.AnalysisInput(path, source, source_kind=SourceKind.MARKDOWN, fields=(), line_map=(), base_lines=<factory>)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 One source to analyse, projected to Markdown when it is a structured file.
+
+`base_lines` holds the former text of each changed line of the file, in a run on changed
+lines.
 
 <a id="hermeneia.engine.runner.AnalysisInput.path"></a>
 
@@ -218,6 +221,10 @@ One source to analyse, projected to Markdown when it is a structured file.
 <a id="hermeneia.engine.runner.AnalysisInput.line_map"></a>
 
 #### line_map *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), ...]* *= ()*
+
+<a id="hermeneia.engine.runner.AnalysisInput.base_lines"></a>
+
+#### base_lines *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[int](https://docs.python.org/3/builtins/functions.html#int), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
 
 <a id="hermeneia.engine.runner.OperationalDiagnostic"></a>
 

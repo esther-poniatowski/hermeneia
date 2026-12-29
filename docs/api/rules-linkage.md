@@ -456,3 +456,299 @@ Register.
 
 * **Parameters:**
   **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.linkage.clause_subject"></a>
+
+<a id="clause-subject"></a>
+
+## Clause subject
+
+Rule asking whether the subject of a subordinate clause is known to the reader.
+
+<a id="hermeneia.rules.linkage.clause_subject.STATEMENT_VERBS"></a>
+
+### hermeneia.rules.linkage.clause_subject.STATEMENT_VERBS *= frozenset({'define', 'describe', 'detail', 'display', 'explain', 'give', 'illustrate', 'indicate', 'list', 'name', 'report', 'show', 'specify', 'state', 'summarize'})*
+
+Verbs by which a text displays or states a content.
+
+<a id="hermeneia.rules.linkage.clause_subject.ClauseSubjectRule"></a>
+
+### *class* hermeneia.rules.linkage.clause_subject.ClauseSubjectRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report an adverbial, comparative or “whose” clause whose subject may be new to the reader.
+
+The constructions reported are:
+
+- an indefinite subject, as in “when a file loads the module”;
+- a subject whose noun occurs nowhere earlier;
+- a comparative clause stating its content through an agent, as in “as the following sections
+  describe”;
+- a “whose” clause whose noun is an object, as in “whose keys the file reads”;
+- an object relative whose verb the parser reads as a noun, as in “the keys that the report
+  names”, which `syntax.object_relative` therefore misses.
+
+A finding is a question: an indefinite subject is correct wherever it names a known kind.
+
+<a id="hermeneia.rules.linkage.clause_subject.ClauseSubjectRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.clause_subject', label='Check that the subject of a subordinate clause is known', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.linkage.clause_subject.ClauseSubjectRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each subordinate clause whose subject may be new to the reader.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per clause.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.linkage.clause_subject.register"></a>
+
+### hermeneia.rules.linkage.clause_subject.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.linkage.displaced_topic"></a>
+
+<a id="displaced-topic"></a>
+
+## Displaced topic
+
+Rule asking whether a known object was displaced behind a new subject.
+
+<a id="hermeneia.rules.linkage.displaced_topic.VERB_OBJECTS"></a>
+
+### hermeneia.rules.linkage.displaced_topic.VERB_OBJECTS *= frozenset({'dative', 'dobj', 'obj'})*
+
+Dependency labels of the object of a verb.
+
+<a id="hermeneia.rules.linkage.displaced_topic.DEFINITE"></a>
+
+### hermeneia.rules.linkage.displaced_topic.DEFINITE *= frozenset({'that', 'the', 'these', 'this', 'those'})*
+
+Determiners of a definite noun phrase, besides a possessive.
+
+<a id="hermeneia.rules.linkage.displaced_topic.DisplacedTopicRule"></a>
+
+### *class* hermeneia.rules.linkage.displaced_topic.DisplacedTopicRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report a definite noun phrase repeated as an object behind a new subject.
+
+In “The archive holds the index. A script reads the index.”, the index is known, although it
+returns as an object after a subject that enters there. A finding is a question: the subject is
+correct wherever the paragraph advances it.
+
+<a id="hermeneia.rules.linkage.displaced_topic.DisplacedTopicRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.displaced_topic', label='Check that a repeated object does not hide the topic', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.linkage.displaced_topic.DisplacedTopicRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each object repeating a definite noun of the previous sentence.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per repeated object.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.linkage.displaced_topic.register"></a>
+
+### hermeneia.rules.linkage.displaced_topic.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.linkage.row_subject"></a>
+
+<a id="row-subject"></a>
+
+## Row subject
+
+Rule asking whether the subject of a clause in a table cell is known from its row.
+
+<a id="hermeneia.rules.linkage.row_subject.RowSubjectRule"></a>
+
+### *class* hermeneia.rules.linkage.row_subject.RowSubjectRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report the subject of a table cell absent from its row and from the text before the table.
+
+Each row is read alone, so another row supplies no known object. The subject of an adverbial or
+a comparative clause is reported by `linkage.clause_subject` instead.
+
+<a id="hermeneia.rules.linkage.row_subject.RowSubjectRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.row_subject', label='Check that the subject of a table cell is known from its row', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.linkage.row_subject.RowSubjectRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each subject of a table cell with no earlier mention.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per subject.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.linkage.row_subject.register"></a>
+
+### hermeneia.rules.linkage.row_subject.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.linkage.actor_indicative"></a>
+
+<a id="actor-indicative"></a>
+
+## Actor indicative
+
+Rule asking whether a clause whose subject acts under the design of the text needs a modal.
+
+<a id="hermeneia.rules.linkage.actor_indicative.DEFAULT_ACTORS"></a>
+
+### hermeneia.rules.linkage.actor_indicative.DEFAULT_ACTORS *= ('author', 'consumer', 'contributor', 'developer', 'document', 'maintainer', 'preamble', 'project', 'reader', 'user', 'workspace', 'writer')*
+
+Subjects acting under the design of a text; the option `actors` replaces the list.
+
+<a id="hermeneia.rules.linkage.actor_indicative.CONDITION_OPENERS"></a>
+
+### hermeneia.rules.linkage.actor_indicative.CONDITION_OPENERS *= frozenset({'if', 'when'})*
+
+Openers of a condition or a time, whose clause states no claim of its own.
+
+<a id="hermeneia.rules.linkage.actor_indicative.ActorIndicativeRule"></a>
+
+### *class* hermeneia.rules.linkage.actor_indicative.ActorIndicativeRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report a clause in the present indicative whose subject acts under the design of the text.
+
+“The user keeps one copy” reads as a report of fact, although the sentence may state an
+obligation, a recommendation or a possibility. A clause opened by “if” or “when” is left out,
+because it states a condition. A finding is a question: a fact or a definition takes the
+indicative.
+
+<a id="hermeneia.rules.linkage.actor_indicative.ActorIndicativeRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.actor_indicative', label='Check that the action of a reader, an author or a document states its modality', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'actors': ('author', 'consumer', 'contributor', 'developer', 'document', 'maintainer', 'preamble', 'project', 'reader', 'user', 'workspace', 'writer')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.linkage.actor_indicative.ActorIndicativeRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each action of an actor stated in the present indicative.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per clause.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.linkage.actor_indicative.register"></a>
+
+### hermeneia.rules.linkage.actor_indicative.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.linkage.removed_modal"></a>
+
+<a id="removed-modal"></a>
+
+## Removed modal
+
+Rule asking whether an edit that removes a modal keeps the claim of its clause.
+
+<a id="hermeneia.rules.linkage.removed_modal.MODAL_RE"></a>
+
+### hermeneia.rules.linkage.removed_modal.MODAL_RE *= re.compile('\\\\b(cannot|can|could|may|might|must|shall|should|will|would)\\\\b', re.IGNORECASE)*
+
+A modal, with “cannot” read as “can”.
+
+<a id="hermeneia.rules.linkage.removed_modal.CODE_SPAN_RE"></a>
+
+### hermeneia.rules.linkage.removed_modal.CODE_SPAN_RE *= re.compile('\`[^\`]\*\`')*
+
+An inline code span, which quotes material and states no claim.
+
+<a id="hermeneia.rules.linkage.removed_modal.RemovedModalRule"></a>
+
+### *class* hermeneia.rules.linkage.removed_modal.RemovedModalRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report a line that lost a modal since the base revision of the run.
+
+The removal of “can” from “the module can be loaded by its name” turns a possibility into a
+report of fact. The former text of each line comes from `Document.base_lines`, filled under
+`--changed` only, so the rule reports nothing in another run. A finding is a question: the
+removal is correct when the clause states a fact or a definition.
+
+<a id="hermeneia.rules.linkage.removed_modal.RemovedModalRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.removed_modal', label='Check that an edit keeps the modality of its clause', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.linkage.removed_modal.RemovedModalRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each changed line holding fewer occurrences of a modal than its former text.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per line.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.linkage.removed_modal.register"></a>
+
+### hermeneia.rules.linkage.removed_modal.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

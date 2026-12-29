@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Mapping, Protocol
 
 from hermeneia.document.indexes import EmbeddingBackend, FeatureStore
 from hermeneia.document.model import Document, FieldString, SourceKind
@@ -21,13 +21,18 @@ from hermeneia.rules.base import ResolvedProfile, SuggestionMode, Violation
 
 @dataclass(frozen=True)
 class AnalysisInput:
-    """One source to analyse, projected to Markdown when it is a structured file."""
+    """One source to analyse, projected to Markdown when it is a structured file.
+
+    ``base_lines`` holds the former text of each changed line of the file, in a run on changed
+    lines.
+    """
 
     path: Path | None
     source: str
     source_kind: SourceKind = SourceKind.MARKDOWN
     fields: tuple[FieldString, ...] = ()
     line_map: tuple[int, ...] = ()
+    base_lines: Mapping[int, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -169,6 +174,7 @@ class AnalysisRunner:
             parsed = self._parse_document(analysis_input, diagnostics)
             if parsed is None:
                 continue
+            parsed.base_lines = analysis_input.base_lines
             annotation = self._annotate_document(analysis_input, profile, parsed, diagnostics)
             if annotation is None:
                 continue

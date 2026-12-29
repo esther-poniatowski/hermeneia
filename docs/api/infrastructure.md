@@ -75,6 +75,12 @@ every line.
 
 Header of a hunk of a unified diff without context, giving the new range of lines.
 
+<a id="hermeneia.infrastructure.changes.MIN_SIMILARITY"></a>
+
+### hermeneia.infrastructure.changes.MIN_SIMILARITY *= 0.5*
+
+Least similarity of a changed line and its former text, in a hunk of unequal line counts.
+
 <a id="hermeneia.infrastructure.changes.ChangeError"></a>
 
 ### *exception* hermeneia.infrastructure.changes.ChangeError
@@ -122,4 +128,30 @@ Return the new lines covered by the hunks of a unified diff.
 [4, 5, 11]
 >>> sorted(parse_hunks("@@ -5,2 +4,0 @@"))
 []
+```
+
+<a id="hermeneia.infrastructure.changes.replaced_lines"></a>
+
+### hermeneia.infrastructure.changes.replaced_lines(path, base)
+
+Return the former text of each line of a file modified since a base revision.
+
+An added line has no former text, and an untracked file has none for any line.
+
+<a id="hermeneia.infrastructure.changes.parse_replacements"></a>
+
+### hermeneia.infrastructure.changes.parse_replacements(diff)
+
+Map each new line of the hunks of a unified diff to the line that it replaces.
+
+The lines of a hunk are paired by position when it replaces as many lines as it removes.
+Otherwise, each new line is paired with the most similar removed line.
+
+### Examples
+
+```pycon
+>>> parse_replacements("@@ -3 +3 @@\n-a file can load\n+a file loads\n@@ -8,0 +9 @@\n+new")
+{3: 'a file can load'}
+>>> parse_replacements("@@ -3 +3,2 @@\n-a file can load\n+other words\n+a file can run")
+{4: 'a file can load'}
 ```

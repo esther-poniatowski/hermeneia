@@ -49,7 +49,7 @@ hermeneia lint [OPTIONS] TARGET...
 - `--load-rules TEXT` (repeatable): import external rule modules exposing `register(registry)`.
 - `--experimental`: enable experimental rules, overriding `runtime.experimental_rules`. Without this option, the configuration decides, and the experimental rules stay disabled when it does not enable them.
 - `--fail-on [info|warning|error]` (default `error`): non-zero exit threshold.
-- `--changed`: report only the findings on lines added or modified since `--base`; refused with the `sarif` format. Every line of an untracked file counts as changed. For a directory target, only its changed and untracked files are analyzed.
+- `--changed`: report only the findings on lines added or modified since `--base`; refused with the `sarif` format. Every line of an untracked file counts as changed. For a directory target, only its changed and untracked files are analyzed. The rule `linkage.removed_modal` reports under this option only, because it compares each changed line with its former text.
 - `--base TEXT` (default `HEAD`): revision compared by `--changed`.
 - `--kind TEXT` (repeatable): source kinds collected from a directory (`markdown`, `yaml`, `python`, `commit`), overriding `inputs.kinds`.
 - `--no-exclude`: collect the directories listed in `inputs.exclude_dirs`.

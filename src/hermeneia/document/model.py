@@ -273,6 +273,8 @@ class Document:
     fields: tuple[FieldString, ...] = ()
     #: Line of the source file for each line of a projected source, empty for a Markdown file.
     line_map: tuple[int, ...] = ()
+    #: Former text of each changed line of the source file, empty outside a run on changed lines.
+    base_lines: Mapping[int, str] = field(default_factory=dict)
 
     def source_line(self, line: int) -> int:
         """Return the line of the source file holding a line of the analysed text.

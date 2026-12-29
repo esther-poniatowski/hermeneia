@@ -511,7 +511,7 @@ A prose string of a structured source, located in the projection and in the sour
 
 <a id="hermeneia.document.model.Document"></a>
 
-### *class* hermeneia.document.model.Document(blocks, source_lines, indexes, source, path=None, source_kind=SourceKind.MARKDOWN, fields=(), line_map=())
+### *class* hermeneia.document.model.Document(blocks, source_lines, indexes, source, path=None, source_kind=SourceKind.MARKDOWN, fields=(), line_map=(), base_lines=<factory>)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -550,6 +550,12 @@ Canonical source-of-truth document representation.
 #### line_map *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[int](https://docs.python.org/3/builtins/functions.html#int), ...]* *= ()*
 
 Line of the source file for each line of a projected source, empty for a Markdown file.
+
+<a id="hermeneia.document.model.Document.base_lines"></a>
+
+#### base_lines *: Mapping[[int](https://docs.python.org/3/builtins/functions.html#int), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]*
+
+Former text of each changed line of the source file, empty outside a run on changed lines.
 
 <a id="hermeneia.document.model.Document.source_line"></a>
 

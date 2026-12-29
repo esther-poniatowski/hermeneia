@@ -84,6 +84,52 @@ linkage.unstated_modality:
     - "Therefore, the checker must report every kind."
     - "The checker reports every kind."
 
+linkage.clause_subject:
+  fires:
+    - "The module holds two keys. The keys are read when a file loads the module."
+    - "The module is read again if the archive is moved."
+    - "The module is loaded once, so a file keeps its keys."
+    - "The module, whose manual describes the keys, is loaded once."
+    - "The following sections are short. The keys are read once, as the following sections describe."
+    - "The lines whose keys the file reads are loaded once."
+    - "The file holds the keys that the report names."
+    - "The file replaces the lines, which the registry names."
+    - "The command is wrong, as its message states."
+  passes:
+    - "The file holds the keys named by the report."
+    - "The module serves as the default parser."
+    - "The module holds two keys. The module is loaded when the keys change."
+    - "The keys are read once, as described in the following sections."
+    - "The module that holds the keys is loaded when it changes."
+
+linkage.displaced_topic:
+  fires:
+    - "The archive is attached to the release commit. The tags give the release commit a stable name."
+    - "The archive holds the index. A script reads the index."
+  passes:
+    - "The archive holds the index. The index is read by a script."
+    - "The archive holds the index. The archive also protects the index."
+
+linkage.row_subject:
+  fires:
+    - "| Key | Effect |\n| --- | --- |\n| depth | the parser stops at this level |\n"
+    - "| Key | Effect |\n| --- | --- |\n| parser | it stops |\n| depth | the parser stops at this level |\n"
+  passes:
+    - "The parser reads the keys.\n\n| Key | Effect |\n| --- | --- |\n| depth | the parser stops at this level |\n"
+    - "| Key | Effect |\n| --- | --- |\n| the parser | the parser stops at this level |\n"
+    - "The parser stops at this level."
+
+linkage.actor_indicative:
+  fires:
+    - "The preamble keeps only the lines of the release."
+    - "The reader finds every key in one table."
+    - "If a document loads the former module, it loads each new module by its name."
+  passes:
+    - "The preamble must keep only the lines of the release."
+    - "The module is loaded once when the document loads the keys."
+    - "The checker finds every key in one table."
+    - "The preamble is a file."
+
 math.display_math:
   fires:
     - "The sum reads:\n$$\na\n$$\n$$\nb\n$$\n"

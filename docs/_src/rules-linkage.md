@@ -82,3 +82,48 @@ Linkage-layer rules covering transitions, case scaffolding, stress position, and
    :undoc-members:
    :show-inheritance:
 ```
+
+## Clause subject
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.linkage.clause_subject
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+## Displaced topic
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.linkage.displaced_topic
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+## Row subject
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.linkage.row_subject
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+## Actor indicative
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.linkage.actor_indicative
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+## Removed modal
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.linkage.removed_modal
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```

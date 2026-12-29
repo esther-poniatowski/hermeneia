@@ -9,10 +9,14 @@ from __future__ import annotations
 
 import re
 import subprocess
+from difflib import SequenceMatcher
 from pathlib import Path
 
 #: Header of a hunk of a unified diff without context, giving the new range of lines.
 HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(?P<start>\d+)(?:,(?P<count>\d+))? @@")
+
+#: Least similarity of a changed line and its former text, in a hunk of unequal line counts.
+MIN_SIMILARITY = 0.5
 
 
 class ChangeError(RuntimeError):
@@ -85,6 +89,63 @@ def parse_hunks(diff: str) -> frozenset[int]:
         count = int(match["count"]) if match["count"] is not None else 1
         lines.update(range(start, start + count))
     return frozenset(lines)
+
+
+def replaced_lines(path: Path, base: str) -> dict[int, str]:
+    """Return the former text of each line of a file modified since a base revision.
+
+    An added line has no former text, and an untracked file has none for any line.
+    """
+    resolved = path.resolve()
+    return parse_replacements(
+        _git(repository_root(resolved), "diff", "-U0", base, "--", str(resolved))
+    )
+
+
+def parse_replacements(diff: str) -> dict[int, str]:
+    """Map each new line of the hunks of a unified diff to the line that it replaces.
+
+    The lines of a hunk are paired by position when it replaces as many lines as it removes.
+    Otherwise, each new line is paired with the most similar removed line.
+
+    Examples
+    --------
+    >>> parse_replacements("@@ -3 +3 @@\\n-a file can load\\n+a file loads\\n@@ -8,0 +9 @@\\n+new")
+    {3: 'a file can load'}
+    >>> parse_replacements("@@ -3 +3,2 @@\\n-a file can load\\n+other words\\n+a file can run")
+    {4: 'a file can load'}
+    """
+    replaced: dict[int, str] = {}
+    start: int | None = None
+    removed: list[str] = []
+    added: list[str] = []
+    for line in [*diff.splitlines(), "@@ -0 +0 @@"]:
+        match = HUNK_RE.match(line)
+        if match is not None:
+            if start is not None:
+                replaced.update(_paired(start, removed, added))
+            start, removed, added = int(match["start"]), [], []
+        elif start is not None and line.startswith("-"):
+            removed.append(line[1:])
+        elif start is not None and line.startswith("+"):
+            added.append(line[1:])
+    return replaced
+
+
+def _paired(start: int, removed: list[str], added: list[str]) -> dict[int, str]:
+    """Pair the added lines of a hunk with its removed lines."""
+    if len(removed) == len(added):
+        return {start + offset: former for offset, former in enumerate(removed)}
+    pairs: dict[int, str] = {}
+    for offset, text in enumerate(added):
+        scored = [
+            (SequenceMatcher(None, former.split(), text.split()).ratio(), former)
+            for former in removed
+        ]
+        ratio, former = max(scored, default=(0.0, ""))
+        if ratio >= MIN_SIMILARITY:
+            pairs[start + offset] = former
+    return pairs
 
 
 def _git(directory: Path, *args: str) -> str:

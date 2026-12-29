@@ -50,8 +50,13 @@ The rules carrying a scan key in the oikos audit protocol now have a hermeneia r
 | `no-counterfactual-detour` | `syntax.counterfactual_detour` |
 | `no-familiar-register`, aphorism class | `vocabulary.aphorism` |
 | `topic-first`, sentence opening on an indefinite article | `linkage.indefinite_opening`, at severity info |
+| `topic-first`, subject of an adverbial, comparative or relative clause | `linkage.clause_subject`, at severity info, and `syntax.object_relative` |
+| `topic-first`, definite noun phrase repeated as an object | `linkage.displaced_topic`, at severity info |
+| `topic-first`, subject of a table cell | `linkage.row_subject`, at severity info |
 | `explicit-connectors`, sentence adverbial placed inside its clause | `linkage.adverbial_position` |
-| `state-the-modality` | `linkage.unstated_modality`, at severity info |
+| `state-the-modality`, consequence in the indicative | `linkage.unstated_modality`, at severity info |
+| `state-the-modality`, action of a reader, an author or a document | `linkage.actor_indicative`, at severity info |
+| `state-the-modality`, modal removed by an edit | `linkage.removed_modal`, at severity info, under `--changed` |
 | `one-relation-per-noun-phrase` | `syntax.object_relative` |
 | `prose-in-structured-fields` | `structure.field_form`, on the structured sources |
 | `no-condition-in-relative-subject` | `syntax.condition_in_subject` |
