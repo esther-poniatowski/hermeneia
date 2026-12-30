@@ -14,7 +14,7 @@ Rule-domain types and base classes.
 
 <a id="hermeneia.rules.base.Layer"></a>
 
-### *class* hermeneia.rules.base.Layer(\*values)
+### *class* hermeneia.rules.base.Layer
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -42,7 +42,7 @@ Layer.
 
 <a id="hermeneia.rules.base.Tractability"></a>
 
-### *class* hermeneia.rules.base.Tractability(\*values)
+### *class* hermeneia.rules.base.Tractability
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -66,7 +66,7 @@ Tractability.
 
 <a id="hermeneia.rules.base.Severity"></a>
 
-### *class* hermeneia.rules.base.Severity(\*values)
+### *class* hermeneia.rules.base.Severity
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -86,7 +86,7 @@ Severity.
 
 <a id="hermeneia.rules.base.RuleKind"></a>
 
-### *class* hermeneia.rules.base.RuleKind(\*values)
+### *class* hermeneia.rules.base.RuleKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -114,7 +114,7 @@ Execution contracts available for rules.
 
 <a id="hermeneia.rules.base.SuggestionMode"></a>
 
-### *class* hermeneia.rules.base.SuggestionMode(\*values)
+### *class* hermeneia.rules.base.SuggestionMode
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 

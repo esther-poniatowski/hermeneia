@@ -83,7 +83,7 @@ Line tuple.
 
 <a id="hermeneia.document.model.MaskedSegmentKind"></a>
 
-### *class* hermeneia.document.model.MaskedSegmentKind(\*values)
+### *class* hermeneia.document.model.MaskedSegmentKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -196,7 +196,7 @@ Annotated token aligned to both source and projection offsets.
 
 <a id="hermeneia.document.model.BlockKind"></a>
 
-### *class* hermeneia.document.model.BlockKind(\*values)
+### *class* hermeneia.document.model.BlockKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -252,7 +252,7 @@ Kinds of block-level nodes in the document IR.
 
 <a id="hermeneia.document.model.InlineKind"></a>
 
-### *class* hermeneia.document.model.InlineKind(\*values)
+### *class* hermeneia.document.model.InlineKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -416,7 +416,7 @@ A raw source line tagged with parser-derived structural context.
 
 <a id="hermeneia.document.model.SourceKind"></a>
 
-### *class* hermeneia.document.model.SourceKind(\*values)
+### *class* hermeneia.document.model.SourceKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -440,7 +440,7 @@ Kinds of source file, each projected to Markdown before analysis.
 
 <a id="hermeneia.document.model.FieldKind"></a>
 
-### *class* hermeneia.document.model.FieldKind(\*values)
+### *class* hermeneia.document.model.FieldKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
@@ -877,7 +877,7 @@ Sentenceref.
 
 <a id="hermeneia.document.indexes.SupportSignalKind"></a>
 
-### *class* hermeneia.document.indexes.SupportSignalKind(\*values)
+### *class* hermeneia.document.indexes.SupportSignalKind
 
 Bases: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum)
 
