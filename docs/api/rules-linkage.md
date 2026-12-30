@@ -205,7 +205,7 @@ Stresspositionrule.
 
 <a id="hermeneia.rules.linkage.stress_position.StressPositionRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.stress_position', label='Sentence stress position appears weak', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset({'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('final_token',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.stress_position', label='Sentence stress position appears weak', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('final_token',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -623,6 +623,74 @@ Report each subject of a table cell with no earlier mention.
 <a id="hermeneia.rules.linkage.row_subject.register"></a>
 
 ### hermeneia.rules.linkage.row_subject.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.linkage.component_subject"></a>
+
+<a id="component-subject"></a>
+
+## Component subject
+
+Rule asking whether a component is named before the function that the reader looks for.
+
+<a id="hermeneia.rules.linkage.component_subject.DEFAULT_COMPONENTS"></a>
+
+### hermeneia.rules.linkage.component_subject.DEFAULT_COMPONENTS *= ('adapter', 'builder', 'checker', 'class', 'command', 'comparator', 'component', 'engine', 'environment', 'file', 'function', 'hook', 'key', 'layer', 'library', 'linter', 'macro', 'method', 'module', 'option', 'package', 'parameter', 'parser', 'plugin', 'program', 'registry', 'script', 'setting', 'skin', 'template', 'theme', 'tool', 'workflow')*
+
+Nouns naming a technical component; the option `components` replaces the list.
+
+<a id="hermeneia.rules.linkage.component_subject.VERB_OBJECTS"></a>
+
+### hermeneia.rules.linkage.component_subject.VERB_OBJECTS *= frozenset({'dobj', 'obj'})*
+
+Dependency labels of the object of a verb.
+
+<a id="hermeneia.rules.linkage.component_subject.KIND_TAGS"></a>
+
+### hermeneia.rules.linkage.component_subject.KIND_TAGS *= frozenset({'ADJ', 'NOUN', 'PROPN'})*
+
+Parts of speech given by the parser to the noun before a code span, as in “the key x”.
+
+<a id="hermeneia.rules.linkage.component_subject.ComponentSubjectRule"></a>
+
+### *class* hermeneia.rules.linkage.component_subject.ComponentSubjectRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report an active clause whose subject is a component and whose object is its function.
+
+In “The script converts the records”, the reader who looks for the conversion of the records
+meets the script first. The function should then lead: “The records are converted by the script”.
+A finding is a question: the component is the right subject where the reader wants what it
+provides, requires, limits or causes.
+
+<a id="hermeneia.rules.linkage.component_subject.ComponentSubjectRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.component_subject', label='Check that a component does not precede the function sought by the reader', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'components': ('adapter', 'builder', 'checker', 'class', 'command', 'comparator', 'component', 'engine', 'environment', 'file', 'function', 'hook', 'key', 'layer', 'library', 'linter', 'macro', 'method', 'module', 'option', 'package', 'parameter', 'parser', 'plugin', 'program', 'registry', 'script', 'setting', 'skin', 'template', 'theme', 'tool', 'workflow')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.linkage.component_subject.ComponentSubjectRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each component acting on an object in an active clause.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per subject.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.linkage.component_subject.register"></a>
+
+### hermeneia.rules.linkage.component_subject.register(registry)
 
 Register.
 

@@ -53,6 +53,7 @@ The rules carrying a scan key in the oikos audit protocol now have a hermeneia r
 | `topic-first`, subject of an adverbial, comparative or relative clause | `linkage.clause_subject`, at severity info, and `syntax.object_relative` |
 | `topic-first`, definite noun phrase repeated as an object | `linkage.displaced_topic`, at severity info |
 | `topic-first`, subject of a table cell | `linkage.row_subject`, at severity info |
+| `relevant-object-first`, component before its function | `linkage.component_subject`, at severity info |
 | `explicit-connectors`, sentence adverbial placed inside its clause | `linkage.adverbial_position` |
 | `state-the-modality`, consequence in the indicative | `linkage.unstated_modality`, at severity info |
 | `state-the-modality`, action of a reader, an author or a document | `linkage.actor_indicative`, at severity info |

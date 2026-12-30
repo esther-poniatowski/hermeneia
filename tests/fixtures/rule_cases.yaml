@@ -119,6 +119,26 @@ linkage.row_subject:
     - "| Key | Effect |\n| --- | --- |\n| the parser | the parser stops at this level |\n"
     - "The parser stops at this level."
 
+linkage.component_subject:
+  fires:
+    - "The script converts the records."
+    - "The scripts must convert the records."
+    - "The package `scholia` loads the core."
+    - "The `convert` command writes the report."
+    - "`scholia` loads the core."
+    - "The records are read once, because the module defines the keys."
+    - "The script opens, and writes the report."
+    - "- The tool writes the report.\n"
+    - "| Need | Means |\n| --- | --- |\n| report | the command writes the report |\n"
+  passes:
+    - "The records are converted by the script."
+    - "Run the script to convert the records."
+    - "The module is a file."
+    - "The module depends on the core."
+    - "The reader opens the file."
+    - "The role `tip` takes an icon."
+    - "The core is loaded by the package that defines the keys."
+
 linkage.actor_indicative:
   fires:
     - "The preamble keeps only the lines of the release."

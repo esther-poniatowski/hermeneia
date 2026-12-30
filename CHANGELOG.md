@@ -8,11 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added (known subjects and modality)
 
-Five rules join the four profiles, at severity `info`. Each finding is a question, to be decided by reading the clause.
+Six rules join the four profiles, at severity `info`. Each finding is a question, to be decided by reading the clause.
 
 - `linkage.clause_subject` reports an adverbial, comparative or relative clause whose subject may be new to the reader.
 - `linkage.displaced_topic` reports a definite noun phrase of the previous sentence repeated as an object behind a new subject.
 - `linkage.row_subject` reports the subject of a table cell absent from its row and from the text before the table.
+- `linkage.component_subject` reports a technical component, such as a script or a package, as the subject of an active verb with an object. The option `components` replaces the list of these components.
 - `linkage.actor_indicative` reports an action of a reader, an author or a document stated in the indicative. The option `actors` replaces the list of these subjects.
 - `linkage.removed_modal` reports, under `--changed`, each line that lost a modal since the base revision.
 

@@ -139,6 +139,7 @@
   * [Clause subject](rules-linkage.md#module-hermeneia.rules.linkage.clause_subject)
   * [Displaced topic](rules-linkage.md#module-hermeneia.rules.linkage.displaced_topic)
   * [Row subject](rules-linkage.md#module-hermeneia.rules.linkage.row_subject)
+  * [Component subject](rules-linkage.md#module-hermeneia.rules.linkage.component_subject)
   * [Actor indicative](rules-linkage.md#module-hermeneia.rules.linkage.actor_indicative)
   * [Removed modal](rules-linkage.md#module-hermeneia.rules.linkage.removed_modal)
 * [Report](report.md)

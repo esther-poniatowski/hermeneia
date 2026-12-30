@@ -110,6 +110,15 @@ Linkage-layer rules covering transitions, case scaffolding, stress position, and
    :show-inheritance:
 ```
 
+## Component subject
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.linkage.component_subject
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
 ## Actor indicative
 
 ```{eval-rst}
