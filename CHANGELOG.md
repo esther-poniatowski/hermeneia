@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added (kind of a component)
+
+- `vocabulary.component_kind` joins the four profiles, at severity `info`. It reports the name of a component, such as a command, a key or a package, that no noun of its kind accompanies. The option `names` adds proper names, such as those of tools, to the code spans. Each finding is a question.
+
 ### Added (known subjects and modality)
 
 Six rules join the four profiles, at severity `info`. Each finding is a question, to be decided by reading the clause.

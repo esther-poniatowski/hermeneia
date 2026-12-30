@@ -126,6 +126,7 @@
   * [Vague procedural nominalization](rules-vocabulary.md#module-hermeneia.rules.vocabulary.vague_procedural_nominalization)
   * [Verbose preamble](rules-vocabulary.md#module-hermeneia.rules.vocabulary.verbose_preamble)
   * [Aphorism](rules-vocabulary.md#module-hermeneia.rules.vocabulary.aphorism)
+  * [Component kind](rules-vocabulary.md#module-hermeneia.rules.vocabulary.component_kind)
 * [Rules — linkage](rules-linkage.md)
   * [Banned transition](rules-linkage.md#module-hermeneia.rules.linkage.banned_transition)
   * [Case scaffolding](rules-linkage.md#module-hermeneia.rules.linkage.case_scaffolding)

@@ -71,6 +71,7 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `syntax.counterfactual_detour` | Counterfactual detour | A fact established through an unrealized alternative leaves the reader to recover the fact. | "A vocabulary would have had to draw its own distinctions." | "The value sets already draw every distinction." |
 | `reference.free_relative` | Named object | A free relative or "the one" names the object by its role in a clause. | "What a candidate proposes is a system." | "A candidate proposes a system." |
 | `vocabulary.aphorism` | Literal claim | A chain of copulas compresses an argument into a memorable form. | "An answer is a model, and a model is a system." | "A candidate answer proposes a model of the target system." |
+| `vocabulary.component_kind` | Kind of a named component | A name alone does not tell the reader whether it denotes a command, a key or a package. The name stands alone where its column, its list or a plural noun gives the kind, or where the paragraph has already given it. The option `names` adds proper names, such as those of tools, to the code spans. The finding is a question. | "The environment `rubric` replaces `graderubric`." | "The environment `rubric` replaces the environment `graderubric`." |
 | `structure.field_form` | Field form | Each string of a structured source takes the form of its kind: lowercase comments and glosses, labels without a period, sentences with a capital and a period, empty template values. | `# The key is optional.` | `# optional` |
 
 ## Discourse Linkage and Emphasis

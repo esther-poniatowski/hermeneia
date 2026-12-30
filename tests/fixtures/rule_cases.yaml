@@ -173,3 +173,32 @@ vocabulary.vague_phrasing:
     - "The gain varies in different ways."
   passes:
     - "The rate decreases with the load."
+
+vocabulary.component_kind:
+  fires:
+    - "The environment `rubric` replaces `graderubric`."
+    - "The box is opened with `box=false`."
+    - "`scholia` loads the core."
+    - "The core is loaded by `scholia`."
+    - "The `scholia` loads the core."
+    - "The records are read, and `scholia` loads the core."
+    - "After the first run, `scholia` loads the core."
+    - "# Use of `rubric`\n"
+    - "- Load the core with `scholia`.\n"
+    - "| Need | Means |\n| --- | --- |\n| report | written by `check` |\n"
+    - "The package `semeia` is loaded.\n\nThe core is read by `semeia`."
+  passes:
+    - "The environment `rubric` replaces the environment `graderubric`."
+    - "The step declares its output type, `problem`, in the record."
+    - "Several kinds are admitted, including `question` and `answer`."
+    - "The box is opened with the key `box=false`."
+    - "The `check` command writes the report."
+    - "The core is loaded by the packages `semeia`, `scholia` and `ekdosis`."
+    - "The commands (`check` and `validate`) read the records."
+    - "Commands such as `check` read the records."
+    - "Two commands read the records: `check` and `validate`."
+    - "The package `semeia` is loaded. The core is read by `semeia`."
+    - "Run `git status` in the clone."
+    - "The key is set to `true`."
+    - "- `check`: reads the records\n"
+    - "| Key | Effect |\n| --- | --- |\n| `box` | opens the box |\n"

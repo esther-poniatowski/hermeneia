@@ -172,3 +172,12 @@ Vocabulary-layer rules covering nominalization, vague phrasing, framing, and lex
    :undoc-members:
    :show-inheritance:
 ```
+
+## Component kind
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.vocabulary.component_kind
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```

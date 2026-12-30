@@ -871,3 +871,112 @@ Register.
 
 * **Parameters:**
   **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.vocabulary.component_kind"></a>
+
+<a id="component-kind"></a>
+
+## Component kind
+
+Rule asking whether the name of a component stands beside the noun of its kind.
+
+<a id="hermeneia.rules.vocabulary.component_kind.NAMING_BLOCKS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.NAMING_BLOCKS *= frozenset({BlockKind.ADMONITION, BlockKind.BLOCK_QUOTE, BlockKind.FOOTNOTE, BlockKind.HEADING, BlockKind.LIST_ITEM, BlockKind.PARAGRAPH, BlockKind.TABLE_CELL})*
+
+a heading may also name a component.
+
+* **Type:**
+  Blocks scanned
+
+<a id="hermeneia.rules.vocabulary.component_kind.BARE_TAGS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.BARE_TAGS *= frozenset({'ADP', 'ADV', 'AUX', 'CCONJ', 'DET', 'PART', 'PRON', 'SCONJ', 'VERB'})*
+
+articles, prepositions, verbs,
+conjunctions, particles, pronouns and adverbs.
+
+* **Type:**
+  Parts of speech that leave the kind of the next name unstated
+
+<a id="hermeneia.rules.vocabulary.component_kind.KIND_TAGS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.KIND_TAGS *= frozenset({'NOUN', 'PROPN'})*
+
+Parts of speech of a noun naming a kind. The parser may read such a noun as an adjective.
+
+<a id="hermeneia.rules.vocabulary.component_kind.MODIFIERS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.MODIFIERS *= frozenset({'amod', 'compound', 'nmod', 'nummod', 'poss'})*
+
+Dependency labels of a name placed before the noun of its kind, as in “the x command”.
+
+<a id="hermeneia.rules.vocabulary.component_kind.JOINERS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.JOINERS *= frozenset({',', '/', 'and', 'nor', 'or'})*
+
+Tokens joining coordinated names, which share the noun of their kind.
+
+<a id="hermeneia.rules.vocabulary.component_kind.INTRODUCERS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.INTRODUCERS *= frozenset({':', '–', '—'})*
+
+Marks after which a name is listed or defined, so that the text before them gives its kind.
+
+<a id="hermeneia.rules.vocabulary.component_kind.CLOSERS"></a>
+
+### hermeneia.rules.vocabulary.component_kind.CLOSERS *= frozenset({')', ',', '.', ';'})*
+
+Marks closing an apposition.
+
+<a id="hermeneia.rules.vocabulary.component_kind.QUOTED"></a>
+
+### hermeneia.rules.vocabulary.component_kind.QUOTED *= re.compile('.\*\\\\s.\*|[\\\\"\\'].\*[\\\\"\\']|[-+]?[\\\\d.]+|true|false|null|none', re.IGNORECASE)*
+
+A code span quoting a command line, an expression, a string, a number or a closed value.
+
+<a id="hermeneia.rules.vocabulary.component_kind.ComponentKindRule"></a>
+
+### *class* hermeneia.rules.vocabulary.component_kind.ComponentKindRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report the name of a component that no noun of its kind accompanies.
+
+In “The environment `rubric` replaces `graderubric`”, the reader cannot tell the kind of the
+second name. The noun should stand beside it: “the environment `graderubric`”. A name is a
+code span, or a proper name listed by the option `names`, such as the name of a tool.
+
+Three constructions admit the name alone: a container giving the kind, such as a list, a table
+cell holding the name only, or a plural noun; a name repeated in a paragraph that has already
+given its kind; and a code span quoting a command line, an expression or a value. A finding is a
+question, since the scan reads the words around the name and not the object that it denotes.
+
+<a id="hermeneia.rules.vocabulary.component_kind.ComponentKindRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.component_kind', label='Check that the name of a component stands beside the noun of its kind', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'names': ()}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.vocabulary.component_kind.ComponentKindRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each name of a component without its kind.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document instance to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per name.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.vocabulary.component_kind.register"></a>
+
+### hermeneia.rules.vocabulary.component_kind.register(registry)
+
+Register.
+
+* **Parameters:**
+  **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.

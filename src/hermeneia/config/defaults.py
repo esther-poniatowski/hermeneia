@@ -123,6 +123,7 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.actor_indicative",
             "linkage.removed_modal",
             "vocabulary.aphorism",
+            "vocabulary.component_kind",
             "structure.field_form",
         ),
         rule_overrides={
@@ -250,6 +251,7 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.actor_indicative",
             "linkage.removed_modal",
             "vocabulary.aphorism",
+            "vocabulary.component_kind",
             "structure.field_form",
         ),
         rule_overrides={
@@ -379,6 +381,7 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.actor_indicative",
             "linkage.removed_modal",
             "vocabulary.aphorism",
+            "vocabulary.component_kind",
             "structure.field_form",
         ),
         rule_overrides={
@@ -502,6 +505,7 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.actor_indicative",
             "linkage.removed_modal",
             "vocabulary.aphorism",
+            "vocabulary.component_kind",
             "structure.field_form",
         ),
         rule_overrides={
