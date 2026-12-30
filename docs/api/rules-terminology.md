@@ -97,7 +97,7 @@ Definitionbeforeuserule.
 
 <a id="hermeneia.rules.terminology.definition_before_use.DefinitionBeforeUseRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='terminology.definition_before_use', label='First-use symbols should be defined in place', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('symbols', 'matched_markers', 'definition_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='terminology.definition_before_use', label='First-use symbols should be defined in place', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('symbols', 'matched_markers', 'definition_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 

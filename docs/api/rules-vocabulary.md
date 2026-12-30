@@ -469,7 +469,7 @@ Nominalizationrule.
 
 <a id="hermeneia.rules.vocabulary.nominalization.NominalizationRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.nominalization', label='Nominalization obscures direct action', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'allow_adjective_position_exception': True, 'allow_lexicalized_noun_exception': True, 'extra_lexicalized_nouns': ()}, profiles_active=frozenset(), abstain_when_flags=frozenset({'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('nominalization', 'support_verb', 'signal_type'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.nominalization', label='Nominalization obscures direct action', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'allow_adjective_position_exception': True, 'allow_lexicalized_noun_exception': True, 'extra_lexicalized_nouns': ()}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('nominalization', 'support_verb', 'signal_type'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -514,7 +514,7 @@ Nounclusterrule.
 
 <a id="hermeneia.rules.vocabulary.noun_cluster.NounClusterRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.noun_cluster', label='Sentence contains an overloaded noun cluster', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'max_cluster_tokens': 4}, profiles_active=frozenset(), abstain_when_flags=frozenset({'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('cluster_length', 'cluster'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.noun_cluster', label='Sentence contains an overloaded noun cluster', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'max_cluster_tokens': 4}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('cluster_length', 'cluster'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 

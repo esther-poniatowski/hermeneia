@@ -22,7 +22,7 @@ Claimcalibrationrule.
 
 <a id="hermeneia.rules.evidence.claim_calibration.ClaimCalibrationRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='evidence.claim_calibration', label='Strong claim lacks nearby evidence cues', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.DIAGNOSTIC_METRIC: 'diagnostic_metric'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'lookback_sentences': 3}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('claim_markers', 'support_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='evidence.claim_calibration', label='Strong claim lacks nearby evidence cues', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.DIAGNOSTIC_METRIC: 'diagnostic_metric'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'lookback_sentences': 3}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('claim_markers', 'support_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -67,7 +67,7 @@ Imprecisequantifierwithoutcitationrule.
 
 <a id="hermeneia.rules.evidence.imprecise_quantifier_without_citation.ImpreciseQuantifierWithoutCitationRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='evidence.imprecise_quantifier_without_citation', label='Imprecise quantifier references should carry citation support', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.DIAGNOSTIC_METRIC: 'diagnostic_metric'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'lookback_sentences': 0}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('quantifiers', 'support_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='evidence.imprecise_quantifier_without_citation', label='Imprecise quantifier references should carry citation support', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.DIAGNOSTIC_METRIC: 'diagnostic_metric'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'lookback_sentences': 0}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('quantifiers', 'support_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -112,7 +112,7 @@ Qualitativeclaimwithoutquantsupportrule.
 
 <a id="hermeneia.rules.evidence.qualitative_claim_without_quant_support.QualitativeClaimWithoutQuantSupportRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='evidence.qualitative_claim_without_quant_support', label='Qualitative claim lacks nearby quantitative support', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.DIAGNOSTIC_METRIC: 'diagnostic_metric'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'lookback_sentences': 2}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'heavy_math_masking', 'symbol_dense_sentence'}), evidence_fields=('claim_markers', 'support_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='evidence.qualitative_claim_without_quant_support', label='Qualitative claim lacks nearby quantitative support', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.DIAGNOSTIC_METRIC: 'diagnostic_metric'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'lookback_sentences': 2}, profiles_active=frozenset(), abstain_when_flags=frozenset({'fragment_sentence', 'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('claim_markers', 'support_signals'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
