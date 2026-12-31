@@ -25,12 +25,12 @@ class DisplacedTopicRule(AnnotatedRule):
 
     In "The archive holds the index. A script reads the index.", the index is known, although it
     returns as an object after a subject that enters there. A finding is a question: the subject is
-    correct wherever the paragraph advances it.
+    correct wherever it is advanced by the paragraph.
     """
 
     metadata = clause_metadata(
         "linkage.displaced_topic",
-        "Check that a repeated object does not hide the topic",
+        "Check that the topic is not hidden as a repeated object",
         severity=Severity.INFO,
         layer=Layer.LOCAL_DISCOURSE,
     )
@@ -70,8 +70,8 @@ class DisplacedTopicRule(AnnotatedRule):
                     finding(
                         self,
                         token_span(tokens, subject, index),
-                        "The object repeats a noun phrase of the previous sentence: check that it "
-                        "should not be the subject.",
+                        "A noun phrase of the previous sentence is repeated as the object: check "
+                        "that it should not be the subject.",
                         "displaced_topic",
                         "Make the repeated noun phrase the subject, with a passive if it is acted upon.",
                         confidence=0.4,

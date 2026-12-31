@@ -20,7 +20,7 @@ from hermeneia.rules.known_objects import (
     situated_sentences,
 )
 
-#: Verbs by which a text displays or states a content.
+#: Verbs by which a content is displayed or stated in a text.
 STATEMENT_VERBS = frozenset(
     {
         "define",
@@ -43,7 +43,7 @@ STATEMENT_VERBS = frozenset(
 
 
 class ClauseSubjectRule(AnnotatedRule):
-    """Report an adverbial, comparative or "whose" clause whose subject may be new to the reader.
+    """Report an adverbial, comparative or relative clause whose subject may be new to the reader.
 
     The constructions reported are:
 
@@ -52,8 +52,8 @@ class ClauseSubjectRule(AnnotatedRule):
     - a comparative clause stating its content through an agent, as in "as the following sections
       describe";
     - a "whose" clause whose noun is an object, as in "whose keys the file reads";
-    - an object relative whose verb the parser reads as a noun, as in "the keys that the report
-      names", which ``syntax.object_relative`` therefore misses.
+    - an object relative missed by the rule ``syntax.object_relative`` because its verb is read as a
+      noun by the parser, as in "the keys that the report names".
 
     A finding is a question: an indefinite subject is correct wherever it names a known kind.
     """
@@ -105,7 +105,7 @@ class ClauseSubjectRule(AnnotatedRule):
         return finding(
             self,
             token_span(tokens, start, end),
-            "Subject of a subordinate clause: check that the reader already knows it.",
+            "Subject of a subordinate clause: check that it is already known to the reader.",
             check,
             "Make the known object the subject, with a passive or a participle.",
             confidence=0.4,
@@ -126,9 +126,9 @@ def _possessive_subjects(tokens: list[Token]) -> dict[int, int]:
 def _mistagged_clauses(tokens: list[Token]) -> list[tuple[int, int, str]]:
     """Locate the clauses holding no parsed subject, as (opening word, last word, construction).
 
-    The parser reads a verb such as "names" or "states" as a noun when a noun precedes it, so the
-    clause has no subject in the tree. A relative clause headed by a noun without a copula, or a
-    noun compound ending on a verb of statement after "as", betrays such a verb.
+    A verb such as "names" or "states" is read as a noun by the parser when it follows a noun, so
+    the clause has no subject in the tree. Such a verb is revealed by a relative clause headed by a
+    noun without a copula, or by a noun compound ending on a verb of statement after "as".
     """
     found = []
     for index, token in enumerate(tokens[:-2]):

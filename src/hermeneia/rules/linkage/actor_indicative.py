@@ -16,7 +16,7 @@ from hermeneia.rules.clauses import (
 )
 from hermeneia.rules.known_objects import introduced_subjects
 
-#: Subjects acting under the design of a text; the option ``actors`` replaces the list.
+#: Subjects acting under the design of a text; the list can be replaced with the option ``actors``.
 DEFAULT_ACTORS = (
     "author",
     "consumer",
@@ -31,22 +31,22 @@ DEFAULT_ACTORS = (
     "workspace",
     "writer",
 )
-#: Openers of a condition or a time, whose clause states no claim of its own.
+#: Openers of a condition or a time, that is, of a clause without a claim of its own.
 CONDITION_OPENERS = frozenset({"if", "when"})
 
 
 class ActorIndicativeRule(AnnotatedRule):
     """Report a clause in the present indicative whose subject acts under the design of the text.
 
-    "The user keeps one copy" reads as a report of fact, although the sentence may state an
-    obligation, a recommendation or a possibility. A clause opened by "if" or "when" is left out,
+    "The user keeps one copy" reads as a report of fact, although an obligation, a
+    recommendation or a possibility may be intended. A clause opened by "if" or "when" is left out,
     because it states a condition. A finding is a question: a fact or a definition takes the
     indicative.
     """
 
     metadata = clause_metadata(
         "linkage.actor_indicative",
-        "Check that the action of a reader, an author or a document states its modality",
+        "Check that the modality is stated for the action of a reader, an author or a document",
         severity=Severity.INFO,
         layer=Layer.LOCAL_DISCOURSE,
         options={"actors": DEFAULT_ACTORS},
@@ -88,9 +88,10 @@ class ActorIndicativeRule(AnnotatedRule):
                         self,
                         token_span(tokens, first, last),
                         "Action in the indicative: write 'must', 'should' or 'can' for a "
-                        "requirement, a recommendation or a possibility, unless it states a fact.",
+                        "requirement, a recommendation or a possibility, unless a fact is stated.",
                         "actor_without_modal",
-                        "Ask whether the clause reports, obliges, recommends or permits.",
+                        "Ask whether the clause states a fact, an obligation, a recommendation or "
+                        "a permission.",
                         confidence=0.4,
                     )
                 )
@@ -121,7 +122,10 @@ def _actors(value: object) -> frozenset[str]:
 
 
 def _present_indicative(tokens: list[Token], verb: int) -> bool:
-    """Whether a verb is a present form without a modal; the copula states a fact or a definition."""
+    """Whether a verb other than the copula is a present form without a modal.
+
+    A fact or a definition is stated by the copula.
+    """
     token = tokens[verb]
     if token.pos != "VERB" or any(lemma(tokens[i]) in MODALS for i in children(tokens, verb)):
         return False

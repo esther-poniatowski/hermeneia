@@ -20,10 +20,10 @@ from hermeneia.rules.known_objects import (
 
 
 class RowSubjectRule(AnnotatedRule):
-    """Report the subject of a table cell absent from its row and from the text before the table.
+    """Report a subject absent from the earlier cells of its row and from the text before the table.
 
-    Each row is read alone, so another row supplies no known object. The subject of an adverbial or
-    a comparative clause is reported by ``linkage.clause_subject`` instead.
+    Each row is read alone, so a known object cannot be supplied by another row. The subject of an
+    adverbial or a comparative clause is left to the rule ``linkage.clause_subject``.
     """
 
     metadata = clause_metadata(
@@ -67,8 +67,8 @@ class RowSubjectRule(AnnotatedRule):
                     finding(
                         self,
                         token.source_span,
-                        "Subject of a table cell: check that an earlier column of the row, or the "
-                        "text before the table, supplies it.",
+                        "Subject of a table cell: check that it is supplied by an earlier column "
+                        "of the row, or by the text before the table.",
                         "row_subject",
                         "Make the object of an earlier column of the row the subject.",
                         confidence=0.4,

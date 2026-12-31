@@ -1,9 +1,9 @@
 """Objects known to the reader at each sentence, for the rules reading the subject of a clause.
 
 An object counts as known at a sentence when its noun occurs earlier in the document. A table row is
-read alone: its cells know the nouns met before the table and those of the earlier cells of the same
-row, never those of another row. The comparison reads lemmas only, so it approximates the knowledge
-of the reader, and a finding built on it is a question.
+read alone: the nouns known in its cells are those met before the table and those of the earlier
+cells of the same row, never those of another row. Only lemmas are compared, so the knowledge of the
+reader is approximated, and a finding built on this comparison is a question.
 """
 
 from __future__ import annotations
@@ -92,15 +92,15 @@ def left_edge(tokens: list[Token], index: int) -> int:
 def introduced_subjects(tokens: list[Token]) -> dict[int, int]:
     """Map the subject of each clause opened by a clause opener to that opener.
 
-    The subject phrase must follow the opener directly, or follow "so that". Reading the position
-    rather than the dependency label of the opener keeps "so", which the parser labels in several
-    ways.
+    The subject phrase must follow the opener directly, or follow "so that". The word "so",
+    labeled in several ways by the parser, is kept by reading the position of the opener rather than
+    its dependency label.
     """
     found: dict[int, int] = {}
     for subject, token in enumerate(tokens):
         if token.dep not in SUBJECTS:
             continue
-        # the parser may attach the opener inside the subject phrase, which then starts on it
+        # the parser may place the opener inside the subject phrase, which then starts on it
         opener = next(
             (i for i in range(subject - 1, -1, -1) if tokens[i].text.lower() in CLAUSE_OPENERS),
             None,

@@ -469,7 +469,7 @@ Rule asking whether the subject of a subordinate clause is known to the reader.
 
 ### hermeneia.rules.linkage.clause_subject.STATEMENT_VERBS *= frozenset({'define', 'describe', 'detail', 'display', 'explain', 'give', 'illustrate', 'indicate', 'list', 'name', 'report', 'show', 'specify', 'state', 'summarize'})*
 
-Verbs by which a text displays or states a content.
+Verbs by which a content is displayed or stated in a text.
 
 <a id="hermeneia.rules.linkage.clause_subject.ClauseSubjectRule"></a>
 
@@ -477,7 +477,7 @@ Verbs by which a text displays or states a content.
 
 Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
-Report an adverbial, comparative or “whose” clause whose subject may be new to the reader.
+Report an adverbial, comparative or relative clause whose subject may be new to the reader.
 
 The constructions reported are:
 
@@ -486,8 +486,8 @@ The constructions reported are:
 - a comparative clause stating its content through an agent, as in “as the following sections
   describe”;
 - a “whose” clause whose noun is an object, as in “whose keys the file reads”;
-- an object relative whose verb the parser reads as a noun, as in “the keys that the report
-  names”, which `syntax.object_relative` therefore misses.
+- an object relative missed by the rule `syntax.object_relative` because its verb is read as a
+  noun by the parser, as in “the keys that the report names”.
 
 A finding is a question: an indefinite subject is correct wherever it names a known kind.
 
@@ -550,11 +550,11 @@ Report a definite noun phrase repeated as an object behind a new subject.
 
 In “The archive holds the index. A script reads the index.”, the index is known, although it
 returns as an object after a subject that enters there. A finding is a question: the subject is
-correct wherever the paragraph advances it.
+correct wherever it is advanced by the paragraph.
 
 <a id="hermeneia.rules.linkage.displaced_topic.DisplacedTopicRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.displaced_topic', label='Check that a repeated object does not hide the topic', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.displaced_topic', label='Check that the topic is not hidden as a repeated object', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -595,10 +595,10 @@ Rule asking whether the subject of a clause in a table cell is known from its ro
 
 Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
-Report the subject of a table cell absent from its row and from the text before the table.
+Report a subject absent from the earlier cells of its row and from the text before the table.
 
-Each row is read alone, so another row supplies no known object. The subject of an adverbial or
-a comparative clause is reported by `linkage.clause_subject` instead.
+Each row is read alone, so a known object cannot be supplied by another row. The subject of an
+adverbial or a comparative clause is left to the rule `linkage.clause_subject`.
 
 <a id="hermeneia.rules.linkage.row_subject.RowSubjectRule.metadata"></a>
 
@@ -635,13 +635,13 @@ Register.
 
 ## Component subject
 
-Rule asking whether a component is named before the function that the reader looks for.
+Rule asking whether a component is named before the function sought by the reader.
 
 <a id="hermeneia.rules.linkage.component_subject.DEFAULT_COMPONENTS"></a>
 
 ### hermeneia.rules.linkage.component_subject.DEFAULT_COMPONENTS *= ('adapter', 'builder', 'checker', 'class', 'command', 'comparator', 'component', 'engine', 'environment', 'file', 'function', 'hook', 'key', 'layer', 'library', 'linter', 'macro', 'method', 'module', 'option', 'package', 'parameter', 'parser', 'plugin', 'program', 'registry', 'script', 'setting', 'skin', 'template', 'theme', 'tool', 'workflow')*
 
-Nouns naming a technical component; the option `components` replaces the list.
+Nouns naming a technical component; the list can be replaced with the option `components`.
 
 <a id="hermeneia.rules.linkage.component_subject.VERB_OBJECTS"></a>
 
@@ -663,14 +663,20 @@ Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
 Report an active clause whose subject is a component and whose object is its function.
 
-In “The script converts the records”, the reader who looks for the conversion of the records
-meets the script first. The function should then lead: “The records are converted by the script”.
-A finding is a question: the component is the right subject where the reader wants what it
-provides, requires, limits or causes.
+In “The script converts the records”, the script is met first by a reader who looks for the
+conversion of the records. The function should then lead: “The records are converted by the
+script”. A finding is a question. The component may stay the subject only in four cases:
+
+- the clause announces the organization of a document;
+- the clause defines the component or lists its parts, right after the component is introduced;
+- the clause states a requirement on the component or a property of it, in a paragraph whose
+  topic is that component;
+- the inversion of the clause would hide the person who holds a duty, replace the imperative of
+  a step, or delay the verb behind a long subject.
 
 <a id="hermeneia.rules.linkage.component_subject.ComponentSubjectRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.component_subject', label='Check that a component does not precede the function sought by the reader', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'components': ('adapter', 'builder', 'checker', 'class', 'command', 'comparator', 'component', 'engine', 'environment', 'file', 'function', 'hook', 'key', 'layer', 'library', 'linter', 'macro', 'method', 'module', 'option', 'package', 'parameter', 'parser', 'plugin', 'program', 'registry', 'script', 'setting', 'skin', 'template', 'theme', 'tool', 'workflow')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.component_subject', label='Check that the function sought by the reader is not preceded by its component', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'components': ('adapter', 'builder', 'checker', 'class', 'command', 'comparator', 'component', 'engine', 'environment', 'file', 'function', 'hook', 'key', 'layer', 'library', 'linter', 'macro', 'method', 'module', 'option', 'package', 'parameter', 'parser', 'plugin', 'program', 'registry', 'script', 'setting', 'skin', 'template', 'theme', 'tool', 'workflow')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -709,13 +715,13 @@ Rule asking whether a clause whose subject acts under the design of the text nee
 
 ### hermeneia.rules.linkage.actor_indicative.DEFAULT_ACTORS *= ('author', 'consumer', 'contributor', 'developer', 'document', 'maintainer', 'preamble', 'project', 'reader', 'user', 'workspace', 'writer')*
 
-Subjects acting under the design of a text; the option `actors` replaces the list.
+Subjects acting under the design of a text; the list can be replaced with the option `actors`.
 
 <a id="hermeneia.rules.linkage.actor_indicative.CONDITION_OPENERS"></a>
 
 ### hermeneia.rules.linkage.actor_indicative.CONDITION_OPENERS *= frozenset({'if', 'when'})*
 
-Openers of a condition or a time, whose clause states no claim of its own.
+Openers of a condition or a time, that is, of a clause without a claim of its own.
 
 <a id="hermeneia.rules.linkage.actor_indicative.ActorIndicativeRule"></a>
 
@@ -725,14 +731,14 @@ Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
 Report a clause in the present indicative whose subject acts under the design of the text.
 
-“The user keeps one copy” reads as a report of fact, although the sentence may state an
-obligation, a recommendation or a possibility. A clause opened by “if” or “when” is left out,
+“The user keeps one copy” reads as a report of fact, although an obligation, a
+recommendation or a possibility may be intended. A clause opened by “if” or “when” is left out,
 because it states a condition. A finding is a question: a fact or a definition takes the
 indicative.
 
 <a id="hermeneia.rules.linkage.actor_indicative.ActorIndicativeRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.actor_indicative', label='Check that the action of a reader, an author or a document states its modality', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'actors': ('author', 'consumer', 'contributor', 'developer', 'document', 'maintainer', 'preamble', 'project', 'reader', 'user', 'workspace', 'writer')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.actor_indicative', label='Check that the modality is stated for the action of a reader, an author or a document', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'actors': ('author', 'consumer', 'contributor', 'developer', 'document', 'maintainer', 'preamble', 'project', 'reader', 'user', 'workspace', 'writer')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -765,7 +771,7 @@ Register.
 
 ## Removed modal
 
-Rule asking whether an edit that removes a modal keeps the claim of its clause.
+Rule asking whether the claim of a clause is kept by an edit that removes its modal.
 
 <a id="hermeneia.rules.linkage.removed_modal.MODAL_RE"></a>
 
@@ -777,7 +783,7 @@ A modal, with “cannot” read as “can”.
 
 ### hermeneia.rules.linkage.removed_modal.CODE_SPAN_RE *= re.compile('\`[^\`]\*\`')*
 
-An inline code span, which quotes material and states no claim.
+An inline code span, that is, quoted material without a claim.
 
 <a id="hermeneia.rules.linkage.removed_modal.RemovedModalRule"></a>
 
@@ -787,14 +793,14 @@ Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
 Report a line that lost a modal since the base revision of the run.
 
-The removal of “can” from “the module can be loaded by its name” turns a possibility into a
-report of fact. The former text of each line comes from `Document.base_lines`, filled under
-`--changed` only, so the rule reports nothing in another run. A finding is a question: the
-removal is correct when the clause states a fact or a definition.
+A possibility is turned into a report of fact by the removal of “can” from “the module can be
+loaded by its name”. The former text of each line comes from the field `Document.base_lines`,
+filled under the option `--changed` only, so no line is reported in another run. A finding is
+a question: the removal is correct when a fact or a definition is stated by the clause.
 
 <a id="hermeneia.rules.linkage.removed_modal.RemovedModalRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.removed_modal', label='Check that an edit keeps the modality of its clause', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='linkage.removed_modal', label='Check that the modality of a clause is kept by an edit', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 

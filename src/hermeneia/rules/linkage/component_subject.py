@@ -1,4 +1,4 @@
-"""Rule asking whether a component is named before the function that the reader looks for."""
+"""Rule asking whether a component is named before the function sought by the reader."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from hermeneia.rules.clauses import (
     token_span,
 )
 
-#: Nouns naming a technical component; the option ``components`` replaces the list.
+#: Nouns naming a technical component; the list can be replaced with the option ``components``.
 DEFAULT_COMPONENTS = (
     "adapter",
     "builder",
@@ -59,15 +59,21 @@ KIND_TAGS = frozenset({"NOUN", "PROPN", "ADJ"})
 class ComponentSubjectRule(AnnotatedRule):
     """Report an active clause whose subject is a component and whose object is its function.
 
-    In "The script converts the records", the reader who looks for the conversion of the records
-    meets the script first. The function should then lead: "The records are converted by the script".
-    A finding is a question: the component is the right subject where the reader wants what it
-    provides, requires, limits or causes.
+    In "The script converts the records", the script is met first by a reader who looks for the
+    conversion of the records. The function should then lead: "The records are converted by the
+    script". A finding is a question. The component may stay the subject only in four cases:
+
+    - the clause announces the organization of a document;
+    - the clause defines the component or lists its parts, right after the component is introduced;
+    - the clause states a requirement on the component or a property of it, in a paragraph whose
+      topic is that component;
+    - the inversion of the clause would hide the person who holds a duty, replace the imperative of
+      a step, or delay the verb behind a long subject.
     """
 
     metadata = clause_metadata(
         "linkage.component_subject",
-        "Check that a component does not precede the function sought by the reader",
+        "Check that the function sought by the reader is not preceded by its component",
         severity=Severity.INFO,
         layer=Layer.LOCAL_DISCOURSE,
         options={"components": DEFAULT_COMPONENTS},
@@ -104,11 +110,12 @@ class ComponentSubjectRule(AnnotatedRule):
                     finding(
                         self,
                         token_span(tokens, first, last),
-                        "Component as the subject of an active verb: check whether the reader looks "
-                        "for the function or for the component.",
+                        "Component as the subject of an active verb: check whether the object "
+                        "sought by the reader stands after the verb.",
                         "component_subject",
-                        "If the reader looks for the function, make it the subject and name the "
-                        "component after the verb.",
+                        "Make that object the subject and name the component after the verb, "
+                        "unless the clause defines the component, lists its parts, or states a "
+                        "requirement on it or a property of it in a paragraph on it.",
                         confidence=0.4,
                     )
                 )
@@ -118,8 +125,8 @@ class ComponentSubjectRule(AnnotatedRule):
 def _is_component(sentence: Sentence, subject: int, components: frozenset[str]) -> bool:
     """Whether a subject names a component, by its noun or by a code span.
 
-    In "The package `x`", the parser takes the code span as the subject, so the noun before the
-    span decides. A code span without such a noun names a component by itself.
+    In "The package `x`", the code span is taken as the subject by the parser, so the decision rests
+    on the noun before the span. Without such a noun, a component is named by the code span itself.
     """
     tokens = sentence.tokens
     if not in_inline_code(sentence, tokens[subject]):

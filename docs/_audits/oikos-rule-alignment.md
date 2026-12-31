@@ -57,7 +57,7 @@ The rules carrying a scan key in the oikos audit protocol now have a hermeneia r
 | `explicit-connectors`, sentence adverbial placed inside its clause | `linkage.adverbial_position` |
 | `state-the-modality`, consequence in the indicative | `linkage.unstated_modality`, at severity info |
 | `state-the-modality`, action of a reader, an author or a document | `linkage.actor_indicative`, at severity info |
-| `state-the-modality`, modal removed by an edit | `linkage.removed_modal`, at severity info, under `--changed` |
+| `state-the-modality`, modal removed by an edit | `linkage.removed_modal`, at severity info, under the option `--changed` |
 | `one-relation-per-noun-phrase` | `syntax.object_relative` |
 | `prose-in-structured-fields` | `structure.field_form`, on the structured sources |
 | `no-condition-in-relative-subject` | `syntax.condition_in_subject` |

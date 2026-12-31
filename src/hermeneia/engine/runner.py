@@ -23,8 +23,8 @@ from hermeneia.rules.base import ResolvedProfile, SuggestionMode, Violation
 class AnalysisInput:
     """One source to analyse, projected to Markdown when it is a structured file.
 
-    ``base_lines`` holds the former text of each changed line of the file, in a run on changed
-    lines.
+    In a run on changed lines, the former text of each changed line of the file is held in the
+    field ``base_lines``.
     """
 
     path: Path | None

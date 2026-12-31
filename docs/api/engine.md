@@ -199,8 +199,8 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 One source to analyse, projected to Markdown when it is a structured file.
 
-`base_lines` holds the former text of each changed line of the file, in a run on changed
-lines.
+In a run on changed lines, the former text of each changed line of the file is held in the
+field `base_lines`.
 
 <a id="hermeneia.engine.runner.AnalysisInput.path"></a>
 

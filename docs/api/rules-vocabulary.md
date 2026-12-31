@@ -884,7 +884,7 @@ Rule asking whether the name of a component stands beside the noun of its kind.
 
 ### hermeneia.rules.vocabulary.component_kind.NAMING_BLOCKS *= frozenset({BlockKind.ADMONITION, BlockKind.BLOCK_QUOTE, BlockKind.FOOTNOTE, BlockKind.HEADING, BlockKind.LIST_ITEM, BlockKind.PARAGRAPH, BlockKind.TABLE_CELL})*
 
-a heading may also name a component.
+a component may also be named in a heading.
 
 * **Type:**
   Blocks scanned
@@ -903,7 +903,7 @@ conjunctions, particles, pronouns and adverbs.
 
 ### hermeneia.rules.vocabulary.component_kind.KIND_TAGS *= frozenset({'NOUN', 'PROPN'})*
 
-Parts of speech of a noun naming a kind. The parser may read such a noun as an adjective.
+Parts of speech of a noun naming a kind. Such a noun may be read as an adjective by the parser.
 
 <a id="hermeneia.rules.vocabulary.component_kind.MODIFIERS"></a>
 
@@ -921,7 +921,7 @@ Tokens joining coordinated names, which share the noun of their kind.
 
 ### hermeneia.rules.vocabulary.component_kind.INTRODUCERS *= frozenset({':', '–', '—'})*
 
-Marks after which a name is listed or defined, so that the text before them gives its kind.
+Marks after which a name is listed or defined, so that its kind is given by the text before them.
 
 <a id="hermeneia.rules.vocabulary.component_kind.CLOSERS"></a>
 
@@ -941,16 +941,18 @@ A code span quoting a command line, an expression, a string, a number or a close
 
 Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
-Report the name of a component that no noun of its kind accompanies.
+Report each name of a component that stands without a noun of its kind.
 
-In “The environment `rubric` replaces `graderubric`”, the reader cannot tell the kind of the
-second name. The noun should stand beside it: “the environment `graderubric`”. A name is a
-code span, or a proper name listed by the option `names`, such as the name of a tool.
+In “The environment `rubric` replaces `graderubric`”, the kind of the second name remains
+unknown to the reader. The noun should stand beside it: “the environment `graderubric`”. A
+name is a code span, or a proper name listed in the option `names`, such as the name of a
+tool.
 
-Three constructions admit the name alone: a container giving the kind, such as a list, a table
-cell holding the name only, or a plural noun; a name repeated in a paragraph that has already
-given its kind; and a code span quoting a command line, an expression or a value. A finding is a
-question, since the scan reads the words around the name and not the object that it denotes.
+The name is admitted alone in three constructions: a container giving the kind, such as a list,
+a table cell holding the name only, or a plural noun; a name repeated in a paragraph where its
+kind has already been given; and a code span quoting a command line, an expression or a value. A
+finding is a question, since only the words around the name are scanned, not the object denoted
+by the name.
 
 <a id="hermeneia.rules.vocabulary.component_kind.ComponentKindRule.metadata"></a>
 

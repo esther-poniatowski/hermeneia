@@ -8,18 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added (kind of a component)
 
-- `vocabulary.component_kind` joins the four profiles, at severity `info`. It reports the name of a component, such as a command, a key or a package, that no noun of its kind accompanies. The option `names` adds proper names, such as those of tools, to the code spans. Each finding is a question.
+- The rule `vocabulary.component_kind` joins the four profiles, at severity `info`. The name of a component, such as a command, a key or a package, is reported when it stands without a noun of its kind. Proper names, such as those of tools, can be added to the code spans with the option `names`. Each finding is a question.
 
 ### Added (known subjects and modality)
 
-Six rules join the four profiles, at severity `info`. Each finding is a question, to be decided by reading the clause.
+Six rules join the four profiles, at severity `info`. Each finding is a question, to be decided by reading the clause. The text reported by each rule is:
 
-- `linkage.clause_subject` reports an adverbial, comparative or relative clause whose subject may be new to the reader.
-- `linkage.displaced_topic` reports a definite noun phrase of the previous sentence repeated as an object behind a new subject.
-- `linkage.row_subject` reports the subject of a table cell absent from its row and from the text before the table.
-- `linkage.component_subject` reports a technical component, such as a script or a package, as the subject of an active verb with an object. The option `components` replaces the list of these components.
-- `linkage.actor_indicative` reports an action of a reader, an author or a document stated in the indicative. The option `actors` replaces the list of these subjects.
-- `linkage.removed_modal` reports, under `--changed`, each line that lost a modal since the base revision.
+- `linkage.clause_subject`: an adverbial, comparative or relative clause whose subject may be new to the reader.
+- `linkage.displaced_topic`: a definite noun phrase of the previous sentence repeated as an object behind a new subject.
+- `linkage.row_subject`: a subject, in a table cell, absent from the earlier cells of the row and from the text before the table.
+- `linkage.component_subject`: a technical component, such as a script or a package, as the subject of an active verb with an object. The list of these components can be replaced with the option `components`.
+- `linkage.actor_indicative`: an action of a reader, an author or a document stated in the present indicative. The list of these subjects can be replaced with the option `actors`.
+- `linkage.removed_modal`: each line that lost a modal since the base revision, under the option `--changed`.
 
 ### Fixed (options and configuration)
 

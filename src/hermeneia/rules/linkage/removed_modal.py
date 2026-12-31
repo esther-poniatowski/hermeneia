@@ -1,4 +1,4 @@
-"""Rule asking whether an edit that removes a modal keeps the claim of its clause."""
+"""Rule asking whether the claim of a clause is kept by an edit that removes its modal."""
 
 from __future__ import annotations
 
@@ -11,22 +11,22 @@ from hermeneia.rules.clauses import MODALS, clause_metadata, finding
 
 #: A modal, with "cannot" read as "can".
 MODAL_RE = re.compile(rf"\b(cannot|{'|'.join(sorted(MODALS))})\b", re.IGNORECASE)
-#: An inline code span, which quotes material and states no claim.
+#: An inline code span, that is, quoted material without a claim.
 CODE_SPAN_RE = re.compile(r"`[^`]*`")
 
 
 class RemovedModalRule(AnnotatedRule):
     """Report a line that lost a modal since the base revision of the run.
 
-    The removal of "can" from "the module can be loaded by its name" turns a possibility into a
-    report of fact. The former text of each line comes from ``Document.base_lines``, filled under
-    ``--changed`` only, so the rule reports nothing in another run. A finding is a question: the
-    removal is correct when the clause states a fact or a definition.
+    A possibility is turned into a report of fact by the removal of "can" from "the module can be
+    loaded by its name". The former text of each line comes from the field ``Document.base_lines``,
+    filled under the option ``--changed`` only, so no line is reported in another run. A finding is
+    a question: the removal is correct when a fact or a definition is stated by the clause.
     """
 
     metadata = clause_metadata(
         "linkage.removed_modal",
-        "Check that an edit keeps the modality of its clause",
+        "Check that the modality of a clause is kept by an edit",
         severity=Severity.INFO,
         layer=Layer.LOCAL_DISCOURSE,
     )
@@ -62,8 +62,8 @@ class RemovedModalRule(AnnotatedRule):
                 finding(
                     self,
                     line.span,
-                    f"Modal removed by the change: {names}. Check that the clause states a fact or "
-                    "a definition, or that another modal states its claim.",
+                    f"Modal removed by the change: {names}. Check that a fact or a definition is "
+                    "stated, or that the claim of the clause is stated by another modal.",
                     "removed_modal",
                     "Restore the modal required by the claim of the clause.",
                     confidence=0.4,

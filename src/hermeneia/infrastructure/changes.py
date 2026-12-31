@@ -94,7 +94,7 @@ def parse_hunks(diff: str) -> frozenset[int]:
 def replaced_lines(path: Path, base: str) -> dict[int, str]:
     """Return the former text of each line of a file modified since a base revision.
 
-    An added line has no former text, and an untracked file has none for any line.
+    No former text exists for an added line, nor for any line of an untracked file.
     """
     resolved = path.resolve()
     return parse_replacements(
@@ -103,10 +103,11 @@ def replaced_lines(path: Path, base: str) -> dict[int, str]:
 
 
 def parse_replacements(diff: str) -> dict[int, str]:
-    """Map each new line of the hunks of a unified diff to the line that it replaces.
+    """Map each new line of the hunks of a unified diff to its former line.
 
-    The lines of a hunk are paired by position when it replaces as many lines as it removes.
-    Otherwise, each new line is paired with the most similar removed line.
+    The lines of a hunk are paired by position when as many lines are added as removed.
+    Otherwise, each new line is paired with the most similar removed line, or left out when their
+    similarity is below ``MIN_SIMILARITY``.
 
     Examples
     --------
