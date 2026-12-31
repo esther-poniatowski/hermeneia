@@ -17,6 +17,7 @@ from hermeneia.rules.base import (
     Violation,
 )
 from hermeneia.rules.common import iter_blocks
+from hermeneia.rules.judged_text import PREVIOUS_SENTENCE_FEATURE
 from hermeneia.rules.patterns import (
     compile_inline_phrase_regex,
     compile_leading_phrase_regex,
@@ -273,7 +274,7 @@ def _implicit_contrast_violations(
                 evidence=RuleEvidence(
                     features={
                         "issue": "implicit_contrast_without_marker",
-                        "previous_sentence_id": previous.id,
+                        PREVIOUS_SENTENCE_FEATURE: previous.id,
                         "current_sentence_id": current.id,
                         "overlap": round(overlap, 3),
                     },
@@ -337,7 +338,7 @@ def _unmarked_shift_violations(
                     features={
                         "issue": "unmarked_shift",
                         "overlap": round(overlap, 3),
-                        "previous_sentence_id": previous.id,
+                        PREVIOUS_SENTENCE_FEATURE: previous.id,
                         "current_sentence_id": current.id,
                     },
                     score=round(overlap, 3),

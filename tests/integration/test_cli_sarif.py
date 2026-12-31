@@ -1,8 +1,8 @@
 """Tests of the SARIF log of `hermeneia lint`.
 
-Every log is checked with the profile interface of Elenchos, `elenchos.profile`, which holds the
-rules of the findings profile; the tests copy none of them and check only the values that
-Hermeneia writes.
+Every log is checked with the package `elenchos_profile` of Elenchos, which holds the rules of
+the findings profile; the tests copy none of them and check only the values that Hermeneia
+writes.
 """
 
 from __future__ import annotations
@@ -10,9 +10,11 @@ from __future__ import annotations
 import json
 import sys
 
-from elenchos.profile import violations
+import pytest
+from elenchos_profile import log_text, violations
 from typer.testing import CliRunner
 
+import hermeneia.cli
 from hermeneia.cli import app
 
 
@@ -59,6 +61,37 @@ def test_cli_lint_writes_a_sarif_log(tmp_path) -> None:
     }
     assert location["logicalLocations"] == [{"name": "path:notes/sample.md"}]
     assert finding["partialFingerprints"]["discriminator/v1"] == "[It's] It's obvious."
+
+
+@pytest.mark.parametrize("to_file", [True, False])
+def test_cli_lint_writes_the_text_of_the_writer(tmp_path, monkeypatch, to_file) -> None:
+    """The file or the standard output holds the canonical text of the log, byte for byte."""
+    built = []
+    original = hermeneia.cli.sarif_log
+
+    def recording(*args, **kwargs):
+        log = original(*args, **kwargs)
+        built.append(log)
+        return log
+
+    monkeypatch.setattr(hermeneia.cli, "sarif_log", recording)
+    source = tmp_path / "notes" / "a#b%c d.md"
+    source.parent.mkdir()
+    source.write_text("It's obvious.\n", encoding="utf-8")
+    output = tmp_path / "build" / "hermeneia.sarif"
+    arguments = ["lint", str(source), "--format", "sarif", "--root", str(tmp_path)]
+    arguments += ["--rule", "vocabulary.contraction"]
+    if to_file:
+        arguments += ["--output", str(output)]
+    result = CliRunner().invoke(app, arguments)
+    assert result.exit_code == 0, result.output
+    assert len(built) == 1
+    expected = log_text(built[0]).encode("utf-8")
+    assert (output.read_bytes() if to_file else result.stdout_bytes) == expected
+    (finding,) = built[0]["runs"][0]["results"]
+    location = finding["locations"][0]
+    assert location["physicalLocation"]["artifactLocation"]["uri"] == "notes/a%23b%25c%20d.md"
+    assert location["logicalLocations"] == [{"name": "path:notes/a%23b%25c d.md"}]
 
 
 def test_cli_lint_declares_an_incomplete_run_on_a_rule_failure(tmp_path) -> None:

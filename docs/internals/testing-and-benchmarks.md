@@ -10,7 +10,7 @@ The suite separates responsibilities:
 
 Snapshot tests pin annotation behavior for selected fixtures and model version.
 
-Every SARIF log written by the integration tests is checked with `elenchos.profile`, the profile interface of [Elenchos](https://github.com/esther-poniatowski/elenchos). The tests copy no rule of the findings profile, and check only the values written by Hermeneia.
+Every SARIF log written by the integration tests is checked with the package `elenchos_profile` of [Elenchos](https://github.com/esther-poniatowski/elenchos), which also writes the log. The tests copy no rule of the findings profile, and check only the values written by Hermeneia.
 
 ## Warm-Run Benchmark Record (Phase 3)
 

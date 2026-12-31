@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import typer
+from elenchos_profile import log_text, write_log
 
 from hermeneia import __version__, info
 from hermeneia.config.defaults import DEFAULT_PROFILE
@@ -228,7 +229,10 @@ def cli_lint(
 
         if effective_format == "sarif":
             log = sarif_log(batch, registry.all(), __version__, run_root)
-            _write_or_echo(json.dumps(log, indent=2, ensure_ascii=False), output)
+            if output is None:
+                typer.echo(log_text(log), nl=False)
+            else:
+                write_log(output, log)
         elif effective_format == "json":
             _write_or_echo(_render_json(batch), output)
         elif effective_format == "compact":

@@ -3,6 +3,7 @@
 - Status: Accepted. The decision implements the Hermeneia row of the [producer migration](https://github.com/esther-poniatowski/elenchos/blob/main/docs/producer-migration.md) of Elenchos, under its [findings profile](https://github.com/esther-poniatowski/elenchos/blob/main/docs/profile.md).
 - Date: 2026-11-01
 - Amended: 2026-11-10. The root is resolved as the [command-line reference](../guide/cli-reference.md) states: `--root`, then `HERMENEIA_ROOT`, then the nearest ancestor of the current folder holding the configuration file, then the current folder. The option `--output` writes a report in every format.
+- Amended: 2026-12-31. The package `elenchos_profile` of Elenchos writes the log, so Hermeneia copies no rule of the profile, and the distribution `elenchos-profile` is a dependency of Hermeneia. The module `hermeneia.rules.judged_text` computes the discriminator from the violation and owns the name of the evidence feature of a pair.
 
 ## Context
 
@@ -44,5 +45,5 @@ The criteria are the stability of an identity under edits elsewhere, its change 
 
 - An edit of a sentence changes the identity of each finding on it, so a suppression of such a finding becomes stale and needs review. An edit elsewhere leaves the identity unchanged.
 - The allowlist `terminology.terms` remains the mechanism for a class of accepted findings, such as the terms of a field. A suppression tolerates one finding.
-- A rule judging a pair of sentences must name the first sentence in the evidence feature `previous_sentence_id`; otherwise its identity covers the second sentence only.
-- The tests of `tests/unit/test_sarif_report.py` check each form of the discriminator and the region of a structured source. The tests of `tests/integration/test_cli_sarif.py` check the log, an incomplete run, and the refused option combinations.
+- A rule judging a pair of sentences must name the first sentence in the evidence feature `PREVIOUS_SENTENCE_FEATURE` of `hermeneia.rules.judged_text`, whose value is `previous_sentence_id`; otherwise its identity covers the second sentence only.
+- The tests of `tests/unit/test_judged_text.py` check each form of the discriminator, and the tests of `tests/unit/test_sarif_report.py` check the region of a structured source. The tests of `tests/integration/test_cli_sarif.py` check the log, its text byte for byte, an incomplete run, and the refused option combinations.
