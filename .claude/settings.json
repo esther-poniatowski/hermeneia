@@ -1,10 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Read(//Users/eresther/Documents/work/techne/tutorials/programming/examples/**)",
-      "Bash(head:*)",
-      "Read(//Users/eresther/Documents/work/techne/**)",
-      "Read(//Users/eresther/Documents/work/**)"
+      "Bash(head:*)"
     ],
     "additionalDirectories": []
   }
