@@ -33,8 +33,8 @@ Six rules join the four profiles, at severity `info`. Each finding is a question
 
 ### Changed (findings log)
 
-- The package `elenchos_profile` of Elenchos, pinned in `environment.yml`, writes the SARIF log in the canonical form of the findings profile, and the tests check every log with it. The driver declares `isComprehensive`, and a run without results omits `columnKind`. The identity of every finding stays the same.
-- **Breaking:** the module `hermeneia.report.sarif` no longer exports the discriminator and its helpers. The module `hermeneia.rules.judged_text` holds `normalize`, `digest` and `judged_text`, formerly `discriminator`, and the rules judging a pair of sentences import the name of their evidence feature from it.
+- The package `elenchos_profile` of Elenchos writes the SARIF log in its canonical form, and the tests check every log with it. The file `environment.yml` pins the package. The driver declares `isComprehensive`, and a run without results omits `columnKind`. Every finding keeps its identity.
+- **Breaking:** the module `hermeneia.report.sarif` no longer exports the discriminator and its helpers. The module `hermeneia.rules.judged_text` holds these functions, and the function `discriminator` takes the name `judged_text` there. The rules judging a pair of sentences import the name of their evidence feature from the same module.
 
 ### Changed (samples)
 
