@@ -194,3 +194,32 @@ def test_nominal_exemption_preserves_verbal_judgment(registry, language_pack):
     assert _terms(registry, language_pack, EVALUATIVE, "Which model fits best?", options) == [
         "best"
     ]
+
+
+@pytest.mark.parametrize(
+    ("source", "nearby", "term"),
+    (
+        ("The second task is easier than the first task.", "The task is easier.", "easier"),
+        (
+            "The dominant dimensions of V1 fluctuations predicted V2 worse than the "
+            "predictive dimensions did.",
+            "The dominant dimensions predicted V2 worse.",
+            "worse",
+        ),
+        (
+            "The mixed pattern better matches prefrontal-cortex recordings.",
+            "The model handles errors better.",
+            "better",
+        ),
+        ("The model fits the data best.", "The model fits best.", "best"),
+        ("The model best fits the data.", "The best model fits the data.", "best"),
+        (
+            "The first model fits the data better than the second.",
+            "The better model has more parameters than the baseline.",
+            "better",
+        ),
+    ),
+)
+def test_stated_comparison(registry, language_pack, source, nearby, term):
+    assert _terms(registry, language_pack, EVALUATIVE, source) == []
+    assert _terms(registry, language_pack, EVALUATIVE, nearby) == [term]

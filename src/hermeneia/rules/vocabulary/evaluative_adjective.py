@@ -6,6 +6,7 @@ from dataclasses import replace
 
 from hermeneia.rules.base import AnnotatedRule
 from hermeneia.rules.clauses import (
+    children,
     clause_metadata,
     finding,
     in_inline_code,
@@ -23,7 +24,10 @@ GRADING_TAGS = frozenset({"ADJ", "ADV"})
 class EvaluativeAdjectiveRule(AnnotatedRule):
     """Report an evaluative adjective or adverb, such as "good", "easy" or "elegant".
 
-    The word judges an object against no stated criterion. The rule leaves out three constructions:
+    A comparative with a "than" complement states the comparison. A grade on a verb of the
+    list ``comparison-verbs`` also states the comparison when the verb names a direct object.
+
+    The rule leaves out three other constructions:
 
     - a pair of the option ``exempt_phrases``, such as "simple eigenvalue": the pair names a
       technical property or a position;
@@ -73,6 +77,10 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
         """
         terms = selected_terms(ctx, self.settings, "terms")
         technical = selected_terms(ctx, self.settings, "exempt_phrases")
+        lists = ctx.language_pack.lexicons.term_lists
+        comparatives = lists.get("comparative-judgments", frozenset())
+        degrees = comparatives | lists.get("superlative-judgments", frozenset())
+        relations = lists.get("comparison-verbs", frozenset())
         violations = []
         for _block, _position, sentence in prose_sentences(doc):
             tokens = sentence.tokens
@@ -81,6 +89,10 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
                     continue
                 term = token.text.lower()
                 if term not in terms and lemma(token) not in terms:
+                    continue
+                if term in comparatives and _has_complement(tokens, index):
+                    continue
+                if term in degrees and _has_target(tokens, index, relations):
                     continue
                 head = token.head_idx
                 if head is not None and f"{term} {lemma(tokens[head])}" in technical:
@@ -103,6 +115,34 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
                     )
                 )
         return violations
+
+
+def _has_complement(tokens, index: int) -> bool:
+    """Find a complement of the grade, including an elliptical clause headed by "did"."""
+    for child in children(tokens, index):
+        if lemma(tokens[child]) == "than" and children(tokens, child):
+            return True
+        if tokens[child].dep == "advcl" and any(
+            lemma(tokens[i]) == "than" for i in children(tokens, child)
+        ):
+            return True
+    return False
+
+
+def _has_target(tokens, index: int, relations: frozenset[str]) -> bool:
+    """Read the object of a graded relation, including "fits the model best"."""
+    grade = tokens[index]
+    head = grade.head_idx
+    if head is None or grade.dep != "advmod":
+        return False
+    if tokens[head].dep in {"dobj", "obj"}:
+        head = tokens[head].head_idx
+    return (
+        head is not None
+        and tokens[head].pos == "VERB"
+        and lemma(tokens[head]) in relations
+        and any(tokens[i].dep in {"dobj", "obj"} for i in children(tokens, head))
+    )
 
 
 def register(registry) -> None:

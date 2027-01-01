@@ -94,6 +94,10 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
             "wrong",
         }
     ),
+    # A comparison with an explicit target, as in "matches the data better".
+    "comparison-verbs": frozenset({"fit", "match"}),
+    "comparative-judgments": frozenset({"better", "worse", "easier", "simpler", "finer"}),
+    "superlative-judgments": frozenset({"best", "worst", "easiest", "simplest", "finest"}),
     # Adjectives and adverbs that grade the effort of an object against no stated measure, such
     # as "easy" or "simple".
     "ease-judgments": frozenset(
