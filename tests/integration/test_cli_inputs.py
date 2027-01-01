@@ -126,3 +126,16 @@ def test_frontmatter_keys_are_linted_on_their_lines(
         app, ["lint", "--format", "compact", "--rule", "structure.field_form", str(note)]
     )
     assert f"{note}:2: warning structure.field_form" in result.stdout
+
+
+def test_unparsable_frontmatter_keeps_the_body(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "hermeneia.yml").write_text(
+        "inputs:\n  frontmatter_keys: [summary]\n", encoding="utf-8"
+    )
+    note = tmp_path / "note.md"
+    note.write_text("---\nsummary: [unclosed\n---\n" + CONTRACTION, encoding="utf-8")
+    found = _lint(str(note), "--rule", "vocabulary.contraction")
+    assert sorted(found) == ["target/unparsable-file", "vocabulary.contraction"]

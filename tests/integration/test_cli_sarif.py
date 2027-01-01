@@ -170,3 +170,45 @@ def test_cli_lint_writes_any_format_to_the_output_file(tmp_path) -> None:
     assert result.exit_code == 0, result.output
     assert result.stdout == ""
     assert "warning vocabulary.contraction" in output.read_text(encoding="utf-8")
+
+
+def test_unanalyzed_files_are_located_targets_of_a_complete_run(tmp_path, monkeypatch) -> None:
+    """A file that cannot be read or parsed gives one located result; the others keep theirs."""
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "hermeneia.yml").write_text(
+        "inputs:\n  kinds: [markdown, yaml]\n", encoding="utf-8"
+    )
+    (tmp_path / "note.md").write_text("It's obvious.\n", encoding="utf-8")
+    (tmp_path / "latin.md").write_bytes(b"It's caf\xe9.\n")
+    (tmp_path / "broken.yaml").write_text("key: [unclosed\n", encoding="utf-8")
+    output = tmp_path / "hermeneia.sarif"
+    result = CliRunner().invoke(
+        app,
+        [
+            "lint",
+            str(tmp_path),
+            "--format",
+            "sarif",
+            "--output",
+            str(output),
+            "--root",
+            str(tmp_path),
+            "--rule",
+            "vocabulary.contraction",
+        ],
+    )
+    assert result.exit_code == 1, result.output
+    run = _log(output)["runs"][0]
+    assert run["invocations"] == [{"executionSuccessful": True}]
+    located = sorted(
+        (finding["ruleId"], finding["locations"][0]["logicalLocations"][0]["name"])
+        for finding in run["results"]
+    )
+    assert located == [
+        ("target/unparsable-file", "path:broken.yaml"),
+        ("target/unreadable-file", "path:latin.md"),
+        ("vocabulary.contraction", "path:note.md"),
+    ]
+    rules = {rule["id"]: rule for rule in run["tool"]["driver"]["rules"]}
+    assert rules["target/unreadable-file"]["defaultConfiguration"]["level"] == "error"
+    assert "target/unparsable-file" in rules

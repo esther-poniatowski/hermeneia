@@ -9,9 +9,11 @@ the resource and the discriminator, and writes the suppressions; a producer writ
 A violation has no locus that survives edits, so the locus is empty and the discriminator holds
 the text that the rule judged, as `hermeneia.rules.judged_text` states it.
 
-Every operational diagnostic of the batch, such as a file that could not be parsed or a rule that
-failed, means that some rule was not evaluated on some file. The run is then incomplete, with one
-reason per diagnostic, and keeps the results detected.
+A file that could not be read or parsed yields one result of the rule ``target/<reason>``, at level
+``error``, as ``hermeneia.engine.targets`` states, and the run stays complete. Every operational
+diagnostic of the batch, such as a rule that failed, means that some rule was not evaluated on some
+file by a failure of Hermeneia. The run is then incomplete, with one reason per diagnostic, and
+keeps the results detected.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ import elenchos_profile as profile
 from hermeneia.document.model import Document, SourceKind, Span
 from hermeneia.engine.registry import RuleRegistration
 from hermeneia.engine.runner import BatchAnalysisResult, OperationalDiagnostic
+from hermeneia.engine.targets import REASONS, TARGET_NAMESPACE
 from hermeneia.rules.base import Severity, Violation
 from hermeneia.rules.judged_text import judged_text
 
@@ -131,16 +134,31 @@ def sarif_log(
         findings.extend(
             _finding(analysis.document, violation, relative) for violation in analysis.violations
         )
+    findings.extend(
+        profile.Finding(
+            rule_id=target.rule_id,
+            message=target.message,
+            resource=f"path:{relative_path(target.path, root)}",
+            level="error",
+        )
+        for target in batch.unanalyzed
+    )
     tool = profile.Tool(
         TOOL_NAME,
         version,
         [
-            profile.Rule(
-                registration.metadata.rule_id,
-                registration.metadata.label,
-                LEVELS[registration.metadata.default_severity],
-            )
-            for registration in sorted(rules, key=lambda item: item.metadata.rule_id)
+            *(
+                profile.Rule(
+                    registration.metadata.rule_id,
+                    registration.metadata.label,
+                    LEVELS[registration.metadata.default_severity],
+                )
+                for registration in sorted(rules, key=lambda item: item.metadata.rule_id)
+            ),
+            *(
+                profile.Rule(f"{TARGET_NAMESPACE}/{reason}", description, "error")
+                for reason, description in sorted(REASONS.items())
+            ),
         ],
     )
     return profile.build_log(tool, findings, _outcome(diagnostics, root))

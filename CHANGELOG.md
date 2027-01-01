@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed (unanalyzed files)
+
+- When a file cannot be read as UTF-8 text, the report gives the file one result of the rule `target/unreadable-file`, at level `error`. The other files keep their results. Formerly, the command stopped with exit code 2 and wrote no report.
+- When a YAML file, a YAML frontmatter or a Python module does not parse, the report gives the file one result of the rule `target/unparsable-file`, at level `error`. Formerly, the command skipped the source without a report. When only the frontmatter of a Markdown file fails to parse, the body of the file keeps its results.
+- When the report has the format `sarif`, the run counts as complete despite these results, since the findings profile of Elenchos assigns their repair to the target. The `json` report lists the unanalyzed files under the key `unanalyzed`.
+
 ### Changed (term lists)
 
 - **Breaking:** five rules compose their word sets from named term lists. Each option that composes a word set takes three keys: `lists` names the joined lists, `add` adds words and `remove` removes words. An override with the key `add` alone keeps the default lists. These options replace the former options of the lexicons:

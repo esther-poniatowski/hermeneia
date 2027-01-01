@@ -276,11 +276,15 @@ Analysisresult.
 
 <a id="hermeneia.engine.runner.BatchAnalysisResult"></a>
 
-### *class* hermeneia.engine.runner.BatchAnalysisResult(results, diagnostics=())
+### *class* hermeneia.engine.runner.BatchAnalysisResult(results, diagnostics=(), unanalyzed=())
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
-Batchanalysisresult.
+The results of a batch, its operational diagnostics, and the files left unanalyzed.
+
+An operational diagnostic reports a failure of Hermeneia, which leaves some rule unevaluated. An
+unanalyzed target reports a file that could not be read or parsed, whose repair lies in the
+file.
 
 <a id="hermeneia.engine.runner.BatchAnalysisResult.results"></a>
 
@@ -289,6 +293,10 @@ Batchanalysisresult.
 <a id="hermeneia.engine.runner.BatchAnalysisResult.diagnostics"></a>
 
 #### diagnostics *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[OperationalDiagnostic](#hermeneia.engine.runner.OperationalDiagnostic), ...]* *= ()*
+
+<a id="hermeneia.engine.runner.BatchAnalysisResult.unanalyzed"></a>
+
+#### unanalyzed *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[UnanalyzedTarget](#hermeneia.engine.targets.UnanalyzedTarget), ...]* *= ()*
 
 <a id="hermeneia.engine.runner.AnnotationResult"></a>
 
@@ -389,3 +397,85 @@ Analyze.
   Resulting value produced by this call.
 * **Return type:**
   [BatchAnalysisResult](#hermeneia.engine.runner.BatchAnalysisResult)
+
+<a id="module-hermeneia.engine.targets"></a>
+
+<a id="targets"></a>
+
+## Targets
+
+Files that Hermeneia could not analyze, each reported as a target of the findings profile.
+
+The findings profile of Elenchos reserves the namespace `target/` of the rules for a target left
+unanalyzed, and keeps the run complete when the repair lies in the target. A file is unanalyzed for
+one of two reasons, each with its own repair:
+
+- `unreadable-file`: the file cannot be read as UTF-8 text;
+- `unparsable-file`: a structured source, such as a YAML file, a YAML frontmatter or a Python
+  module, does not parse, so its strings cannot be projected.
+
+A failure whose repair lies in Hermeneia, such as a rule that raises, stays an operational
+diagnostic, which makes the run incomplete.
+
+### Examples
+
+```pycon
+>>> from pathlib import Path
+>>> UnanalyzedTarget(Path("notes/a.yml"), UNPARSABLE_FILE, "yaml: line 2").rule_id
+'target/unparsable-file'
+```
+
+<a id="hermeneia.engine.targets.TARGET_NAMESPACE"></a>
+
+### hermeneia.engine.targets.TARGET_NAMESPACE *= 'target'*
+
+The leading component that the findings profile reserves for the rules of a target.
+
+<a id="hermeneia.engine.targets.UNREADABLE_FILE"></a>
+
+### hermeneia.engine.targets.UNREADABLE_FILE *= 'unreadable-file'*
+
+The reason of a file that cannot be read as UTF-8 text.
+
+<a id="hermeneia.engine.targets.UNPARSABLE_FILE"></a>
+
+### hermeneia.engine.targets.UNPARSABLE_FILE *= 'unparsable-file'*
+
+The reason of a structured source that does not parse.
+
+<a id="hermeneia.engine.targets.REASONS"></a>
+
+### hermeneia.engine.targets.REASONS *: [Mapping](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [str](https://docs.python.org/3/builtins/stdtypes.html#str)]* *= {'unparsable-file': 'The structured source parses, so that the strings of a YAML file, a YAML frontmatter or a Python module can be projected.', 'unreadable-file': 'The file can be read as UTF-8 text.'}*
+
+The requirement that each reason states of a file, as the description of its rule.
+
+<a id="hermeneia.engine.targets.UnanalyzedTarget"></a>
+
+### *class* hermeneia.engine.targets.UnanalyzedTarget(path, reason, message)
+
+Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
+
+A file that Hermeneia could not analyze, with the reason and the error that stopped it.
+
+* **Parameters:**
+  * **path** (*Path*) – The file.
+  * **reason** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – One key of [`REASONS`](#hermeneia.engine.targets.REASONS).
+  * **message** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The error of the reader or of the parser.
+
+<a id="hermeneia.engine.targets.UnanalyzedTarget.path"></a>
+
+#### path *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+<a id="hermeneia.engine.targets.UnanalyzedTarget.reason"></a>
+
+#### reason *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+<a id="hermeneia.engine.targets.UnanalyzedTarget.message"></a>
+
+#### message *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+<a id="hermeneia.engine.targets.UnanalyzedTarget.rule_id"></a>
+
+#### *property* rule_id *: [str](https://docs.python.org/3/builtins/stdtypes.html#str)*
+
+Return the rule of the target, `target/<reason>`.

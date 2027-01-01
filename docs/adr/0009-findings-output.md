@@ -4,6 +4,7 @@
 - Date: 2026-11-01
 - Amended: 2026-11-10. The root is resolved as the [command-line reference](../guide/cli-reference.md) states: `--root`, then `HERMENEIA_ROOT`, then the nearest ancestor of the current folder holding the configuration file, then the current folder. The option `--output` writes a report in every format.
 - Amended: 2026-12-31. The package `elenchos_profile` of Elenchos writes the log, so Hermeneia copies no rule of the profile, and the distribution `elenchos-profile` is a dependency of Hermeneia. The module `hermeneia.rules.judged_text` computes the discriminator from the violation and owns the name of the evidence feature of a pair.
+- Amended: 2027-01-01. When Hermeneia cannot read or parse a file, the log gives the file a result of a rule `target/<reason>`. The run still counts as complete, as the findings profile states for a failure whose repair lies in the target.
 
 ## Context
 
@@ -27,7 +28,16 @@ The discriminator holds the text judged by the rule, normalized to NFC with each
 
 A digest is `sha256:` followed by the first sixteen hexadecimal digits of the SHA-256 of the normalized text. Readable text up to the sentence lets a reader trace a stale suppression to its sentence. A digest above the sentence keeps the identity of a paragraph short.
 
-Every operational diagnostic of the batch states that some rule was not evaluated on some file: a parse failure, an annotation failure, a fallback of the annotation backend, or a rule that failed. In that case, the run declares a failed invocation, with one notification of level `error` per diagnostic, and keeps every result detected. The gate reads such a run as incomplete. The driver lists every registered rule, whether or not the profile activates it.
+When a file cannot be read as UTF-8 text, the log gives the file one result of the rule `target/unreadable-file`. When a YAML file, a YAML frontmatter or a Python module does not parse, the log gives the file one result of the rule `target/unparsable-file`. Each of these results has the level `error` and names the file without a region. The repair of either failure lies in the file. Therefore, the run counts as complete, and the other files keep their results. When only the frontmatter of a Markdown file fails to parse, the body of the file keeps its results. The driver lists both rules.
+
+Every operational diagnostic of the batch states that some rule was not evaluated on some file because of a failure of Hermeneia. The diagnostics are of four kinds:
+
+- a failure of the parser, on an input already read and projected;
+- an annotation failure;
+- a fallback of the annotation backend;
+- a rule that failed.
+
+When the batch holds such a diagnostic, the run declares a failed invocation, with one notification of level `error` per diagnostic, and keeps every result detected. The gate reads such a run as incomplete. The driver lists every registered rule, whether or not the profile activates it.
 
 ## Alternatives considered
 

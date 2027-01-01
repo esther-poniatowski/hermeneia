@@ -41,7 +41,7 @@ hermeneia lint [OPTIONS] TARGET...
 
 - `--profile TEXT`: profile preset (`research`, `strict`, `pedagogical`, `math`), overriding `profile.name`. Without this option, the configuration decides, and `research` applies when it names no profile.
 - `--config`, `-c PATH`: configuration file, relative to the current folder. Without this option, Hermeneia reads `hermeneia.yml` at the places listed in [Configuration](configuration.md). A file named by `--config` and absent is an error.
-- `--format TEXT`: output format (`text`, `json`, `compact` or `sarif`), overriding `reporting.format`. The `compact` format prints one finding per line as `path:line[:column]: severity rule_id: message`. The `sarif` format writes a SARIF 2.1.0 log in the findings profile of the gate Elenchos; [ADR 0009](../adr/0009-findings-output.md) fixes its content.
+- `--format TEXT`: output format (`text`, `json`, `compact` or `sarif`), overriding `reporting.format`. The `compact` format prints one finding per line as `path[:line[:column]]: severity rule_id: message`. When a file cannot be read or parsed, its finding omits the line and names the rule `target/unreadable-file` or `target/unparsable-file`. The `sarif` format writes a SARIF 2.1.0 log in the findings profile of the gate Elenchos; [ADR 0009](../adr/0009-findings-output.md) fixes its content.
 - `--output`, `-o PATH`: file receiving the report, in any format, instead of standard output; its missing folders are created, and an existing file is overwritten.
 - `--root`, `-r PATH`: root of the run, from which the configuration file is found, and against which the paths written in that file and the paths of a `sarif` log resolve. Without this option, [Hodegos](https://github.com/esther-poniatowski/hodegos/blob/main/docs/specification.md) takes the root from the environment variable `HERMENEIA_ROOT`, else the nearest ancestor of the current folder holding `hermeneia.yml` at one of its places, else the current folder. A root naming no folder is an error.
 - `--rule TEXT` (repeatable): restrict active rules to explicit ids.
@@ -66,7 +66,7 @@ hermeneia lint --format sarif --output build/hermeneia.sarif docs
 **Exit Codes**:
 
 - `0`: success; no violations at or above `--fail-on`, and no fatal runtime error.
-- `1`: at least one violation at or above `--fail-on`.
+- `1`: at least one violation at or above `--fail-on`, or at least one file that cannot be read or parsed.
 - `2`: usage error, or fatal runtime/configuration/initialization error, such as an absent file named by `--config` or two competing configuration files.
 
 For post-run audit interpretation and severity semantics, see [Prose Audit Protocol](prose-audit-protocol.md).

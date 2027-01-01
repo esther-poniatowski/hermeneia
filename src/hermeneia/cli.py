@@ -16,6 +16,7 @@ from hermeneia.config.profile import CliOverrides, ProfileResolver
 from hermeneia.config.schema import ProjectConfig
 from hermeneia.engine.registry import RuleRegistry
 from hermeneia.engine.runner import AnalysisInput, AnalysisPolicy, AnalysisResult, AnalysisRunner
+from hermeneia.engine.targets import UNPARSABLE_FILE, UNREADABLE_FILE, UnanalyzedTarget
 from hermeneia.infrastructure.embeddings import build_embedding_backend
 from hermeneia.language.registry import LanguageRegistry
 from hermeneia.document.annotator import SpaCyDocumentAnnotator
@@ -195,18 +196,19 @@ def cli_lint(
             SourceKind(kind) for kind in (kinds or project_config.inputs.kinds)
         )
         excluded = () if no_exclude else project_config.inputs.exclude_dirs
-        inputs = tuple(
-            item
-            for target in targets
-            for item in _collect_inputs(
+        collected = [
+            _collect_inputs(
                 target,
                 collected_kinds,
                 excluded,
                 changed_files(target, base) if changed and target.is_dir() else None,
                 frozenset(project_config.inputs.frontmatter_keys),
             )
-        )
-        if not inputs:
+            for target in targets
+        ]
+        inputs = tuple(item for found, _ in collected for item in found)
+        unanalyzed = tuple(item for _, skipped in collected for item in skipped)
+        if not inputs and not unanalyzed:
             if changed:
                 return
             raise typer.BadParameter("No analysable files were found at the requested target.")
@@ -219,7 +221,7 @@ def cli_lint(
                 )
                 for item in inputs
             )
-        batch = runner.analyze(inputs, resolved_profile)
+        batch = dataclasses.replace(runner.analyze(inputs, resolved_profile), unanalyzed=unanalyzed)
         if changed:
             batch = _restrict_to_changes(batch, base)
 
@@ -279,13 +281,17 @@ def _collect_inputs(
     exclude_dirs: tuple[str, ...],
     paths: tuple[Path, ...] | None = None,
     frontmatter_keys: frozenset[str] = frozenset(),
-) -> tuple[AnalysisInput, ...]:
-    """Collect the sources of a target, each projected to Markdown when it is structured.
+) -> tuple[tuple[AnalysisInput, ...], tuple[UnanalyzedTarget, ...]]:
+    """Collect the sources of a target, each projected to Markdown when it is structured, and the
+    files left unanalyzed.
 
     A file target is analysed whatever its kind. A directory target yields its files of the
     requested kinds, outside the excluded directories, or only the listed paths when given. A
     Markdown file also yields the values of its frontmatter keys listed in ``frontmatter_keys``,
-    analysed as a structured source located in the same file.
+    analysed as a structured source located in the same file. A file that cannot be read as UTF-8
+    text, or a structured source that does not parse, yields an unanalyzed target instead. A
+    Markdown file whose frontmatter does not parse keeps its body, and also yields an unanalyzed
+    target.
     """
     if target.is_file():
         candidates: tuple[Path, ...] = (target,)
@@ -299,13 +305,30 @@ def _collect_inputs(
             and not any(part in exclude_dirs for part in path.relative_to(target).parts[:-1])
         )
     inputs: list[AnalysisInput] = []
+    unanalyzed: list[UnanalyzedTarget] = []
     for path in candidates:
         kind = source_kind(path) or SourceKind.MARKDOWN
-        text = path.read_text(encoding="utf-8")
-        projections = [(kind, project(kind, text))]
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as error:
+            unanalyzed.append(UnanalyzedTarget(path, UNREADABLE_FILE, _one_line(error)))
+            continue
+        primary = project(kind, text)
+        if primary.error is not None:
+            unanalyzed.append(
+                UnanalyzedTarget(path, UNPARSABLE_FILE, f"{kind.value}: {_one_line(primary.error)}")
+            )
+            continue
+        projections = [(kind, primary)]
         if kind == SourceKind.MARKDOWN and frontmatter_keys:
             frontmatter = project_frontmatter(text, frontmatter_keys)
-            if frontmatter.fields:
+            if frontmatter.error is not None:
+                unanalyzed.append(
+                    UnanalyzedTarget(
+                        path, UNPARSABLE_FILE, f"frontmatter: {_one_line(frontmatter.error)}"
+                    )
+                )
+            elif frontmatter.fields:
                 projections.append((SourceKind.YAML, frontmatter))
         inputs.extend(
             AnalysisInput(
@@ -317,7 +340,7 @@ def _collect_inputs(
             )
             for projected_kind, projection in projections
         )
-    return tuple(inputs)
+    return tuple(inputs), tuple(unanalyzed)
 
 
 def _restrict_to_changes(batch, base: str):
@@ -343,12 +366,19 @@ def _restrict_to_changes(batch, base: str):
     return dataclasses.replace(batch, results=tuple(results))
 
 
+def _one_line(error: object) -> str:
+    """Return the text of an error on one line, since each format gives a finding one line."""
+    return " ".join(str(error).split())
+
+
 def _render_compact(batch) -> str:
     """Render one line per finding, located in the source file."""
     lines: list[str] = []
     for diagnostic in batch.diagnostics:
         location = f"{diagnostic.path}: " if diagnostic.path is not None else ""
         lines.append(f"[diagnostic] {location}{diagnostic.message}")
+    for target in batch.unanalyzed:
+        lines.append(f"{target.path}: error {target.rule_id}: {target.message}")
     for result in batch.results:
         path_label = str(result.report.path) if result.report.path is not None else "<memory>"
         for violation in result.violations:
@@ -369,6 +399,9 @@ def _render_text(batch) -> str:
     for diagnostic in batch.diagnostics:
         location = f"{diagnostic.path}: " if diagnostic.path is not None else ""
         lines.append(f"[diagnostic] {location}{diagnostic.message}")
+    for target in batch.unanalyzed:
+        lines.append(f"{target.path}:")
+        lines.append(f"  ERROR {target.rule_id}: {target.message}")
     for result in batch.results:
         path_label = str(result.report.path) if result.report.path is not None else "<memory>"
         lines.append(f"{path_label}:")
@@ -400,6 +433,10 @@ def _render_json(batch) -> str:
             }
             for diagnostic in batch.diagnostics
         ],
+        "unanalyzed": [
+            {"message": target.message, "path": str(target.path), "rule": target.rule_id}
+            for target in batch.unanalyzed
+        ],
         "results": [_located(result) for result in batch.results],
     }
     return json.dumps(payload, indent=2, sort_keys=True)
@@ -430,6 +467,9 @@ def _has_failure(batch, threshold: Severity) -> bool:
     """Has failure."""
     ranks = {Severity.INFO: 1, Severity.WARNING: 2, Severity.ERROR: 3}
     minimum = ranks[threshold]
+    # An unanalyzed file has the level error, the highest threshold, so it fails every threshold.
+    if batch.unanalyzed:
+        return True
     return any(
         ranks[violation.severity] >= minimum
         for result in batch.results

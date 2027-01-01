@@ -1579,7 +1579,7 @@ at least three words, one of them alphabetic and longer than two letters.
 
 <a id="hermeneia.document.structured.Projection"></a>
 
-### *class* hermeneia.document.structured.Projection(markdown='', line_map=(), fields=())
+### *class* hermeneia.document.structured.Projection(markdown='', line_map=(), fields=(), error=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -1589,6 +1589,8 @@ A structured source projected to Markdown.
   * **markdown** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The projection, one paragraph per string.
   * **line_map** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*int*](https://docs.python.org/3/builtins/functions.html#int) *,*  *...* *]*) – Source line of each line of the projection.
   * **fields** ([*tuple*](https://docs.python.org/3/builtins/stdtypes.html#tuple) *[*[*FieldString*](#hermeneia.document.model.FieldString) *,*  *...* *]*) – The strings, with their kind and their lines.
+  * **error** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *or* *None*) – The error of the parser when the source does not parse, in which case the projection
+    holds no string; None otherwise.
 
 <a id="hermeneia.document.structured.Projection.markdown"></a>
 
@@ -1601,6 +1603,10 @@ A structured source projected to Markdown.
 <a id="hermeneia.document.structured.Projection.fields"></a>
 
 #### fields *: [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[FieldString](#hermeneia.document.model.FieldString), ...]* *= ()*
+
+<a id="hermeneia.document.structured.Projection.error"></a>
+
+#### error *: [str](https://docs.python.org/3/builtins/stdtypes.html#str) | [None](https://docs.python.org/3/builtins/constants.html#None)* *= None*
 
 <a id="hermeneia.document.structured.source_kind"></a>
 

@@ -68,11 +68,15 @@ class Projection:
         Source line of each line of the projection.
     fields : tuple[FieldString, ...]
         The strings, with their kind and their lines.
+    error : str or None
+        The error of the parser when the source does not parse, in which case the projection
+        holds no string; None otherwise.
     """
 
     markdown: str = ""
     line_map: tuple[int, ...] = ()
     fields: tuple[FieldString, ...] = ()
+    error: str | None = None
 
 
 @dataclass
@@ -82,6 +86,8 @@ class _Builder:
     lines: list[str] = field(default_factory=list)
     line_map: list[int] = field(default_factory=list)
     fields: list[FieldString] = field(default_factory=list)
+    #: The error of the parser, set when the source does not parse.
+    error: str | None = None
 
     def add(
         self,
@@ -117,7 +123,7 @@ class _Builder:
     def build(self) -> Projection:
         """Return the projection."""
         markdown = "\n".join(self.lines) + ("\n" if self.lines else "")
-        return Projection(markdown, tuple(self.line_map), tuple(self.fields))
+        return Projection(markdown, tuple(self.line_map), tuple(self.fields), self.error)
 
 
 def source_kind(path: Path) -> SourceKind | None:
@@ -224,11 +230,13 @@ def _project_yaml(
     Merismos locates the comments and the string values, each value with the key holding it, which
     is the key of the sequence for an item. When ``keys`` is given, only the values held by those
     keys are projected, without comments. The ``offset`` shifts every line, for a YAML block
-    embedded in a longer file. A source that does not parse as YAML holds no string.
+    embedded in a longer file. A source that does not parse as YAML holds no string, and the
+    builder keeps the error of the parser.
     """
     try:
         segmentation = segment(source, "yaml")
-    except MerismosError:
+    except MerismosError as error:
+        builder.error = str(error)
         return
     entries: list[tuple[int, FieldKind, str | None, list[str], list[int]]] = []
     comments = _yaml_comments(source, segmentation) if keys is None else {}
@@ -296,11 +304,13 @@ def _project_python(source: str, builder: _Builder) -> None:
     """Project the docstrings and the comments of a Python module, in source order.
 
     Merismos extracts each docstring, dedented as ``inspect.cleandoc`` does, and each comment that
-    holds no directive. A module that does not parse holds no string.
+    holds no directive. A module that does not parse holds no string, and the builder keeps the
+    error of the parser.
     """
     try:
         segmentation = segment(source, "python")
-    except MerismosError:
+    except MerismosError as error:
+        builder.error = str(error)
         return
     entries: list[tuple[int, FieldKind, list[str], list[int]]] = []
     for region in segmentation.select(["python-docstring"]):

@@ -28,3 +28,12 @@ Analysis runner, rule registry, and orchestration primitives.
    :undoc-members:
    :show-inheritance:
 ```
+
+## Targets
+
+```{eval-rst}
+.. automodule:: hermeneia.engine.targets
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```

@@ -11,6 +11,7 @@ from hermeneia.document.model import Document, FieldString, SourceKind
 from hermeneia.document.parser import DocumentParser, ParseRequest
 from hermeneia.engine.detector import RuleDetector
 from hermeneia.engine.registry import RuleRegistry
+from hermeneia.engine.targets import UnanalyzedTarget
 from hermeneia.language.base import LanguagePack
 from hermeneia.report.diagnostic import DiagnosticReport
 from hermeneia.report.revision_plan import RevisionPlan
@@ -57,10 +58,16 @@ class AnalysisResult:
 
 @dataclass(frozen=True)
 class BatchAnalysisResult:
-    """Batchanalysisresult."""
+    """The results of a batch, its operational diagnostics, and the files left unanalyzed.
+
+    An operational diagnostic reports a failure of Hermeneia, which leaves some rule unevaluated. An
+    unanalyzed target reports a file that could not be read or parsed, whose repair lies in the
+    file.
+    """
 
     results: tuple[AnalysisResult, ...]
     diagnostics: tuple[OperationalDiagnostic, ...] = ()
+    unanalyzed: tuple[UnanalyzedTarget, ...] = ()
 
 
 @dataclass(frozen=True)

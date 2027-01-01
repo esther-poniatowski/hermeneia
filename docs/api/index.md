@@ -155,6 +155,7 @@
   * [Detector](engine.md#module-hermeneia.engine.detector)
   * [Registry](engine.md#module-hermeneia.engine.registry)
   * [Runner](engine.md#module-hermeneia.engine.runner)
+  * [Targets](engine.md#module-hermeneia.engine.targets)
 * [Suggest](suggest.md)
   * [Planner](suggest.md#module-hermeneia.suggest.planner)
   * [Template](suggest.md#module-hermeneia.suggest.template)
