@@ -289,3 +289,16 @@ def test_imperative_with_introductory_phrase(registry, language_pack):
     assert _terms(registry, language_pack, ANTHROPOMORPHIC, "The parser tries a second path.") == [
         "try"
     ]
+
+
+def test_subject_verb_exemption(registry, language_pack):
+    source = "Neurons preferring a searched-for feature synchronize their activity."
+    options = {"exempt_pairs": {"add": ["neuron prefer"]}}
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == ["prefer"]
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source, options) == []
+    assert _terms(
+        registry, language_pack, ANTHROPOMORPHIC, "The neuron wants a reward.", options
+    ) == ["want"]
+    assert _terms(
+        registry, language_pack, ANTHROPOMORPHIC, "The parser prefers a string.", options
+    ) == ["prefer"]

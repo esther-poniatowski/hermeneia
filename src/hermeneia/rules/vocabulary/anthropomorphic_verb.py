@@ -36,9 +36,12 @@ class AnthropomorphicVerbRule(AnnotatedRule):
 
     The option ``terms`` names the term lists of the reported verbs: ``cognition-verbs``,
     ``speech-verbs``, ``volition-verbs`` and ``emotion-verbs``.
+
+    The option ``exempt_pairs`` selects subject and verb lemmas in that order, separated by a
+    space. A project can exempt a technical relation without exempting other verbs of the subject.
     """
 
-    term_list_options = ("terms", "human_subjects")
+    term_list_options = ("terms", "human_subjects", "exempt_pairs")
 
     metadata = replace(
         clause_metadata(
@@ -50,6 +53,7 @@ class AnthropomorphicVerbRule(AnnotatedRule):
                     "add": (),
                     "remove": (),
                 },
+                "exempt_pairs": {"lists": (), "add": (), "remove": ()},
                 "human_subjects": {
                     "lists": ("person-nouns", "animal-nouns", "personal-pronouns"),
                     "add": (),
@@ -77,6 +81,7 @@ class AnthropomorphicVerbRule(AnnotatedRule):
         """
         verbs = selected_terms(ctx, self.settings, "terms")
         persons = selected_terms(ctx, self.settings, "human_subjects")
+        pairs = selected_terms(ctx, self.settings, "exempt_pairs")
         violations = []
         for _block, _position, sentence in prose_sentences(doc):
             tokens = sentence.tokens
@@ -95,6 +100,8 @@ class AnthropomorphicVerbRule(AnnotatedRule):
                     continue
                 name = tokens[subject].text.lower()
                 if name in persons or lemma(tokens[subject]) in persons:
+                    continue
+                if f"{lemma(tokens[subject])} {lemma(token)}" in pairs:
                     continue
                 first, last = sorted((subject, index))
                 violations.append(
