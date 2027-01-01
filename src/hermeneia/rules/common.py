@@ -327,3 +327,31 @@ def span_from_lines(start_line: SourceLine, end_line: SourceLine | None = None) 
         end_line=end_line.span.end_line,
         end_column=end_line.span.end_column,
     )
+
+
+def option_terms(raw: object) -> frozenset[str]:
+    """Return the lowercase terms of a string or of a sequence of strings.
+
+    Another type of value yields no term. An absent value leaves a lexicon unchanged for the same
+    reason.
+
+    Examples
+    --------
+    >>> sorted(option_terms(["Session", " version "]))
+    ['session', 'version']
+    >>> option_terms(None)
+    frozenset()
+    """
+    if raw is None:
+        return frozenset()
+    if isinstance(raw, str):
+        value = raw.strip().lower()
+        return frozenset({value}) if value else frozenset()
+    if not isinstance(raw, (list, tuple, set, frozenset)):
+        return frozenset()
+    values: set[str] = set()
+    for item in raw:
+        value = str(item).strip().lower()
+        if value:
+            values.add(value)
+    return frozenset(values)

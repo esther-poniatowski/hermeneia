@@ -15,7 +15,7 @@ from hermeneia.rules.base import (
     Tractability,
     Violation,
 )
-from hermeneia.rules.common import iter_sentences, upstream_limits
+from hermeneia.rules.common import iter_sentences, option_terms, upstream_limits
 
 SUBJECT_OBJECT_DEPENDENCIES = frozenset(
     {"nsubj", "nsubjpass", "csubj", "obj", "dobj", "pobj", "attr"}
@@ -39,6 +39,8 @@ class NominalizationRule(AnnotatedRule):
             "allow_adjective_position_exception": True,
             "allow_lexicalized_noun_exception": True,
             "extra_lexicalized_nouns": (),
+            "allow_baseless_noun_exception": True,
+            "extra_baseless_nouns": (),
         },
         abstain_when_flags=frozenset({"heavy_math_masking", "symbol_dense_sentence"}),
         evidence_fields=("nominalization", "support_verb", "signal_type"),
@@ -75,8 +77,19 @@ class NominalizationRule(AnnotatedRule):
             if allow_lexicalized_noun_exception
             else frozenset()
         )
-        allowlist = allowlist | _extra_lexicalized_terms(
+        allowlist = allowlist | option_terms(
             self.settings.options.get("extra_lexicalized_nouns")
+        )
+        if self.settings.bool_option("allow_baseless_noun_exception", True):
+            allowlist = allowlist | frozenset(
+                term.lower() for term in ctx.language_pack.lexicons.nominalization_baseless_nouns
+            )
+        allowlist = allowlist | option_terms(self.settings.options.get("extra_baseless_nouns"))
+        # The indefinite pronouns end in -ing. Their repair belongs to
+        # `vocabulary.indefinite_reference`. A second finding would cite a rule that does not
+        # govern them.
+        allowlist = allowlist | frozenset(
+            term.lower() for term in ctx.language_pack.lexicons.indefinite_reference_terms
         )
         weak_verbs = ctx.language_pack.lexicons.weak_support_verbs
         linking_prepositions = ctx.language_pack.lexicons.nominalization_linking_prepositions
@@ -324,23 +337,6 @@ def _text_word_is_candidate(
     if suffix in HIGH_NOISE_SUFFIXES and next_word not in linking_prepositions:
         return False
     return True
-
-
-def _extra_lexicalized_terms(raw: object) -> frozenset[str]:
-    """Extra lexicalized terms."""
-    if raw is None:
-        return frozenset()
-    if isinstance(raw, str):
-        value = raw.strip().lower()
-        return frozenset({value}) if value else frozenset()
-    if not isinstance(raw, (list, tuple, set, frozenset)):
-        return frozenset()
-    values: set[str] = set()
-    for item in raw:
-        value = str(item).strip().lower()
-        if value:
-            values.add(value)
-    return frozenset(values)
 
 
 def _is_adjective_position(token: Token, next_token: Token | None) -> bool:

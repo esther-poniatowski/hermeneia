@@ -23,6 +23,7 @@ class LanguageLexicons:
     weak_support_verbs: frozenset[str] = frozenset()
     nominalization_suffixes: tuple[str, ...] = ()
     nominalization_allowlist: frozenset[str] = frozenset()
+    nominalization_baseless_nouns: frozenset[str] = frozenset()
     personal_pronoun_markers: tuple[str, ...] = ()
     generic_one_markers: tuple[str, ...] = ()
     bare_pronoun_openers: tuple[str, ...] = ()

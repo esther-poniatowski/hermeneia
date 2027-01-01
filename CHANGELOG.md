@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed (process nouns)
+
+- `vocabulary.nominalization` skips 30 nouns that no verb of the same meaning forms, such as "session", "version" or "environment". The option `allow_baseless_noun_exception: false` restores the findings on these nouns, and the option `extra_baseless_nouns` adds nouns.
+- `vocabulary.nominalization` skips the indefinite pronouns, because `vocabulary.indefinite_reference` reports them.
+- **Breaking:** the English pack no longer exempts the nouns "documentation", "implementation" and "configuration". When a project names these artifacts as objects, it lists the nouns in the option `extra_lexicalized_nouns`.
+
 ### Fixed (rule activation)
 
 - **Breaking:** an override with `enabled: true` adds its rule to the active set. The field formerly set a flag on a rule outside the preset, and that rule never ran. The list `disabled` still removes the rule, and the option `--rule` of `hermeneia lint` still replaces the active set.

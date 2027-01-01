@@ -28,7 +28,7 @@ def _annotate(
 
 
 def test_nominalization_rule_can_disable_lexicalized_exception(registry, language_pack) -> None:
-    source = "The documentation is clear.\n"
+    source = "The uniqueness is clear.\n"
     document = _parse(language_pack, source)
 
     default_config = parse_project_config({"rules": {"active": ["vocabulary.nominalization"]}})

@@ -32,9 +32,43 @@ ENGLISH_PACK = LanguagePack(
                 "existence",
                 "uniqueness",
                 "unicity",
-                "documentation",
-                "implementation",
-                "configuration",
+            }
+        ),
+        # Nouns that end in a suffix of `nominalization_suffixes` but that no verb of the same
+        # meaning forms. The oikos rule `verb-over-process-noun` exempts these nouns, and a noun
+        # whose verb can carry the claim is absent from this lexicon.
+        nominalization_baseless_nouns=frozenset(
+            {
+                "audience",
+                "authority",
+                "community",
+                "credential",
+                "docstring",
+                "document",
+                "element",
+                "entity",
+                "environment",
+                "evidence",
+                "external",
+                "fragment",
+                "function",
+                "identity",
+                "instrument",
+                "internal",
+                "journal",
+                "literal",
+                "material",
+                "neural",
+                "position",
+                "question",
+                "section",
+                "segment",
+                "sentence",
+                "sequence",
+                "session",
+                "sibling",
+                "string",
+                "version",
             }
         ),
         personal_pronoun_markers=(
