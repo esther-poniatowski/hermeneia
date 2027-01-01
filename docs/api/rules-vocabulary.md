@@ -1012,3 +1012,226 @@ Register.
 
 * **Parameters:**
   **registry** ([*object*](https://docs.python.org/3/builtins/functions.html#object)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.vocabulary.anthropomorphic_verb"></a>
+
+<a id="anthropomorphic-verb"></a>
+
+## Anthropomorphic verb
+
+Rule reporting a personified subject of a verb of thought or speech.
+
+<a id="hermeneia.rules.vocabulary.anthropomorphic_verb.ACTIVE_SUBJECT"></a>
+
+### hermeneia.rules.vocabulary.anthropomorphic_verb.ACTIVE_SUBJECT *= 'nsubj'*
+
+Dependency of an active nominal subject. A passive, such as “is known”, names no agent.
+
+<a id="hermeneia.rules.vocabulary.anthropomorphic_verb.AnthropomorphicVerbRule"></a>
+
+### *class* hermeneia.rules.vocabulary.anthropomorphic_verb.AnthropomorphicVerbRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report verbs that attribute thought or speech to an object.
+
+The subject of “the parser wants a string” denotes a tool.
+The option `human_subjects` selects persons from the lists `person-nouns`,
+`animal-nouns` and `personal-pronouns`. Proper names can denote tools.
+To identify a person by name, use the key `add` of this option.
+
+The option `exempt_pairs` takes a subject lemma followed by a verb lemma.
+A space separates the two lemmas. The default set is empty.
+
+The option `terms` selects verbs from four lists:
+
+- `cognition-verbs`;
+- `speech-verbs`;
+- `volition-verbs`;
+- `emotion-verbs`.
+
+Imperatives lack an explicit subject. Quoted text, marked questionnaire responses
+and inline code are exempt.
+
+<a id="hermeneia.rules.vocabulary.anthropomorphic_verb.AnthropomorphicVerbRule.term_list_options"></a>
+
+#### term_list_options *: ClassVar[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ('terms', 'human_subjects', 'exempt_pairs')*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
+
+<a id="hermeneia.rules.vocabulary.anthropomorphic_verb.AnthropomorphicVerbRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.anthropomorphic_verb', label='Replace a personified verb with the relation that the object bears', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'terms': {'lists': ('cognition-verbs', 'speech-verbs', 'volition-verbs', 'emotion-verbs'), 'add': (), 'remove': ()}, 'exempt_pairs': {'lists': (), 'add': (), 'remove': ()}, 'human_subjects': {'lists': ('person-nouns', 'animal-nouns', 'personal-pronouns'), 'add': (), 'remove': ()}}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check', 'term', 'subject'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.vocabulary.anthropomorphic_verb.AnthropomorphicVerbRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each verb of mental state or speech borne by a subject other than a person.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per personified verb.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.vocabulary.anthropomorphic_verb.register"></a>
+
+### hermeneia.rules.vocabulary.anthropomorphic_verb.register(registry)
+
+Register the rule.
+
+* **Parameters:**
+  **registry** ([*RuleRegistry*](engine.md#hermeneia.engine.registry.RuleRegistry)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.vocabulary.evaluative_adjective"></a>
+
+<a id="evaluative-adjective"></a>
+
+## Evaluative adjective
+
+Rule reporting an adjective or adverb that grades an object against no stated criterion.
+
+<a id="hermeneia.rules.vocabulary.evaluative_adjective.GRADING_TAGS"></a>
+
+### hermeneia.rules.vocabulary.evaluative_adjective.GRADING_TAGS *= frozenset({'ADJ', 'ADV'})*
+
+Tags for adjectives and adverbs.
+
+<a id="hermeneia.rules.vocabulary.evaluative_adjective.EvaluativeAdjectiveRule"></a>
+
+### *class* hermeneia.rules.vocabulary.evaluative_adjective.EvaluativeAdjectiveRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report adjectives and adverbs that grade an object without a criterion.
+
+A comparative can identify its standard with “than”. A verb in the list
+`comparison-verbs` can also give the standard as its direct object.
+For example, “matches the data better” specifies the target.
+
+Spatial modifiers such as “upper-right” and “right below the title” are exempt.
+The option `exempt_phrases` selects technical pairs such as “simple eigenvalue”.
+Quoted text, marked questionnaire responses and inline code are exempt.
+
+The option `terms` selects words from three lists:
+
+- `quality-judgments`;
+- `ease-judgments`;
+- `appeal-judgments`.
+
+<a id="hermeneia.rules.vocabulary.evaluative_adjective.EvaluativeAdjectiveRule.term_list_options"></a>
+
+#### term_list_options *: ClassVar[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ('terms', 'exempt_phrases')*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
+
+<a id="hermeneia.rules.vocabulary.evaluative_adjective.EvaluativeAdjectiveRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.evaluative_adjective', label='Replace an evaluative adjective with the criterion or the measured property', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'terms': {'lists': ('quality-judgments', 'ease-judgments', 'appeal-judgments'), 'add': (), 'remove': ()}, 'exempt_phrases': {'lists': ('math-phrases', 'software-phrases', 'position-phrases'), 'add': (), 'remove': ()}}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check', 'term'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.vocabulary.evaluative_adjective.EvaluativeAdjectiveRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each evaluative word of the prose sentences.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per evaluative word.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.vocabulary.evaluative_adjective.register"></a>
+
+### hermeneia.rules.vocabulary.evaluative_adjective.register(registry)
+
+Register the rule.
+
+* **Parameters:**
+  **registry** ([*RuleRegistry*](engine.md#hermeneia.engine.registry.RuleRegistry)) – Rule registry used to resolve implementations.
+
+<a id="module-hermeneia.rules.vocabulary.vague_verb"></a>
+
+<a id="vague-verb"></a>
+
+## Vague verb
+
+Rule reporting vague or colloquial verbs.
+
+<a id="hermeneia.rules.vocabulary.vague_verb.PARTICLE_DEPENDENCIES"></a>
+
+### hermeneia.rules.vocabulary.vague_verb.PARTICLE_DEPENDENCIES *= frozenset({'prep', 'prt'})*
+
+Dependencies that attach a particle to a verb, as in “end up” or “deal with”.
+
+<a id="hermeneia.rules.vocabulary.vague_verb.OBJECT_DEPENDENCIES"></a>
+
+### hermeneia.rules.vocabulary.vague_verb.OBJECT_DEPENDENCIES *= frozenset({'dobj', 'obj'})*
+
+Dependencies of a direct object. A verb of `vague_verb_object_required` requires one.
+
+<a id="hermeneia.rules.vocabulary.vague_verb.VagueVerbRule"></a>
+
+### *class* hermeneia.rules.vocabulary.vague_verb.VagueVerbRule(settings)
+
+Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
+
+Report vague verbs such as “go” or “deal with”.
+
+The verb “lose” can denote literal loss of data or information, as in “the file is lost”.
+This use is exempt. The auxiliary “do” in “does not” is also exempt.
+Quoted text, marked questionnaire responses and inline code are exempt.
+
+A verb in the lexicon `vague_verb_object_required` must have a preceding subject
+and a direct object to trigger the rule. For example, “and so does the log” has
+no preceding subject.
+
+The option `terms` selects verbs from the lists `everyday-verbs` and
+`phrasal-verbs`. A phrasal verb matches through its particle.
+
+<a id="hermeneia.rules.vocabulary.vague_verb.VagueVerbRule.term_list_options"></a>
+
+#### term_list_options *: ClassVar[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ('terms',)*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
+
+<a id="hermeneia.rules.vocabulary.vague_verb.VagueVerbRule.metadata"></a>
+
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.vague_verb', label='Replace a vague or colloquial verb with the relation that holds', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'terms': {'lists': ('everyday-verbs', 'phrasal-verbs'), 'add': (), 'remove': ()}}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('check', 'term'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+
+Configured value for `metadata`.
+
+<a id="hermeneia.rules.vocabulary.vague_verb.VagueVerbRule.check"></a>
+
+#### check(doc, ctx)
+
+Report each vague verb of the prose sentences.
+
+* **Parameters:**
+  * **doc** ([*Document*](document.md#hermeneia.document.model.Document)) – Document to inspect.
+  * **ctx** ([*RuleContext*](rules-base.md#hermeneia.rules.base.RuleContext)) – Rule evaluation context.
+* **Returns:**
+  One finding per vague verb.
+* **Return type:**
+  [list](https://docs.python.org/3/builtins/stdtypes.html#list)[[Violation](rules-base.md#hermeneia.rules.base.Violation)]
+
+<a id="hermeneia.rules.vocabulary.vague_verb.register"></a>
+
+### hermeneia.rules.vocabulary.vague_verb.register(registry)
+
+Register the rule.
+
+* **Parameters:**
+  **registry** ([*RuleRegistry*](engine.md#hermeneia.engine.registry.RuleRegistry)) – Rule registry used to resolve implementations.

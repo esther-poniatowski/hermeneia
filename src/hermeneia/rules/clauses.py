@@ -82,8 +82,8 @@ def prose_sentences(
 def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
     """Yield tokens of the author's prose, with their indices in the full dependency tree.
 
-    A questionnaire can place several responses in one sentence. The source offset, unlike
-    the sentence line number, distinguishes a marked response from an unmarked example.
+    A sentence can span multiple responses. The source offset locates each token within
+    the marked response or the surrounding prose.
     """
     questionnaire = False
     question = False

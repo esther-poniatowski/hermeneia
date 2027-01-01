@@ -15,26 +15,26 @@ from hermeneia.rules.clauses import (
 )
 from hermeneia.rules.common import selected_terms
 
-#: Part-of-speech tags of a grading word. A noun such as "the common good" keeps the tag NOUN.
+#: Tags for adjectives and adverbs.
 GRADING_TAGS = frozenset({"ADJ", "ADV"})
 
 
 class EvaluativeAdjectiveRule(AnnotatedRule):
-    """Report an evaluative adjective or adverb, such as "good", "easy" or "elegant".
+    """Report adjectives and adverbs that grade an object without a criterion.
 
-    A comparative with a "than" complement states the comparison. A grade on a verb of the
-    list ``comparison-verbs`` also states the comparison when the verb names a direct object.
+    A comparative can identify its standard with "than". A verb in the list
+    ``comparison-verbs`` can also give the standard as its direct object.
+    For example, "matches the data better" specifies the target.
 
-    A directional compound or a spatial preposition can locate an object, as in "upper-right"
-    or "right below the title". The rule leaves out three other constructions:
+    Spatial modifiers such as "upper-right" and "right below the title" are exempt.
+    The option ``exempt_phrases`` selects technical pairs such as "simple eigenvalue".
+    Quoted text, marked questionnaire responses and inline code are exempt.
 
-    - a pair of the option ``exempt_phrases``, such as "simple eigenvalue": the pair names a
-      technical property or a position;
-    - a word in an inline code span;
-    - a quoted word: the text cites the word.
+    The option ``terms`` selects words from three lists:
 
-    The option ``terms`` names the term lists of the reported words: ``quality-judgments``,
-    ``ease-judgments`` and ``appeal-judgments``.
+    - ``quality-judgments``;
+    - ``ease-judgments``;
+    - ``appeal-judgments``.
     """
 
     term_list_options = ("terms", "exempt_phrases")
@@ -65,7 +65,7 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
         Parameters
         ----------
         doc : Document
-            Document instance to inspect.
+            Document to inspect.
         ctx : RuleContext
             Rule evaluation context.
 

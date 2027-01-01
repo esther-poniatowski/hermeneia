@@ -1011,9 +1011,18 @@ A relative clause, located by token indices within its sentence.
 
 <a id="hermeneia.rules.clauses.prose_sentences"></a>
 
-### hermeneia.rules.clauses.prose_sentences(doc)
+### hermeneia.rules.clauses.prose_sentences(doc, \*, include_headings=False)
 
 Yield each prose sentence with its block and its position in that block.
+
+<a id="hermeneia.rules.clauses.register_tokens"></a>
+
+### hermeneia.rules.clauses.register_tokens(doc)
+
+Yield tokens of the author’s prose, with their indices in the full dependency tree.
+
+A sentence can span multiple responses. The source offset locates each token within
+the marked response or the surrounding prose.
 
 <a id="hermeneia.rules.clauses.in_inline_code"></a>
 

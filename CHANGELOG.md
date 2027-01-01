@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed (familiar register)
+
+The three register rules now cover blocks of kind `heading` and skip marked questionnaire responses.
+
+- The rule `vocabulary.evaluative_adjective` exempts spatial modifiers, configured compounds and comparatives with an explicit criterion.
+- The rule `vocabulary.vague_verb` exempts literal uses of "lose" for data or information.
+- The rule `vocabulary.anthropomorphic_verb` exempts imperatives. Projects can add subject and verb pairs under the option `exempt_pairs`. The default set is empty.
+
 ### Changed (unanalyzed files)
 
 - When a file cannot be read as UTF-8 text, the report gives the file one result of the rule `target/unreadable-file`, at level `error`. The other files keep their results. Formerly, the command stopped with exit code 2 and wrote no report.

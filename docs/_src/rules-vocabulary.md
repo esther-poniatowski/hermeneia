@@ -181,3 +181,30 @@ Vocabulary-layer rules covering nominalization, vague phrasing, framing, and lex
    :undoc-members:
    :show-inheritance:
 ```
+
+## Anthropomorphic verb
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.vocabulary.anthropomorphic_verb
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+## Evaluative adjective
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.vocabulary.evaluative_adjective
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```
+
+## Vague verb
+
+```{eval-rst}
+.. automodule:: hermeneia.rules.vocabulary.vague_verb
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```

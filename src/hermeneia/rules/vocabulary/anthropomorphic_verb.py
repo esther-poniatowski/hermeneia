@@ -21,22 +21,25 @@ ACTIVE_SUBJECT = "nsubj"
 
 
 class AnthropomorphicVerbRule(AnnotatedRule):
-    """Report a personified subject, such as "the rule says" or "the parser wants a string".
+    """Report verbs that attribute thought or speech to an object.
 
-    The verb gives an object a thought, a wish or a voice. The option ``human_subjects`` names the
-    term lists of the subjects that count as persons: ``person-nouns``, ``animal-nouns`` and
-    ``personal-pronouns``. A proper name counts as an object, because tools bear names. The key
-    ``add`` of the option takes the names of persons. The rule leaves out three constructions:
+    The subject of "the parser wants a string" denotes a tool.
+    The option ``human_subjects`` selects persons from the lists ``person-nouns``,
+    ``animal-nouns`` and ``personal-pronouns``. Proper names can denote tools.
+    To identify a person by name, use the key ``add`` of this option.
 
-    - a clause without a nominal subject, such as an imperative;
-    - a verb in an inline code span;
-    - a quoted verb: the text cites the verb.
+    The option ``exempt_pairs`` takes a subject lemma followed by a verb lemma.
+    A space separates the two lemmas. The default set is empty.
 
-    The option ``terms`` names the term lists of the reported verbs: ``cognition-verbs``,
-    ``speech-verbs``, ``volition-verbs`` and ``emotion-verbs``.
+    The option ``terms`` selects verbs from four lists:
 
-    The option ``exempt_pairs`` selects subject and verb lemmas in that order, separated by a
-    space. A project can exempt a technical relation without exempting other verbs of the subject.
+    - ``cognition-verbs``;
+    - ``speech-verbs``;
+    - ``volition-verbs``;
+    - ``emotion-verbs``.
+
+    Imperatives lack an explicit subject. Quoted text, marked questionnaire responses
+    and inline code are exempt.
     """
 
     term_list_options = ("terms", "human_subjects", "exempt_pairs")
@@ -68,7 +71,7 @@ class AnthropomorphicVerbRule(AnnotatedRule):
         Parameters
         ----------
         doc : Document
-            Document instance to inspect.
+            Document to inspect.
         ctx : RuleContext
             Rule evaluation context.
 

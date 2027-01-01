@@ -1,4 +1,4 @@
-"""Rule reporting an everyday verb that stands in for a named relation."""
+"""Rule reporting vague or colloquial verbs."""
 
 from __future__ import annotations
 
@@ -22,21 +22,18 @@ OBJECT_DEPENDENCIES = frozenset({"dobj", "obj"})
 
 
 class VagueVerbRule(AnnotatedRule):
-    """Report a vague or colloquial verb, such as "go", "end up" or "deal with".
+    """Report vague verbs such as "go" or "deal with".
 
-    The verb replaces a precise verb, such as "reads" or "requires", with an everyday verb. The rule
-    leaves out five constructions:
+    The verb "lose" can denote literal loss of data or information, as in "the file is lost".
+    This use is exempt. The auxiliary "do" in "does not" is also exempt.
+    Quoted text, marked questionnaire responses and inline code are exempt.
 
-    - literal loss of data or information, as in "the file is lost";
-    - an auxiliary, such as the "do" of "does not";
-    - a verb of the lexicon ``vague_verb_object_required`` that lacks a direct object or a
-      preceding subject, such as the status "Done on 2026-11-20" or the ellipsis "and so does the
-      log";
-    - a verb in an inline code span;
-    - a quoted verb: the text cites the verb.
+    A verb in the lexicon ``vague_verb_object_required`` must have a preceding subject
+    and a direct object to trigger the rule. For example, "and so does the log" has
+    no preceding subject.
 
-    The option ``terms`` names the term lists of the reported verbs: ``everyday-verbs`` and
-    ``phrasal-verbs``. A phrasal verb, written with a space, matches through its particle.
+    The option ``terms`` selects verbs from the lists ``everyday-verbs`` and
+    ``phrasal-verbs``. A phrasal verb matches through its particle.
     """
 
     term_list_options = ("terms",)
@@ -58,7 +55,7 @@ class VagueVerbRule(AnnotatedRule):
         Parameters
         ----------
         doc : Document
-            Document instance to inspect.
+            Document to inspect.
         ctx : RuleContext
             Rule evaluation context.
 
