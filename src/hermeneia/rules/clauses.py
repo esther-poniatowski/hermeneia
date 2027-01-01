@@ -107,6 +107,8 @@ def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
         if block.kind == BlockKind.HEADING or "□" not in sentence.source_text:
             question = sentence.source_text.rstrip().endswith("?")
         responses = question or (questionnaire_level is not None and checklist_level is None)
+        if checklist_level is None and _binary_response(sentence, responses):
+            continue
         for index, token in enumerate(sentence.tokens):
             if in_inline_code(sentence, token) or in_quotation(sentence, token):
                 continue
@@ -115,6 +117,18 @@ def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
             if responses and _response_token(doc, block, token):
                 continue
             yield sentence.tokens, index
+
+
+def _binary_response(sentence: Sentence, in_questionnaire: bool) -> bool:
+    """Identify a statement that the respondent can affirm or deny on the same line."""
+    choices = re.search(
+        r"[:?]\s*□\s*(yes|no)\s*□\s*(yes|no)\s*$",
+        sentence.source_text,
+        re.IGNORECASE,
+    )
+    if choices is None or choices[1].lower() == choices[2].lower():
+        return False
+    return in_questionnaire or any(lemma(token) in {"i", "we"} for token in sentence.tokens)
 
 
 def _cited_titles(source: str) -> list[tuple[int, int]]:

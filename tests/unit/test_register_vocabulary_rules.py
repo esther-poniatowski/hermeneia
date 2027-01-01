@@ -501,3 +501,30 @@ def test_loss_of_completed_work(registry, language_pack, literal, figurative):
 def test_literal_landing(registry, language_pack, literal, figurative):
     assert _terms(registry, language_pack, VAGUE, literal) == []
     assert _terms(registry, language_pack, VAGUE, figurative) == ["land"]
+
+
+@pytest.mark.parametrize(
+    ("rule", "statement", "nearby", "term"),
+    (
+        (
+            VAGUE,
+            "Before starting, I go through the entire statement and begin with the exercises I master",
+            "The script does the conversion.",
+            "do",
+        ),
+        (EVALUATIVE, "I find the task easy", "The task is easy.", "easy"),
+        (ANTHROPOMORPHIC, "I think the model wants a string", "The parser wants a string.", "want"),
+    ),
+)
+def test_binary_response_statement(registry, language_pack, rule, statement, nearby, term):
+    source = f"- {statement}: □ yes □ no\n\n{nearby}"
+    assert _terms(registry, language_pack, rule, source) == [term]
+
+
+def test_binary_response_preserves_other_text(registry, language_pack):
+    source = "The proof is elegant. I find it easy: □ yes □ no"
+    assert _terms(registry, language_pack, EVALUATIVE, source) == ["elegant"]
+    source = "The task is easy: □ pending □ complete"
+    assert _terms(registry, language_pack, EVALUATIVE, source) == ["easy"]
+    source = "# Checklist\n\n- The script does the conversion: □ yes □ no"
+    assert _terms(registry, language_pack, VAGUE, source) == ["do"]
