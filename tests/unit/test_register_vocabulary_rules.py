@@ -274,3 +274,18 @@ def test_compound_does_not_exempt_a_grade(registry, language_pack):
 def test_literal_loss(registry, language_pack, source, nearby):
     assert _terms(registry, language_pack, VAGUE, source) == []
     assert _terms(registry, language_pack, VAGUE, nearby) == ["lose"]
+
+
+def test_imperative_with_introductory_phrase(registry, language_pack):
+    source = (
+        "For configuration loading, Markdown transformations, and exception types, "
+        "see [Instruction assembly API](../api/instructions.md)."
+    )
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == []
+    assert _terms(
+        registry, language_pack, ANTHROPOMORPHIC, "For each input, the readout sees the signal."
+    ) == ["see"]
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, "Try a second path.") == []
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, "The parser tries a second path.") == [
+        "try"
+    ]

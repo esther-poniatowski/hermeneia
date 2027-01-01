@@ -9,6 +9,7 @@ from hermeneia.rules.clauses import (
     children,
     clause_metadata,
     finding,
+    first_word,
     in_inline_code,
     in_quotation,
     lemma,
@@ -87,6 +88,7 @@ class AnthropomorphicVerbRule(AnnotatedRule):
                 )
                 if (
                     subject is None
+                    or _introductory_subject(tokens, subject, index)
                     or in_inline_code(sentence, token)
                     or in_quotation(sentence, token)
                 ):
@@ -110,6 +112,23 @@ class AnthropomorphicVerbRule(AnnotatedRule):
                     )
                 )
         return violations
+
+
+def _introductory_subject(tokens, subject: int, index: int) -> bool:
+    """Reject a subject inside a prepositional introduction to an imperative.
+
+    In "For A, B and C, see the guide", the parser can assign B as the subject of "see".
+    A subject after the comma belongs to the main clause, as in "For A, the model sees B".
+    """
+    start = first_word(tokens)
+    return (
+        start is not None
+        and tokens[start].pos == "ADP"
+        and tokens[index].dep == "ROOT"
+        and tokens[index].text.lower() == lemma(tokens[index])
+        and subject < index - 1
+        and tokens[index - 1].text == ","
+    )
 
 
 def register(registry) -> None:
