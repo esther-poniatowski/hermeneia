@@ -171,3 +171,26 @@ def test_anthropomorphic_verb_accepts_named_persons(registry, language_pack) -> 
     assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == ["say"]
     options = {"human_subjects": {"add": ["Dehaene"]}}
     assert _terms(registry, language_pack, ANTHROPOMORPHIC, source, options) == []
+
+
+@pytest.mark.parametrize(
+    ("source", "phrase", "term"),
+    (
+        ("The model describes simple cells.", "simple cell", "simple"),
+        ("The projection gives the best approximation.", "best approximation", "best"),
+        ("The best fit minimizes the residual.", "best fit", "best"),
+    ),
+)
+def test_field_terms_require_configuration(registry, language_pack, source, phrase, term):
+    options = {"exempt_phrases": {"add": [phrase]}}
+    assert _terms(registry, language_pack, EVALUATIVE, source) == [term]
+    assert _terms(registry, language_pack, EVALUATIVE, source, options) == []
+    assert _terms(registry, language_pack, EVALUATIVE, "The easy option.", options) == ["easy"]
+
+
+def test_nominal_exemption_preserves_verbal_judgment(registry, language_pack):
+    options = {"exempt_phrases": {"add": ["best fit"]}}
+    assert _terms(registry, language_pack, EVALUATIVE, "The best fit is unique.", options) == []
+    assert _terms(registry, language_pack, EVALUATIVE, "Which model fits best?", options) == [
+        "best"
+    ]

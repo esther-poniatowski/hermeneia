@@ -84,7 +84,10 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
                     continue
                 head = token.head_idx
                 if head is not None and f"{term} {lemma(tokens[head])}" in technical:
-                    continue
+                    # A nominal term such as "best fit" cannot exempt a verb such as "fits best".
+                    compound = index + 1 < len(tokens) and tokens[index + 1].text == "-"
+                    if tokens[head].pos != "VERB" or compound:
+                        continue
                 if in_inline_code(sentence, token) or in_quotation(sentence, token):
                     continue
                 violations.append(
