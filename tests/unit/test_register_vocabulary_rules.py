@@ -47,6 +47,9 @@ def _terms(registry, language_pack, rule_id: str, source: str, options=None) -> 
         ("The second estimator performs better.", "better"),
         ("The result is bad for the baseline.", "bad"),
         ("The wrong file was edited.", "wrong"),
+        ("The result looks fine.", "fine"),
+        ("The proof is hard.", "hard"),
+        ("This is the right answer.", "right"),
     ),
 )
 def test_evaluative_adjective_fires(registry, language_pack, source, term) -> None:
@@ -62,6 +65,13 @@ def test_evaluative_adjective_fires(registry, language_pack, source, term) -> No
         "The estimator converges in two steps.",
         'The rule replaces "good" with the criterion.',
         "The rule replaces \u201ceasy\u201d with the criterion.",
+        "The fine-grained partition refines the coarse one.",
+        "A hard constraint bounds the weights.",
+        "The path is hard-coded in the script.",
+        "The right inverse exists for a surjective map.",
+        "The right-hand side holds the source term.",
+        "The second bound is difficult to reach.",
+        "The method is powerful on sparse data.",
     ),
 )
 def test_evaluative_adjective_passes(registry, language_pack, source) -> None:
@@ -89,6 +99,7 @@ def test_evaluative_adjective_options(registry, language_pack) -> None:
         ("The handler deals with each error.", "deal with"),
         ("The script does the conversion.", "do"),
         ("The vault does the same in the next step.", "do"),
+        ("The merge loses the edits.", "lose"),
     ),
 )
 def test_vague_verb_fires(registry, language_pack, source, term) -> None:
@@ -126,7 +137,6 @@ def test_vague_verb_options(registry, language_pack) -> None:
         ("The rule says which input evokes each geometry.", "say"),
         ("The parser wants a string.", "want"),
         ("Hermeneia knows each rule.", "know"),
-        ("The function expects a sorted list.", "expect"),
         ("The linter complains about the heading.", "complain"),
     ),
 )
@@ -141,6 +151,9 @@ def test_anthropomorphic_verb_fires(registry, language_pack, source, term) -> No
         "We assume a convex loss.",
         "The participants see the stimulus twice.",
         "The mouse expects a reward.",
+        "The function expects a sorted list.",
+        "The solver assumes a convex loss.",
+        "The parser intends each key as a path.",
         "The value is known before the run.",
         'The rule rewrites "the parser wants a string".',
     ),

@@ -16,7 +16,7 @@ Three rules report constructions of the familiar register, at severity `warning`
 
 ### Changed (process nouns)
 
-- `vocabulary.nominalization` skips 30 nouns that no verb of the same meaning forms, such as "session", "version" or "environment". The option `allow_baseless_noun_exception: false` restores the findings on these nouns, and the option `extra_baseless_nouns` adds nouns.
+- `vocabulary.nominalization` skips 31 nouns that no verb of the same meaning forms, such as "session", "version" or "environment". The option `allow_baseless_noun_exception: false` restores the findings on these nouns, and the option `extra_baseless_nouns` adds nouns.
 - `vocabulary.nominalization` skips the indefinite pronouns, because `vocabulary.indefinite_reference` reports them.
 - **Breaking:** the English pack no longer exempts the nouns "documentation", "implementation" and "configuration". When a project names these artifacts as objects, it lists the nouns in the option `extra_lexicalized_nouns`.
 

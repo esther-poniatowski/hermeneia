@@ -59,6 +59,7 @@ ENGLISH_PACK = LanguagePack(
                 "literal",
                 "material",
                 "neural",
+                "option",
                 "position",
                 "question",
                 "section",
@@ -171,7 +172,9 @@ ENGLISH_PACK = LanguagePack(
         # Adjectives and adverbs that judge an object against no stated criterion. The oikos
         # rules `no-familiar-register` and `no-informal-judgment` govern them. The lexicon lists
         # comparatives, because the lemmatizer maps "better" to "well". The lexicon omits each
-        # word that has a technical sense, such as "clean", "hard" or "trivial".
+        # word whose technical senses outnumber its evaluative senses, such as "clean" or
+        # "trivial". The lexicon `evaluative_technical_phrases` holds the technical pairs of a
+        # listed word, such as "hard constraint".
         evaluative_terms=frozenset(
             {
                 "awful",
@@ -183,7 +186,6 @@ ENGLISH_PACK = LanguagePack(
                 "best",
                 "better",
                 "clumsy",
-                "difficult",
                 "easier",
                 "easiest",
                 "easily",
@@ -191,8 +193,10 @@ ENGLISH_PACK = LanguagePack(
                 "elegant",
                 "elegantly",
                 "excellent",
+                "fine",
                 "good",
                 "great",
+                "hard",
                 "impressive",
                 "interesting",
                 "messy",
@@ -202,8 +206,8 @@ ENGLISH_PACK = LanguagePack(
                 "nicely",
                 "poor",
                 "poorly",
-                "powerful",
                 "remarkable",
+                "right",
                 "simple",
                 "simpler",
                 "simplest",
@@ -218,9 +222,41 @@ ENGLISH_PACK = LanguagePack(
                 "wrong",
             }
         ),
-        # Pairs of an adjective and a noun that name a technical property.
+        # Each pair joins a word of the lexicon `evaluative_terms` and the lemma of its head, and
+        # the pair names a technical property or a position. The parser reads "fine-grained" as
+        # the word "fine" with the head "grain".
         evaluative_technical_phrases=frozenset(
             {
+                "fine grain",
+                "fine structure",
+                "fine tune",
+                "fine tuned",
+                "hard code",
+                "hard coded",
+                "hard constraint",
+                "hard copy",
+                "hard disk",
+                "hard drive",
+                "hard limit",
+                "hard link",
+                "hard threshold",
+                "hard wrap",
+                "right adjoint",
+                "right angle",
+                "right arrow",
+                "right coset",
+                "right column",
+                "right continuous",
+                "right eigenvector",
+                "right end",
+                "right hand",
+                "right ideal",
+                "right inverse",
+                "right margin",
+                "right module",
+                "right panel",
+                "right shift",
+                "right side",
                 "simple eigenvalue",
                 "simple graph",
                 "simple group",
@@ -244,6 +280,7 @@ ENGLISH_PACK = LanguagePack(
                 "hit",
                 "land",
                 "live",
+                "lose",
                 "play",
                 "sit",
                 "stay",
@@ -272,16 +309,13 @@ ENGLISH_PACK = LanguagePack(
         # construction.
         mental_state_verb_lemmas=frozenset(
             {
-                "assume",
                 "believe",
                 "care",
                 "complain",
-                "expect",
                 "feel",
                 "forget",
                 "hate",
                 "hope",
-                "intend",
                 "know",
                 "like",
                 "love",

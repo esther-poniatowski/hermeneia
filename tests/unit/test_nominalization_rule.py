@@ -92,6 +92,7 @@ OBJECT_NOUN_SENTENCES = (
     "Pip lists the package in that environment.\n",
     "Each result keeps its version of the package.\n",
     "The brief lists ten open questions for the design.\n",
+    "The key sets each option of the command.\n",
 )
 
 
