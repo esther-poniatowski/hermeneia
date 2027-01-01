@@ -698,3 +698,27 @@ def test_profile_resolution_deep_merges_nested_options_mappings(
     }
     assert options["lexicon"] == {"extra": ["u1", "u2"]}
     assert options["mode"] == "user"
+
+
+def test_enabled_override_adds_a_rule_outside_the_preset(registry, language_pack) -> None:
+    rule_id = "math.display_followup_interpretation"
+    preset = ProfileResolver(registry).resolve(parse_project_config({}), language_pack)
+    assert rule_id not in preset.rules
+    config = parse_project_config({"rules": {"overrides": {rule_id: {"enabled": True}}}})
+    profile = ProfileResolver(registry).resolve(config, language_pack)
+    assert profile.rules[rule_id].enabled
+    assert set(preset.rules) < set(profile.rules)
+
+
+def test_disabled_list_and_cli_selection_outrank_an_enabled_override(
+    registry, language_pack
+) -> None:
+    rule_id = "math.display_followup_interpretation"
+    overrides = {rule_id: {"enabled": True}}
+    disabled = parse_project_config({"rules": {"overrides": overrides, "disabled": [rule_id]}})
+    assert rule_id not in ProfileResolver(registry).resolve(disabled, language_pack).rules
+    enabled = parse_project_config({"rules": {"overrides": overrides}})
+    selected = ProfileResolver(registry).resolve(
+        enabled, language_pack, CliOverrides(rule_ids=("syntax.passive_voice",))
+    )
+    assert set(selected.rules) == {"syntax.passive_voice"}

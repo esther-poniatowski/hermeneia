@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed (rule activation)
+
+- **Breaking:** an override with `enabled: true` adds its rule to the active set. The field formerly set a flag on a rule outside the preset, and that rule never ran. The list `disabled` still removes the rule, and the option `--rule` of `hermeneia lint` still replaces the active set.
+
 ### Added (kind of a component)
 
 - The rule `vocabulary.component_kind` joins the four profiles, at severity `info`. The name of a component, such as a command, a key or a package, is reported when it stands without a noun of its kind. Proper names, such as those of tools, can be added to the code spans with the option `names`. Each finding is a question.

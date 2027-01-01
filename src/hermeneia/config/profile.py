@@ -151,13 +151,20 @@ class ProfileResolver:
         preset: ProfilePreset,
         cli: CliOverrides,
     ) -> tuple[str, ...]:
-        """Resolve active rules."""
+        """Resolve active rules.
+
+        An override with ``enabled: true`` adds its rule to the configured set, so a rule outside
+        the preset can be enabled without restating the preset. A selection given on the command
+        line replaces both.
+        """
         if cli.rule_ids:
             active = set(cli.rule_ids)
-        elif config.rules.active is not None:
-            active = set(config.rules.active)
         else:
-            active = set(preset.active_rules)
+            if config.rules.active is not None:
+                active = set(config.rules.active)
+            else:
+                active = set(preset.active_rules)
+            active |= _enabled_override_ids(config)
         active -= set(config.rules.disabled)
         active -= set(cli.disabled_rule_ids)
         return tuple(sorted(active))
@@ -268,7 +275,15 @@ class ProfileResolver:
         explicit.update(cli.rule_ids)
         if config.rules.active is not None:
             explicit.update(config.rules.active)
+        explicit.update(_enabled_override_ids(config))
         return frozenset(explicit)
+
+
+def _enabled_override_ids(config: ProjectConfig) -> frozenset[str]:
+    """Return the rule ids whose override sets ``enabled`` to true."""
+    return frozenset(
+        rule_id for rule_id, override in config.rules.overrides.items() if override.enabled is True
+    )
 
 
 def _merge_override(
