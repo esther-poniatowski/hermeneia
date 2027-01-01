@@ -48,6 +48,7 @@ These actions depend on the measurement phase.
 - [ ] Apply the severity policy of the assessment.
 - [ ] Extend the annotator to the four annotations dropped today (the fine tag, the morphology, the noun chunks and the entities), and parse in batches.
 - [ ] Apply the verdicts on the noisy rules, starting with `vocabulary.nominalization` and `syntax.passive_voice`.
+- [ ] Test each candidate of `vocabulary.nominalization` against the derivation links of WordNet. This test is the alternative to a lexicon of nouns that no verb forms. A candidate stays when WordNet derives one sense of the noun from a verb, and that sense names an act, an event or a process. The test needs `nltk` and the WordNet data as a new dependency, whose install waits on the researcher. Compare the test with the lexicon on the calibration corpus before choosing.
 - [ ] Move `linkage.transition_quality`, `paragraph.topic_sentence` and `structure.opening_message_focus` to the experimental tier until the calibration corpus fixes their thresholds.
 
 ## Alignment with oikos
