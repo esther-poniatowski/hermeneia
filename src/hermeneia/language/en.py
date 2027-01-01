@@ -182,6 +182,7 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
     "directions": frozenset({"left", "right"}),
     "direction-prefixes": frozenset({"upper", "lower", "top", "bottom"}),
     "spatial-prepositions": frozenset({"above", "below", "beneath", "under", "beside", "behind"}),
+    "temporal-markers": frozenset({"after", "before", "now", "then"}),
     # Each pair of this list names a position, such as "right side" or "right-hand". A pair joins
     # a judgment word and the lemma of its head.
     "position-phrases": frozenset(

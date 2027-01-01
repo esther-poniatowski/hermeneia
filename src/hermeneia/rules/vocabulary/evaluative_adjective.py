@@ -92,7 +92,7 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
                 continue
             if term in degrees and _has_target(tokens, index, relations):
                 continue
-            if _spatial(tokens, index, lists) or _technical(tokens, index, technical):
+            if _position_or_time(tokens, index, lists) or _technical(tokens, index, technical):
                 continue
             violations.append(
                 finding(
@@ -109,17 +109,18 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
         return violations
 
 
-def _spatial(tokens, index: int, lists) -> bool:
-    """Recognize a direction in a compound or a modifier of a spatial preposition."""
+def _position_or_time(tokens, index: int, lists) -> bool:
+    """Recognize a direction or an adverb that locates an event in space or time."""
     if tokens[index].text.lower() not in lists.get("directions", ()):
         return False
     if index >= 2 and tokens[index - 1].text == "-":
         return lemma(tokens[index - 2]) in lists.get("direction-prefixes", ())
-    return (
-        tokens[index].pos == "ADV"
-        and index + 1 < len(tokens)
-        and lemma(tokens[index + 1]) in lists.get("spatial-prepositions", ())
-    )
+    if tokens[index].pos != "ADV" or index + 1 >= len(tokens):
+        return False
+    marker = lemma(tokens[index + 1])
+    if marker in lists.get("spatial-prepositions", ()):
+        return True
+    return tokens[index].text.lower() == "right" and marker in lists.get("temporal-markers", ())
 
 
 def _technical(tokens, index: int, phrases: frozenset[str]) -> bool:

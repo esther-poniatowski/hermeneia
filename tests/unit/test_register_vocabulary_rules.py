@@ -456,3 +456,16 @@ def test_compound_adjective_and_verb(registry, language_pack, modifier, verb):
 def test_persistent_state(registry, language_pack, state, vague):
     assert _terms(registry, language_pack, VAGUE, state) == []
     assert _terms(registry, language_pack, VAGUE, vague) == ["stay"]
+
+
+@pytest.mark.parametrize(
+    ("source", "nearby"),
+    (
+        ("Right after the route on GitHub, the fork holds every commit.", "The right route."),
+        ("The check runs right before the build.", "The right check runs before the build."),
+        ("The result appears right now.", "The right result appears now."),
+    ),
+)
+def test_temporal_right(registry, language_pack, source, nearby):
+    assert _terms(registry, language_pack, EVALUATIVE, source) == []
+    assert _terms(registry, language_pack, EVALUATIVE, nearby) == ["right"]
