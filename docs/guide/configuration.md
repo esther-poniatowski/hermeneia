@@ -376,15 +376,9 @@ A structured source is projected to Markdown before analysis, one paragraph per 
 
 The values of the keys listed in `frontmatter_keys` form a structured source of their own, read from the frontmatter that Merismos locates between two `---` lines, located on their lines of the Markdown document, whose body is analysed as usual.
 
-Only the rules of the surface and discourse layers apply to a structured source, since its strings are independent of each other. The rule `structure.field_form` checks each string against the form of its kind. Its option `forms` declares the form of the values of a key: `gloss`, `paragraph` or `label`. A declared form outranks the form read from the construction of the string:
+Hermeneia applies the surface and discourse rules to each prose value of a structured source. These rules check how the author phrases each value. The format owner fixes the form of each key and checks it across the file family.
 
-```yaml
-rules:
-  overrides:
-    structure.field_form:
-      options:
-        forms: {purpose: gloss, contribution: gloss}
-```
+The built-in profiles omit `structure.field_form`. To enable the rule, list it under `rules.active`, set `enabled: true` in its override, or pass `--rule structure.field_form`. The option `forms` assigns a form to each key across the configuration. Setting `forms` alone leaves the rule inactive.
 
 ### Terminology
 

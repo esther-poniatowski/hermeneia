@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from hermeneia.config.profile import CliOverrides, ProfileResolver
+from hermeneia.config.schema import parse_project_config
 from hermeneia.document.annotator import SpaCyDocumentAnnotator
 from hermeneia.document.indexes import FeatureStore
 from hermeneia.document.markdown import MarkdownDocumentParser
@@ -80,7 +82,10 @@ def _check(kind, source, rule_id, registry, language_pack, research_profile):
         .document
     )
     context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
-    rule = registry.instantiate(research_profile.rules[rule_id])
+    profile = ProfileResolver(registry).resolve(
+        parse_project_config({}), language_pack, CliOverrides(rule_ids=(rule_id,))
+    )
+    rule = registry.instantiate(profile.rules[rule_id])
     return sorted(document.source_line(v.span.start_line) for v in rule.check(document, context))
 
 
@@ -105,6 +110,13 @@ def test_python_projection_keeps_prose_only() -> None:
 def test_commit_projection_skips_trailers_and_comments() -> None:
     fields = project(SourceKind.COMMIT, COMMIT).fields
     assert [item.kind for item in fields] == [FieldKind.COMMIT_SUBJECT, FieldKind.COMMIT_BODY]
+
+
+def test_default_profiles_leave_field_forms_to_the_format_owner() -> None:
+    from hermeneia.config.defaults import PROFILE_PRESETS
+
+    for preset in PROFILE_PRESETS.values():
+        assert "structure.field_form" not in preset.active_rules
 
 
 def test_field_form_reports_each_kind_against_its_form(
@@ -181,13 +193,12 @@ def test_frontmatter_projection_keeps_the_selected_keys_on_their_lines() -> None
 
 
 def test_declared_forms_outrank_the_inferred_form(registry, language_pack) -> None:
-    from hermeneia.config.profile import ProfileResolver
-    from hermeneia.config.schema import parse_project_config
     from hermeneia.document.structured import project_frontmatter
 
     config = parse_project_config(
         {
             "rules": {
+                "active": ["structure.field_form"],
                 "overrides": {
                     "structure.field_form": {
                         "options": {"forms": {"summary": "gloss", "points": "gloss"}}

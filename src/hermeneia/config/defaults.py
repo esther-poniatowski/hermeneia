@@ -124,7 +124,6 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.removed_modal",
             "vocabulary.aphorism",
             "vocabulary.component_kind",
-            "structure.field_form",
         ),
         rule_overrides={
             "syntax.sentence_length": {"options": {"max_words": 34}},
@@ -252,7 +251,6 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.removed_modal",
             "vocabulary.aphorism",
             "vocabulary.component_kind",
-            "structure.field_form",
         ),
         rule_overrides={
             "syntax.sentence_length": {"options": {"max_words": 22}},
@@ -382,7 +380,6 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.removed_modal",
             "vocabulary.aphorism",
             "vocabulary.component_kind",
-            "structure.field_form",
         ),
         rule_overrides={
             "syntax.sentence_length": {"options": {"max_words": 22}},
@@ -506,7 +503,6 @@ PROFILE_PRESETS: dict[str, ProfilePreset] = {
             "linkage.removed_modal",
             "vocabulary.aphorism",
             "vocabulary.component_kind",
-            "structure.field_form",
         ),
         rule_overrides={
             "syntax.sentence_length": {"options": {"max_words": 30}},

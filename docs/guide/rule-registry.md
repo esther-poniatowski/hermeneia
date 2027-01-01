@@ -72,7 +72,7 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `reference.free_relative` | Named object | A free relative or "the one" names the object by its role in a clause. | "What a candidate proposes is a system." | "A candidate proposes a system." |
 | `vocabulary.aphorism` | Literal claim | A chain of copulas compresses an argument into a memorable form. | "An answer is a model, and a model is a system." | "A candidate answer proposes a model of the target system." |
 | `vocabulary.component_kind` | Kind of a named component | The kind of a component, such as a command, a key or a package, is not given to the reader by its name alone. The name may stand alone where its kind is given by its column, its list or a plural noun, or has already been given in the paragraph. Proper names, such as those of tools, can be added to the code spans with the option `names`. The finding is a question. | "The environment `rubric` replaces `graderubric`." | "The environment `rubric` replaces the environment `graderubric`." |
-| `structure.field_form` | Field form | Each string of a structured source takes the form of its kind: lowercase comments and glosses, labels without a period, sentences with a capital and a period, empty template values. | `# The key is optional.` | `# optional` |
+| `structure.field_form` | Field form | Explicit selection only. The rule checks the forms set by a single configuration. The format owner checks each key across its file family. | `# The key is optional.` | `# optional` |
 
 ## Discourse Linkage and Emphasis
 

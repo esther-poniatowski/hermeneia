@@ -40,7 +40,7 @@ In each pair below, both sides enforce one requirement. The coverage column stat
 
 ### Rules in oikos only
 
-The rules carrying a scan key in the oikos audit protocol now have a hermeneia rule each:
+The table lists the detectors for the Oikos rules.
 
 | oikos | hermeneia |
 | --- | --- |
@@ -59,7 +59,7 @@ The rules carrying a scan key in the oikos audit protocol now have a hermeneia r
 | `state-the-modality`, action of a reader, an author or a document | `linkage.actor_indicative`, at severity info |
 | `state-the-modality`, modal removed by an edit | `linkage.removed_modal`, at severity info, under the option `--changed` |
 | `one-relation-per-noun-phrase` | `syntax.object_relative` |
-| `prose-in-structured-fields` | `structure.field_form`, on the structured sources |
+| `prose-in-structured-fields` | The format owner scans each key across its file family. Hermeneia checks how the author phrases each value. |
 | `no-condition-in-relative-subject` | `syntax.condition_in_subject` |
 
 The following rules could be detected by pattern and carry no scan key:
