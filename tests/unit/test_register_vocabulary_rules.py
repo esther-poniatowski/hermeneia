@@ -351,3 +351,18 @@ def test_questionnaire_response_boundaries(registry, language_pack):
 def test_register_positions(registry, language_pack, rule, option, nearby, term, layout):
     assert _terms(registry, language_pack, rule, layout.format(option)) == []
     assert _terms(registry, language_pack, rule, layout.format(nearby)) == [term]
+
+
+@pytest.mark.parametrize(
+    ("literal", "figurative"),
+    (
+        ("The data are lost during the backup.", "The data are lost in a flood of detail."),
+        ("The message was lost in transit.", "The message was lost on the reader."),
+        ("The file is lost in the archive.", "The output is lost in a sea of figures."),
+        ("The data were lost in a flood.", "The speaker lost the message in a flood of details."),
+        ("The signal is lost in noise.", "The message is lost amid the detail."),
+    ),
+)
+def test_loss_complements(registry, language_pack, literal, figurative):
+    assert _terms(registry, language_pack, VAGUE, literal) == []
+    assert _terms(registry, language_pack, VAGUE, figurative) == ["lose"]

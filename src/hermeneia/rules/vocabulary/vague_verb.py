@@ -101,6 +101,8 @@ class VagueVerbRule(AnnotatedRule):
 
 def _literal_loss(tokens, index: int, lists) -> bool:
     """Identify the missing object across active, passive and reduced clauses."""
+    if _figurative_loss(tokens, index, lists):
+        return False
     token = tokens[index]
     affected = [
         child
@@ -127,6 +129,29 @@ def _literal_loss(tokens, index: int, lists) -> bool:
         )
         for i in affected
     )
+
+
+def _figurative_loss(tokens, index: int, lists) -> bool:
+    """Distinguish obscured information from a missing record by the complement of "lose"."""
+    people = lists.get("person-nouns", frozenset()) | lists.get("personal-pronouns", frozenset())
+    for prep in children(tokens, index):
+        if tokens[prep].dep != "prep":
+            continue
+        for obj in children(tokens, prep):
+            if tokens[obj].dep != "pobj":
+                continue
+            noun = lemma(tokens[obj])
+            if lemma(tokens[prep]) == "on" and noun in people:
+                return True
+            if lemma(tokens[prep]) not in {"in", "amid", "among", "amidst"}:
+                continue
+            if noun in lists.get("loss-obscurers", ()):
+                return True
+            if noun in lists.get("loss-metaphors", ()) and any(
+                lemma(tokens[child]) == "of" for child in children(tokens, obj)
+            ):
+                return True
+    return False
 
 
 def _has_subject_and_object(tokens, index: int) -> bool:

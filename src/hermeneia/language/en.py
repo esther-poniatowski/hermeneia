@@ -222,6 +222,9 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
         }
     ),
     "information-phrases": frozenset({"methodological reason", "experimental history"}),
+    # In "lost in a flood of detail", the image requires the complement of "flood".
+    "loss-metaphors": frozenset({"flood", "sea", "tangle", "maze", "avalanche", "mass"}),
+    "loss-obscurers": frozenset({"detail", "discussion", "prose", "rhetoric", "jargon"}),
     # Everyday verbs that replace a precise verb. The oikos rules `precise-over-vague-terms` and
     # `no-familiar-register` govern them.
     "everyday-verbs": frozenset(
