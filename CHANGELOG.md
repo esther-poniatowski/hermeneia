@@ -14,12 +14,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed (term lists)
 
-- **Breaking:** five rules compose their word sets from named term lists. Each option that composes a word set takes three keys: `lists` names the joined lists, `add` adds words and `remove` removes words. An override with the key `add` alone keeps the default lists. These options replace the former options of the lexicons:
+- **Breaking:** six rules compose their word sets from named term lists. Each option that composes a word set takes three keys: `lists` names the joined lists, `add` adds words and `remove` removes words. An override with the key `add` alone keeps the default lists. These options replace the former options of the lexicons:
   - `vocabulary.nominalization`: `exempt` replaces `allow_lexicalized_noun_exception` and `extra_lexicalized_nouns`;
   - `vocabulary.stacked_nominalization_chain`: `exempt`, with the default lists of `vocabulary.nominalization`;
   - `vocabulary.evaluative_adjective`: `terms` and `exempt_phrases`;
   - `vocabulary.vague_verb`: `terms`;
-  - `vocabulary.anthropomorphic_verb`: `terms` and `human_subjects`.
+  - `vocabulary.anthropomorphic_verb`: `terms` and `human_subjects`;
+  - `terminology.acronym_burden`: `ignore_acronym_tokens`, with the default list `callout-labels`, in place of a sequence of tokens. Formerly, when an override named its own tokens, the six default tokens were dropped. An override that adds a token under the key `add` keeps them.
 - The English pack holds the term lists by category, such as `baseless-nouns` or `speech-verbs`. Each list gathers words that share one property.
 - The key `term_lists` of the configuration adds the lists of a project. An option joins a project list by its name, as it joins the lists of the pack. Before any document is read, the profile refuses an unknown list, and a project list that takes the name of a pack list.
 - The terms of `terminology.terms` fill the list `declared-terms`. Both rules of process nouns join this list by default.

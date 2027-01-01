@@ -315,6 +315,18 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
             "you",
         }
     ),
+    # Labels of callouts and markers, such as `NOTE` or `TODO`. Each label is written in uppercase
+    # and abbreviates no name.
+    "callout-labels": frozenset(
+        {
+            "caution",
+            "important",
+            "note",
+            "tip",
+            "todo",
+            "warning",
+        }
+    ),
 }
 
 ENGLISH_PACK = LanguagePack(

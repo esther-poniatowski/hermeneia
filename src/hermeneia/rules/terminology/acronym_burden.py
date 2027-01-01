@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -18,7 +19,7 @@ from hermeneia.rules.base import (
     Tractability,
     Violation,
 )
-from hermeneia.rules.common import iter_sentences
+from hermeneia.rules.common import iter_sentences, selected_terms
 
 ACRONYM_RE = re.compile(r"\b[A-Z]{2,}(?:s)?\b")
 FULL_FORM_THEN_ACRONYM_RE = re.compile(
@@ -41,7 +42,7 @@ class _AcronymBurdenOptions(BaseModel):
     max_acronym_to_full_form_ratio: float = Field(default=2.0, gt=0)
     ignore_sentence_patterns: tuple[str, ...] = ()
     ignore_annotation_flags: tuple[str, ...] = ()
-    ignore_acronym_tokens: tuple[str, ...] = ()
+    ignore_acronym_tokens: dict[str, Any] = Field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -55,7 +56,14 @@ class AcronymDefinition:
 
 
 class AcronymBurdenRule(AnnotatedRule):
-    """Acronymburdenrule."""
+    """Report each acronym used before its full form or more often than its full form.
+
+    The option ``ignore_acronym_tokens`` names the term lists of the tokens that are never reported,
+    in any letter case. Its default list is ``callout-labels``. The key ``add`` of the option adds
+    the names established for the readers of a project, and the default lists remain selected.
+    """
+
+    term_list_options = ("ignore_acronym_tokens",)
 
     metadata = RuleMetadata(
         rule_id="terminology.acronym_burden",
@@ -70,14 +78,7 @@ class AcronymBurdenRule(AnnotatedRule):
             "max_acronym_to_full_form_ratio": 2.0,
             "ignore_sentence_patterns": (r"^\s*\[![A-Z][A-Z0-9_-]*\](?:\s+.*)?$",),
             "ignore_annotation_flags": (),
-            "ignore_acronym_tokens": (
-                "NOTE",
-                "TIP",
-                "TODO",
-                "WARNING",
-                "IMPORTANT",
-                "CAUTION",
-            ),
+            "ignore_acronym_tokens": {"lists": ("callout-labels",), "add": (), "remove": ()},
         },
         evidence_fields=(
             "issue",
@@ -122,14 +123,10 @@ class AcronymBurdenRule(AnnotatedRule):
             or ()
         )
         ignore_annotation_flags = frozenset(str(flag) for flag in ignore_annotation_flags_raw)
-        ignore_acronym_tokens_raw = (
-            _as_string_tuple(
-                self.settings.options.get("ignore_acronym_tokens"),
-                "ignore_acronym_tokens",
-            )
-            or ()
+        # A term list holds lowercase words, and an acronym is matched in uppercase.
+        ignore_acronym_tokens = frozenset(
+            token.upper() for token in selected_terms(ctx, self.settings, "ignore_acronym_tokens")
         )
-        ignore_acronym_tokens = frozenset(token.upper() for token in ignore_acronym_tokens_raw)
         allowlist = ctx.language_pack.lexicons.acronym_allowlist
         definition_stopwords = ctx.language_pack.lexicons.acronym_definition_stopwords
         ordinal_by_sentence_id = {ref.id: ref.ordinal for ref in doc.indexes.sentences}

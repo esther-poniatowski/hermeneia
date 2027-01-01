@@ -128,3 +128,25 @@ def test_acronym_burden_accepts_custom_ignore_annotation_flags(registry, languag
     rule = registry.instantiate(profile.rules["terminology.acronym_burden"])
     violations = rule.check(document, context)
     assert violations == []
+
+
+def test_acronym_burden_added_tokens_keep_the_default_lists(registry, language_pack) -> None:
+    config = parse_project_config(
+        {
+            "rules": {
+                "active": ["terminology.acronym_burden"],
+                "overrides": {
+                    "terminology.acronym_burden": {
+                        "options": {"ignore_acronym_tokens": {"add": ["SARIF"]}}
+                    }
+                },
+            }
+        }
+    )
+    profile = ProfileResolver(registry).resolve(config, language_pack)
+    source = "NOTE that the SARIF log of each run lists the YAML records.\n"
+    document = _parse(language_pack, source)
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
+    rule = registry.instantiate(profile.rules["terminology.acronym_burden"])
+    violations = rule.check(document, context)
+    assert [violation.evidence.features["acronym"] for violation in violations] == ["YAML"]

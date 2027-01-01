@@ -42,11 +42,22 @@ Acronymdefinition.
 
 Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
-Acronymburdenrule.
+Report each acronym used before its full form or more often than its full form.
+
+The option `ignore_acronym_tokens` names the term lists of the tokens that are never reported,
+in any letter case. Its default list is `callout-labels`. The key `add` of the option adds
+the names established for the readers of a project, and the default lists remain selected.
+
+<a id="hermeneia.rules.terminology.acronym_burden.AcronymBurdenRule.term_list_options"></a>
+
+#### term_list_options *: ClassVar[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ('ignore_acronym_tokens',)*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
 
 <a id="hermeneia.rules.terminology.acronym_burden.AcronymBurdenRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='terminology.acronym_burden', label='Acronyms should be defined first and kept secondary to full forms', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_A: 'class_a'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'min_acronym_mentions_for_overuse': 4, 'max_acronym_to_full_form_ratio': 2.0, 'ignore_sentence_patterns': ('^\\\\s\*\\\\[![A-Z][A-Z0-9_-]\*\\\\](?:\\\\s+.\*)?$',), 'ignore_annotation_flags': (), 'ignore_acronym_tokens': ('NOTE', 'TIP', 'TODO', 'WARNING', 'IMPORTANT', 'CAUTION')}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('issue', 'acronym', 'full_form', 'acronym_mentions', 'full_form_mentions'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='terminology.acronym_burden', label='Acronyms should be defined first and kept secondary to full forms', layer=<Layer.AUDIENCE_FIT: 'audience_fit'>, tractability=<Tractability.CLASS_A: 'class_a'>, kind=<RuleKind.SOFT_HEURISTIC: 'soft_heuristic'>, default_severity=<Severity.WARNING: 'warning'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'min_acronym_mentions_for_overuse': 4, 'max_acronym_to_full_form_ratio': 2.0, 'ignore_sentence_patterns': ('^\\\\s\*\\\\[![A-Z][A-Z0-9_-]\*\\\\](?:\\\\s+.\*)?$',), 'ignore_annotation_flags': (), 'ignore_acronym_tokens': {'lists': ('callout-labels',), 'add': (), 'remove': ()}}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('issue', 'acronym', 'full_form', 'acronym_mentions', 'full_form_mentions'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
