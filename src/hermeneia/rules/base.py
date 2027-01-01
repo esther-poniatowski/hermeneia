@@ -199,6 +199,24 @@ class ResolvedProfile:
     strict_validation: bool
     enable_experimental: bool
     rules: Mapping[str, ResolvedRuleSettings]
+    term_lists: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    """Term lists that the project adds to the catalog of its language pack."""
+
+    def term_catalog(self, language_pack: LanguagePack) -> dict[str, frozenset[str]]:
+        """Return the term lists of the language pack with the lists of the project.
+
+        Parameters
+        ----------
+        language_pack : LanguagePack
+            Language pack whose catalog the project lists extend.
+
+        Returns
+        -------
+        dict[str, frozenset[str]]
+            Term lists by name. A project list replaces no pack list. The project fills the pack
+            list ``declared-terms``.
+        """
+        return {**language_pack.lexicons.term_lists, **self.term_lists}
 
     def active_rules(self) -> tuple[ResolvedRuleSettings, ...]:
         """Active rules.
@@ -291,6 +309,9 @@ class BaseRule(ABC):
     """Configured value for ``metadata``."""
     options_model: ClassVar[type[object] | None] = None
     """Configured value for ``options_model``."""
+    term_list_options: ClassVar[tuple[str, ...]] = ()
+    """Options whose value selects term lists, checked against the catalog when the profile
+    resolves."""
 
     def __init__(self, settings: ResolvedRuleSettings) -> None:
         """Initialize the instance."""

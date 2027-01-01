@@ -7,6 +7,316 @@ from hermeneia.language.base import LanguageLexicons, LanguagePack, Preprocessin
 ENGLISH_SPACY_MODEL = "en_core_web_sm"
 ENGLISH_SPACY_MODEL_VERSION = "3.8.0"
 
+# The term lists of the English pack. An option of a rule joins some of these lists into a
+# word set. A project can join its own lists too.
+ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
+    # Nouns with a suffix of `nominalization_suffixes` that name a mathematical property as a
+    # term of art, such as "uniqueness".
+    "property-nouns": frozenset(
+        {
+            "existence",
+            "unicity",
+            "uniqueness",
+        }
+    ),
+    # Nouns with a suffix of `nominalization_suffixes` that no verb of the same meaning forms. The
+    # oikos rule `verb-over-process-noun` exempts these nouns, and a noun whose verb can carry the
+    # claim is absent from this list.
+    "baseless-nouns": frozenset(
+        {
+            "animal",
+            "audience",
+            "authority",
+            "community",
+            "credential",
+            "docstring",
+            "document",
+            "element",
+            "entity",
+            "environment",
+            "evidence",
+            "external",
+            "fragment",
+            "function",
+            "identity",
+            "instrument",
+            "internal",
+            "journal",
+            "literal",
+            "material",
+            "neural",
+            "option",
+            "position",
+            "question",
+            "section",
+            "segment",
+            "sentence",
+            "sequence",
+            "session",
+            "sibling",
+            "string",
+            "version",
+        }
+    ),
+    # Nouns with a suffix of `nominalization_suffixes` that name a product of software work as an
+    # object, such as "the documentation of the module".
+    "software-artifacts": frozenset(
+        {
+            "configuration",
+            "documentation",
+            "implementation",
+        }
+    ),
+    # The terms of `terminology.terms` of a project. The pack holds no term of its own here.
+    "declared-terms": frozenset(),
+    # Adjectives and adverbs that grade an object as "good" or "bad", or as "right" or "wrong",
+    # against no stated criterion. The oikos rule `no-informal-judgment` governs them. The list
+    # holds the comparatives, because the lemmatizer maps "better" to "well".
+    "quality-judgments": frozenset(
+        {
+            "awful",
+            "bad",
+            "badly",
+            "best",
+            "better",
+            "excellent",
+            "fine",
+            "good",
+            "great",
+            "poor",
+            "poorly",
+            "right",
+            "terrible",
+            "unfortunate",
+            "unfortunately",
+            "worse",
+            "worst",
+            "wrong",
+        }
+    ),
+    # Adjectives and adverbs that grade the effort of an object against no stated measure, such
+    # as "easy" or "simple".
+    "ease-judgments": frozenset(
+        {
+            "awkward",
+            "awkwardly",
+            "clumsy",
+            "easier",
+            "easiest",
+            "easily",
+            "easy",
+            "hard",
+            "simple",
+            "simpler",
+            "simplest",
+            "tricky",
+        }
+    ),
+    # Adjectives and adverbs that grade the charm or the interest of an object, such as
+    # "elegant" or "interesting".
+    "appeal-judgments": frozenset(
+        {
+            "beautiful",
+            "elegant",
+            "elegantly",
+            "impressive",
+            "interesting",
+            "messy",
+            "neat",
+            "nice",
+            "nicely",
+            "remarkable",
+            "ugly",
+            "wonderful",
+        }
+    ),
+    # Each pair of this list names a mathematical property, such as "simple eigenvalue" or "right
+    # inverse". A pair joins a judgment word and the lemma of its head. The parser reads "fine-grained" as the word
+    # "fine" with the head "grain".
+    "math-phrases": frozenset(
+        {
+            "fine grain",
+            "fine structure",
+            "hard constraint",
+            "hard limit",
+            "hard threshold",
+            "right adjoint",
+            "right angle",
+            "right continuous",
+            "right coset",
+            "right eigenvector",
+            "right ideal",
+            "right inverse",
+            "right module",
+            "right shift",
+            "simple eigenvalue",
+            "simple graph",
+            "simple group",
+            "simple module",
+            "simple path",
+            "simple pole",
+            "simple ring",
+            "simple root",
+            "simple zero",
+        }
+    ),
+    # Each pair of this list names an object of software, such as "hard link" or "hard-coded". A
+    # pair joins a judgment word and the lemma of its head.
+    "software-phrases": frozenset(
+        {
+            "fine tune",
+            "fine tuned",
+            "hard code",
+            "hard coded",
+            "hard copy",
+            "hard disk",
+            "hard drive",
+            "hard link",
+            "hard wrap",
+        }
+    ),
+    # Each pair of this list names a position, such as "right side" or "right-hand". A pair joins
+    # a judgment word and the lemma of its head.
+    "position-phrases": frozenset(
+        {
+            "right arrow",
+            "right column",
+            "right end",
+            "right hand",
+            "right margin",
+            "right panel",
+            "right side",
+        }
+    ),
+    # Everyday verbs that replace a precise verb. The oikos rules `precise-over-vague-terms` and
+    # `no-familiar-register` govern them.
+    "everyday-verbs": frozenset(
+        {
+            "come",
+            "do",
+            "get",
+            "go",
+            "handle",
+            "hit",
+            "land",
+            "live",
+            "lose",
+            "play",
+            "sit",
+            "stay",
+            "win",
+        }
+    ),
+    # Phrasal verbs that replace a precise verb, each written as a verb lemma and its particle,
+    # such as "deal with".
+    "phrasal-verbs": frozenset(
+        {
+            "boil down",
+            "come up",
+            "deal with",
+            "end up",
+            "figure out",
+            "show up",
+            "turn out",
+            "work out",
+        }
+    ),
+    # Verbs of knowledge and belief. With a subject other than a person, such a verb personifies
+    # the subject, as the oikos rule `precise-over-vague-terms` states.
+    "cognition-verbs": frozenset(
+        {
+            "believe",
+            "forget",
+            "know",
+            "remember",
+            "see",
+            "think",
+            "trust",
+        }
+    ),
+    # Verbs of speech, such as "say" or "tell".
+    "speech-verbs": frozenset(
+        {
+            "complain",
+            "say",
+            "tell",
+        }
+    ),
+    # Verbs of wish and intention, such as "want" or "try".
+    "volition-verbs": frozenset(
+        {
+            "hope",
+            "prefer",
+            "try",
+            "want",
+            "wish",
+        }
+    ),
+    # Verbs that state how a person feels, such as "like" or "worry".
+    "emotion-verbs": frozenset(
+        {
+            "care",
+            "feel",
+            "hate",
+            "like",
+            "love",
+            "worry",
+        }
+    ),
+    # Nouns that denote persons, such as "reader" or "participant".
+    "person-nouns": frozenset(
+        {
+            "agent",
+            "author",
+            "collaborator",
+            "colleague",
+            "contributor",
+            "developer",
+            "editor",
+            "experimenter",
+            "human",
+            "listener",
+            "maintainer",
+            "observer",
+            "participant",
+            "people",
+            "person",
+            "reader",
+            "researcher",
+            "reviewer",
+            "scientist",
+            "speaker",
+            "student",
+            "subject",
+            "teacher",
+            "user",
+            "writer",
+        }
+    ),
+    # Nouns that denote animals, such as "mouse".
+    "animal-nouns": frozenset(
+        {
+            "animal",
+            "monkey",
+            "mouse",
+            "rat",
+        }
+    ),
+    # Pronouns that denote persons, such as `he` or `who`.
+    "personal-pronouns": frozenset(
+        {
+            "he",
+            "i",
+            "one",
+            "she",
+            "they",
+            "we",
+            "who",
+            "you",
+        }
+    ),
+}
+
 ENGLISH_PACK = LanguagePack(
     code="en",
     name="English",
@@ -26,51 +336,6 @@ ENGLISH_PACK = LanguagePack(
             "ness",
             "al",
             "ing",
-        ),
-        nominalization_allowlist=frozenset(
-            {
-                "existence",
-                "uniqueness",
-                "unicity",
-            }
-        ),
-        # Nouns that end in a suffix of `nominalization_suffixes` but that no verb of the same
-        # meaning forms. The oikos rule `verb-over-process-noun` exempts these nouns, and a noun
-        # whose verb can carry the claim is absent from this lexicon.
-        nominalization_baseless_nouns=frozenset(
-            {
-                "audience",
-                "authority",
-                "community",
-                "credential",
-                "docstring",
-                "document",
-                "element",
-                "entity",
-                "environment",
-                "evidence",
-                "external",
-                "fragment",
-                "function",
-                "identity",
-                "instrument",
-                "internal",
-                "journal",
-                "literal",
-                "material",
-                "neural",
-                "option",
-                "position",
-                "question",
-                "section",
-                "segment",
-                "sentence",
-                "sequence",
-                "session",
-                "sibling",
-                "string",
-                "version",
-            }
         ),
         personal_pronoun_markers=(
             "i",
@@ -169,213 +434,11 @@ ENGLISH_PACK = LanguagePack(
             "set",
             "fix",
         ),
-        # Adjectives and adverbs that judge an object against no stated criterion. The oikos
-        # rules `no-familiar-register` and `no-informal-judgment` govern them. The lexicon lists
-        # comparatives, because the lemmatizer maps "better" to "well". The lexicon omits each
-        # word whose technical senses outnumber its evaluative senses, such as "clean" or
-        # "trivial". The lexicon `evaluative_technical_phrases` holds the technical pairs of a
-        # listed word, such as "hard constraint".
-        evaluative_terms=frozenset(
-            {
-                "awful",
-                "awkward",
-                "awkwardly",
-                "bad",
-                "badly",
-                "beautiful",
-                "best",
-                "better",
-                "clumsy",
-                "easier",
-                "easiest",
-                "easily",
-                "easy",
-                "elegant",
-                "elegantly",
-                "excellent",
-                "fine",
-                "good",
-                "great",
-                "hard",
-                "impressive",
-                "interesting",
-                "messy",
-                "modest",
-                "neat",
-                "nice",
-                "nicely",
-                "poor",
-                "poorly",
-                "remarkable",
-                "right",
-                "simple",
-                "simpler",
-                "simplest",
-                "terrible",
-                "tricky",
-                "ugly",
-                "unfortunate",
-                "unfortunately",
-                "wonderful",
-                "worse",
-                "worst",
-                "wrong",
-            }
-        ),
-        # Each pair joins a word of the lexicon `evaluative_terms` and the lemma of its head, and
-        # the pair names a technical property or a position. The parser reads "fine-grained" as
-        # the word "fine" with the head "grain".
-        evaluative_technical_phrases=frozenset(
-            {
-                "fine grain",
-                "fine structure",
-                "fine tune",
-                "fine tuned",
-                "hard code",
-                "hard coded",
-                "hard constraint",
-                "hard copy",
-                "hard disk",
-                "hard drive",
-                "hard limit",
-                "hard link",
-                "hard threshold",
-                "hard wrap",
-                "right adjoint",
-                "right angle",
-                "right arrow",
-                "right coset",
-                "right column",
-                "right continuous",
-                "right eigenvector",
-                "right end",
-                "right hand",
-                "right ideal",
-                "right inverse",
-                "right margin",
-                "right module",
-                "right panel",
-                "right shift",
-                "right side",
-                "simple eigenvalue",
-                "simple graph",
-                "simple group",
-                "simple module",
-                "simple path",
-                "simple pole",
-                "simple ring",
-                "simple root",
-                "simple zero",
-            }
-        ),
-        # Everyday verbs that replace a precise verb. The oikos rules `precise-over-vague-terms`
-        # and `no-familiar-register` govern them.
-        vague_verb_lemmas=frozenset(
-            {
-                "come",
-                "do",
-                "get",
-                "go",
-                "handle",
-                "hit",
-                "land",
-                "live",
-                "lose",
-                "play",
-                "sit",
-                "stay",
-                "win",
-            }
-        ),
         # The rule reports these vague verbs only with a subject before the verb and a direct
         # object. A status has no subject, as in "Done on 2026-11-20". An ellipsis has no subject
         # before its verb, as in "and so does the log".
         vague_verb_object_required=frozenset({"do"}),
-        # Phrasal verbs, each written as a verb lemma and its particle, such as "deal with".
-        vague_phrasal_verbs=frozenset(
-            {
-                "boil down",
-                "come up",
-                "deal with",
-                "end up",
-                "figure out",
-                "show up",
-                "turn out",
-                "work out",
-            }
-        ),
-        # Verbs that name a thought, a wish or speech. With a subject other than a person, such
-        # a verb personifies the subject. The oikos rule `precise-over-vague-terms` governs this
-        # construction.
-        mental_state_verb_lemmas=frozenset(
-            {
-                "believe",
-                "care",
-                "complain",
-                "feel",
-                "forget",
-                "hate",
-                "hope",
-                "know",
-                "like",
-                "love",
-                "prefer",
-                "remember",
-                "say",
-                "see",
-                "tell",
-                "think",
-                "trust",
-                "try",
-                "understand",
-                "want",
-                "wish",
-                "worry",
-            }
-        ),
-        # Subjects that denote persons or animals. The verbs of `mental_state_verb_lemmas` state
-        # facts about such subjects.
-        human_subject_terms=frozenset(
-            {
-                "agent",
-                "animal",
-                "author",
-                "collaborator",
-                "colleague",
-                "contributor",
-                "developer",
-                "editor",
-                "experimenter",
-                "he",
-                "human",
-                "i",
-                "listener",
-                "maintainer",
-                "monkey",
-                "mouse",
-                "observer",
-                "one",
-                "participant",
-                "people",
-                "person",
-                "rat",
-                "reader",
-                "researcher",
-                "reviewer",
-                "scientist",
-                "she",
-                "speaker",
-                "student",
-                "subject",
-                "teacher",
-                "they",
-                "user",
-                "we",
-                "who",
-                "writer",
-                "you",
-            }
-        ),
+        term_lists=ENGLISH_TERM_LISTS,
         indefinite_reference_terms=(
             "everything",
             "something",

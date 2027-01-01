@@ -28,3 +28,12 @@ Language-pack abstractions and the English implementation.
    :undoc-members:
    :show-inheritance:
 ```
+
+## Term lists
+
+```{eval-rst}
+.. automodule:: hermeneia.language.term_lists
+   :members:
+   :undoc-members:
+   :show-inheritance:
+```

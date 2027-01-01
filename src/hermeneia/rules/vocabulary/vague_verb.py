@@ -15,7 +15,7 @@ from hermeneia.rules.clauses import (
     prose_sentences,
     token_span,
 )
-from hermeneia.rules.common import option_terms
+from hermeneia.rules.common import selected_terms
 
 #: Dependencies that attach a particle to a verb, as in "end up" or "deal with".
 PARTICLE_DEPENDENCIES = frozenset({"prt", "prep"})
@@ -36,16 +36,19 @@ class VagueVerbRule(AnnotatedRule):
     - a verb in an inline code span;
     - a quoted verb: the text cites the verb.
 
-    A phrasal verb of the lexicon ``vague_phrasal_verbs`` matches through its particle. The option
-    ``extra_terms`` adds verb lemmas or phrasal verbs, and the option ``ignored_terms`` removes
-    entries from the lexicons.
+    The option ``terms`` names the term lists of the reported verbs: ``everyday-verbs`` and
+    ``phrasal-verbs``. A phrasal verb, written with a space, matches through its particle.
     """
+
+    term_list_options = ("terms",)
 
     metadata = replace(
         clause_metadata(
             "vocabulary.vague_verb",
             "Replace a vague or colloquial verb with the relation that holds",
-            options={"extra_terms": (), "ignored_terms": ()},
+            options={
+                "terms": {"lists": ("everyday-verbs", "phrasal-verbs"), "add": (), "remove": ()}
+            },
         ),
         evidence_fields=("check", "term"),
     )
@@ -66,10 +69,7 @@ class VagueVerbRule(AnnotatedRule):
             One finding per vague verb.
         """
         lexicons = ctx.language_pack.lexicons
-        extra = option_terms(self.settings.options.get("extra_terms"))
-        ignored = option_terms(self.settings.options.get("ignored_terms"))
-        entries = frozenset(lexicons.vague_verb_lemmas) | frozenset(lexicons.vague_phrasal_verbs)
-        entries = (entries | extra) - ignored
+        entries = selected_terms(ctx, self.settings, "terms")
         verbs = frozenset(entry for entry in entries if " " not in entry)
         phrasal = frozenset(entry for entry in entries if " " in entry)
         object_required = frozenset(lexicons.vague_verb_object_required)

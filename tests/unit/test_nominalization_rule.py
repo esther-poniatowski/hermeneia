@@ -109,36 +109,36 @@ def test_nominalization_rule_skips_nouns_that_no_verb_forms(
     assert _annotated_check(registry, language_pack, source) == []
 
 
-def test_nominalization_baseless_exception_can_be_disabled(registry, language_pack) -> None:
+def test_nominalization_exempt_lists_can_leave_out_a_category(registry, language_pack) -> None:
     violations = _annotated_check(
         registry,
         language_pack,
         OBJECT_NOUN_SENTENCES[0],
-        overrides={"allow_baseless_noun_exception": False},
+        overrides={"exempt": {"lists": ["property-nouns", "software-artifacts"]}},
     )
     assert [v.evidence.features["nominalization"] for v in violations] == ["session"]
 
 
-def test_nominalization_extra_baseless_nouns_extend_the_lexicon(registry, language_pack) -> None:
-    violations = _annotated_check(
-        registry,
-        language_pack,
-        PROCESS_NOUN_SENTENCES[1][1],
-        overrides={"extra_baseless_nouns": ["derivation"]},
+def test_nominalization_exempt_add_keeps_the_default_lists(registry, language_pack) -> None:
+    source = PROCESS_NOUN_SENTENCES[1][1]
+    assert (
+        _annotated_check(registry, language_pack, source, {"exempt": {"add": ["derivation"]}}) == []
     )
-    assert violations == []
+    # The default lists stay joined, since the override names the key ``add`` alone.
+    session = OBJECT_NOUN_SENTENCES[0]
+    assert (
+        _annotated_check(registry, language_pack, session, {"exempt": {"add": ["derivation"]}})
+        == []
+    )
 
 
-def test_nominalization_flags_documentation_unless_configured(registry, language_pack) -> None:
+def test_nominalization_exempts_software_artifacts_unless_removed(registry, language_pack) -> None:
     source = "The documentation of the module lists each command.\n"
-    assert len(_annotated_check(registry, language_pack, source)) == 1
-    configured = _annotated_check(
-        registry,
-        language_pack,
-        source,
-        overrides={"extra_lexicalized_nouns": ["documentation"]},
+    assert _annotated_check(registry, language_pack, source) == []
+    removed = _annotated_check(
+        registry, language_pack, source, overrides={"exempt": {"remove": ["documentation"]}}
     )
-    assert configured == []
+    assert [v.evidence.features["nominalization"] for v in removed] == ["documentation"]
 
 
 def test_indefinite_pronoun_moves_to_its_owning_rule(registry, language_pack) -> None:
@@ -150,9 +150,14 @@ def test_indefinite_pronoun_moves_to_its_owning_rule(registry, language_pack) ->
     assert [v.evidence.features["term"] for v in owner] == ["nothing"]
 
 
-def test_baseless_lexicon_holds_only_suffix_candidates(language_pack) -> None:
+EXEMPT_LISTS = ("property-nouns", "baseless-nouns", "software-artifacts")
+
+
+@pytest.mark.parametrize("name", EXEMPT_LISTS)
+def test_exempt_lists_hold_only_suffix_candidates(language_pack, name) -> None:
     lexicons = language_pack.lexicons
     suffixes = tuple(lexicons.nominalization_suffixes)
-    for noun in lexicons.nominalization_baseless_nouns:
+    for noun in lexicons.term_lists[name]:
         assert len(noun) >= 6 and noun.endswith(suffixes), noun
-        assert noun not in lexicons.nominalization_allowlist, noun
+        others = (lexicons.term_lists[other] for other in EXEMPT_LISTS if other != name)
+        assert all(noun not in words for words in others), noun

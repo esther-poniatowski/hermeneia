@@ -346,7 +346,7 @@ Bool option.
 
 <a id="hermeneia.rules.base.ResolvedProfile"></a>
 
-### *class* hermeneia.rules.base.ResolvedProfile(profile_name, audience, genre, section, register, language, strict_validation, enable_experimental, rules)
+### *class* hermeneia.rules.base.ResolvedProfile(profile_name, audience, genre, section, register, language, strict_validation, enable_experimental, rules, term_lists=<factory>)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -387,6 +387,26 @@ Resolvedprofile.
 <a id="hermeneia.rules.base.ResolvedProfile.rules"></a>
 
 #### rules *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [ResolvedRuleSettings](#hermeneia.rules.base.ResolvedRuleSettings)]*
+
+<a id="hermeneia.rules.base.ResolvedProfile.term_lists"></a>
+
+#### term_lists *: [Mapping](https://docs.python.org/3/library/typing.html#typing.Mapping)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]]*
+
+Term lists that the project adds to the catalog of its language pack.
+
+<a id="hermeneia.rules.base.ResolvedProfile.term_catalog"></a>
+
+#### term_catalog(language_pack)
+
+Return the term lists of the language pack with the lists of the project.
+
+* **Parameters:**
+  **language_pack** ([*LanguagePack*](language.md#hermeneia.language.base.LanguagePack)) – Language pack whose catalog the project lists extend.
+* **Returns:**
+  Term lists by name. A project list replaces no pack list. The project fills the pack
+  list `declared-terms`.
+* **Return type:**
+  [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 
 <a id="hermeneia.rules.base.ResolvedProfile.active_rules"></a>
 
@@ -509,6 +529,13 @@ Configured value for `metadata`.
 #### options_model *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[[type](https://docs.python.org/3/builtins/functions.html#type)[[object](https://docs.python.org/3/builtins/functions.html#object)] | [None](https://docs.python.org/3/builtins/constants.html#None)]* *= None*
 
 Configured value for `options_model`.
+
+<a id="hermeneia.rules.base.BaseRule.term_list_options"></a>
+
+#### term_list_options *: [ClassVar](https://docs.python.org/3/library/typing.html#typing.ClassVar)[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ()*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
 
 <a id="hermeneia.rules.base.BaseRule.__init__"></a>
 
@@ -779,6 +806,22 @@ Span from lines.
 * **Return type:**
   [Span](document.md#hermeneia.document.model.Span)
 
+<a id="hermeneia.rules.common.selected_terms"></a>
+
+### hermeneia.rules.common.selected_terms(ctx, settings, option)
+
+Return the words that one option of a rule selects from the term lists.
+
+* **Parameters:**
+  * **ctx** ([*RuleContext*](#hermeneia.rules.base.RuleContext)) – Rule evaluation context, whose profile and language pack hold the term lists.
+  * **settings** ([*ResolvedRuleSettings*](#hermeneia.rules.base.ResolvedRuleSettings)) – Settings of the rule, whose option `option` composes a word set.
+  * **option** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – Name of the option.
+* **Returns:**
+  The words that the option composes (see
+  [`hermeneia.language.term_lists.TermSelection`](language.md#hermeneia.language.term_lists.TermSelection)).
+* **Return type:**
+  [frozenset](https://docs.python.org/3/builtins/stdtypes.html#frozenset)[[str](https://docs.python.org/3/builtins/stdtypes.html#str)]
+
 <a id="module-hermeneia.rules.loader"></a>
 
 <a id="loader"></a>
@@ -982,6 +1025,21 @@ A code span quotes material and states no claim. A paragraph masks its code span
 nodes, whereas a table cell keeps their backticks in its text, so a token preceded by an odd
 number of backticks lies inside a span.
 
+<a id="hermeneia.rules.clauses.QUOTATION_MARKS"></a>
+
+### hermeneia.rules.clauses.QUOTATION_MARKS *= ('"', '“', '”')*
+
+Straight and typographic double quotes. Each mark opens or closes a quoted passage.
+
+<a id="hermeneia.rules.clauses.in_quotation"></a>
+
+### hermeneia.rules.clauses.in_quotation(sentence, token)
+
+Whether a token lies between double quotes.
+
+A quoted word is cited, not used, as in the example ‘avoid “good”’ of a rule. An odd number of
+quotes before the token places the token inside a quoted passage.
+
 <a id="hermeneia.rules.clauses.children"></a>
 
 ### hermeneia.rules.clauses.children(tokens, index)
@@ -1027,9 +1085,11 @@ Return the source span running from the token at `start` to the token at `end`.
 
 <a id="hermeneia.rules.clauses.finding"></a>
 
-### hermeneia.rules.clauses.finding(rule, span, message, check, tactic, confidence=0.75)
+### hermeneia.rules.clauses.finding(rule, span, message, check, tactic, confidence=0.75, features=None)
 
 Build a violation of a rule, with the check that fired and one rewrite tactic.
+
+`features` adds evidence, such as the matched term, to the name of the check.
 
 <a id="hermeneia.rules.clauses.clause_metadata"></a>
 

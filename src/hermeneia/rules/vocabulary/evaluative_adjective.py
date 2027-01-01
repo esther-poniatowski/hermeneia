@@ -14,7 +14,7 @@ from hermeneia.rules.clauses import (
     prose_sentences,
     token_span,
 )
-from hermeneia.rules.common import option_terms
+from hermeneia.rules.common import selected_terms
 
 #: Part-of-speech tags of a grading word. A noun such as "the common good" keeps the tag NOUN.
 GRADING_TAGS = frozenset({"ADJ", "ADV"})
@@ -25,20 +25,33 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
 
     The word judges an object against no stated criterion. The rule leaves out three constructions:
 
-    - a pair of the lexicon ``evaluative_technical_phrases``, such as "simple eigenvalue": the
-      pair names a technical property;
+    - a pair of the option ``exempt_phrases``, such as "simple eigenvalue": the pair names a
+      technical property or a position;
     - a word in an inline code span;
     - a quoted word: the text cites the word.
 
-    The option ``extra_terms`` adds words to the lexicon ``evaluative_terms``, and the option
-    ``ignored_terms`` removes words from it.
+    The option ``terms`` names the term lists of the reported words: ``quality-judgments``,
+    ``ease-judgments`` and ``appeal-judgments``.
     """
+
+    term_list_options = ("terms", "exempt_phrases")
 
     metadata = replace(
         clause_metadata(
             "vocabulary.evaluative_adjective",
             "Replace an evaluative adjective with the criterion or the measured property",
-            options={"extra_terms": (), "ignored_terms": ()},
+            options={
+                "terms": {
+                    "lists": ("quality-judgments", "ease-judgments", "appeal-judgments"),
+                    "add": (),
+                    "remove": (),
+                },
+                "exempt_phrases": {
+                    "lists": ("math-phrases", "software-phrases", "position-phrases"),
+                    "add": (),
+                    "remove": (),
+                },
+            },
         ),
         evidence_fields=("check", "term"),
     )
@@ -58,12 +71,8 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
         list[Violation]
             One finding per evaluative word.
         """
-        lexicons = ctx.language_pack.lexicons
-        terms = (
-            frozenset(lexicons.evaluative_terms)
-            | option_terms(self.settings.options.get("extra_terms"))
-        ) - option_terms(self.settings.options.get("ignored_terms"))
-        technical = frozenset(lexicons.evaluative_technical_phrases)
+        terms = selected_terms(ctx, self.settings, "terms")
+        technical = selected_terms(ctx, self.settings, "exempt_phrases")
         violations = []
         for _block, _position, sentence in prose_sentences(doc):
             tokens = sentence.tokens

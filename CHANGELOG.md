@@ -6,19 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed (term lists)
+
+- **Breaking:** five rules compose their word sets from named term lists. Each option that composes a word set takes three keys: `lists` names the joined lists, `add` adds words and `remove` removes words. An override with the key `add` alone keeps the default lists. These options replace the former options of the lexicons:
+  - `vocabulary.nominalization`: `exempt` replaces `allow_lexicalized_noun_exception` and `extra_lexicalized_nouns`;
+  - `vocabulary.stacked_nominalization_chain`: `exempt`, with the default lists of `vocabulary.nominalization`;
+  - `vocabulary.evaluative_adjective`: `terms` and `exempt_phrases`;
+  - `vocabulary.vague_verb`: `terms`;
+  - `vocabulary.anthropomorphic_verb`: `terms` and `human_subjects`.
+- The English pack holds the term lists by category, such as `baseless-nouns` or `speech-verbs`. Each list gathers words that share one property.
+- The key `term_lists` of the configuration adds the lists of a project. An option joins a project list by its name, as it joins the lists of the pack. Before any document is read, the profile refuses an unknown list, and a project list that takes the name of a pack list.
+- The terms of `terminology.terms` fill the list `declared-terms`. Both rules of process nouns join this list by default.
+
 ### Added (familiar register)
 
-Three rules report constructions of the familiar register, at severity `warning`. The three rules join no profile, and a project enables each rule with `enabled: true` in the override of the rule. The options `extra_terms` and `ignored_terms` of each rule add and remove entries of its lexicon. Each rule leaves out a quoted word, since the text only cites that word.
+Three rules report constructions of the familiar register, at severity `warning`. The three rules join no profile, and a project enables each rule with `enabled: true` in the override of the rule. The option `terms` of each rule selects the reported words. Each rule leaves out a quoted word, since the text only cites that word.
 
 - `vocabulary.evaluative_adjective`: an adjective or an adverb that judges an object against no stated criterion, such as "good", "easy" or "elegant". A technical pair, such as "simple eigenvalue", is left out.
 - `vocabulary.vague_verb`: an everyday verb in place of a precise verb, such as "go", "stay" or "end up". The verb "do" is reported only with a subject before it and a direct object, as in "the vault does the same".
-- `vocabulary.anthropomorphic_verb`: a verb that attributes a mind or a voice to a subject other than a person, such as "the rule says" or "the parser wants". The option `extra_human_subjects` adds the names of persons.
+- `vocabulary.anthropomorphic_verb`: a verb that attributes a mind or a voice to a subject other than a person, such as "the rule says" or "the parser wants". The option `human_subjects` selects the subjects that count as persons, and its key `add` takes the names of persons.
 
 ### Changed (process nouns)
 
-- `vocabulary.nominalization` skips 31 nouns that no verb of the same meaning forms, such as "session", "version" or "environment". The option `allow_baseless_noun_exception: false` restores the findings on these nouns, and the option `extra_baseless_nouns` adds nouns.
+- `vocabulary.nominalization` skips the nouns that no verb of the same meaning forms, such as "session", "version" or "environment", through the term list `baseless-nouns`.
 - `vocabulary.nominalization` skips the indefinite pronouns, because `vocabulary.indefinite_reference` reports them.
-- **Breaking:** the English pack no longer exempts the nouns "documentation", "implementation" and "configuration". When a project names these artifacts as objects, it lists the nouns in the option `extra_lexicalized_nouns`.
+- The nouns "documentation", "implementation" and "configuration" move to the term list `software-artifacts`. The rule joins this list by default.
 
 ### Fixed (rule activation)
 

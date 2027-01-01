@@ -15,7 +15,7 @@ from hermeneia.rules.base import (
     Tractability,
     Violation,
 )
-from hermeneia.rules.common import iter_sentences, option_terms, upstream_limits
+from hermeneia.rules.common import iter_sentences, selected_terms, upstream_limits
 
 SUBJECT_OBJECT_DEPENDENCIES = frozenset(
     {"nsubj", "nsubjpass", "csubj", "obj", "dobj", "pobj", "attr"}
@@ -23,9 +23,30 @@ SUBJECT_OBJECT_DEPENDENCIES = frozenset(
 HIGH_NOISE_SUFFIXES = frozenset({"al", "ing"})
 ADJECTIVE_POSITION_DEPENDENCIES = frozenset({"amod", "compound"})
 
+#: Both rules of process nouns exempt the nouns of these term lists by default. The chain rule
+#: `vocabulary.stacked_nominalization_chain` reads this constant, so both rules count the same
+#: process nouns.
+PROCESS_NOUN_EXEMPTIONS = (
+    "property-nouns",
+    "baseless-nouns",
+    "software-artifacts",
+    "declared-terms",
+)
+
 
 class NominalizationRule(AnnotatedRule):
-    """Nominalizationrule."""
+    """Report a process noun whose verb can carry the claim.
+
+    A candidate noun ends in a suffix of ``nominalization_suffixes``. The option ``exempt`` names
+    the term lists of skipped nouns. By default, the option joins four lists:
+
+    - ``property-nouns``, the nouns of a mathematical property;
+    - ``baseless-nouns``, the nouns without a verb of the same sense;
+    - ``software-artifacts``, the products of software work;
+    - ``declared-terms``, the terms of ``terminology.terms``.
+    """
+
+    term_list_options = ("exempt",)
 
     metadata = RuleMetadata(
         rule_id="vocabulary.nominalization",
@@ -37,10 +58,7 @@ class NominalizationRule(AnnotatedRule):
         supported_languages=frozenset({"en"}),
         default_options={
             "allow_adjective_position_exception": True,
-            "allow_lexicalized_noun_exception": True,
-            "extra_lexicalized_nouns": (),
-            "allow_baseless_noun_exception": True,
-            "extra_baseless_nouns": (),
+            "exempt": {"lists": PROCESS_NOUN_EXEMPTIONS, "add": (), "remove": ()},
         },
         abstain_when_flags=frozenset({"heavy_math_masking", "symbol_dense_sentence"}),
         evidence_fields=("nominalization", "support_verb", "signal_type"),
@@ -65,26 +83,10 @@ class NominalizationRule(AnnotatedRule):
             "allow_adjective_position_exception",
             True,
         )
-        allow_lexicalized_noun_exception = self.settings.bool_option(
-            "allow_lexicalized_noun_exception",
-            True,
-        )
         suffixes = tuple(
             suffix.lower() for suffix in ctx.language_pack.lexicons.nominalization_suffixes
         )
-        allowlist = (
-            frozenset(term.lower() for term in ctx.language_pack.lexicons.nominalization_allowlist)
-            if allow_lexicalized_noun_exception
-            else frozenset()
-        )
-        allowlist = allowlist | option_terms(
-            self.settings.options.get("extra_lexicalized_nouns")
-        )
-        if self.settings.bool_option("allow_baseless_noun_exception", True):
-            allowlist = allowlist | frozenset(
-                term.lower() for term in ctx.language_pack.lexicons.nominalization_baseless_nouns
-            )
-        allowlist = allowlist | option_terms(self.settings.options.get("extra_baseless_nouns"))
+        allowlist = selected_terms(ctx, self.settings, "exempt")
         # The indefinite pronouns end in -ing. Their repair belongs to
         # `vocabulary.indefinite_reference`. A second finding would cite a rule that does not
         # govern them.

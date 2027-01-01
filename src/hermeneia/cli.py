@@ -23,7 +23,6 @@ from hermeneia.document.markdown import MarkdownDocumentParser
 from hermeneia.document.model import SourceKind
 from hermeneia.document.structured import project, project_frontmatter, source_kind
 from hermeneia.infrastructure.changes import changed_files, changed_lines, replaced_lines
-from hermeneia.language.base import LanguagePack
 from hermeneia.report.annotations import build_excerpt
 from hermeneia.report.sarif import sarif_log
 from hermeneia.rules.base import Severity, SuggestionMode, Violation
@@ -169,10 +168,7 @@ def cli_lint(
             load_external_rules(module_name, registry)
 
         language_registry = LanguageRegistry()
-        language_pack = _with_terms(
-            language_registry.get(project_config.language.code),
-            frozenset(term.lower() for term in project_config.terminology.terms),
-        )
+        language_pack = language_registry.get(project_config.language.code)
         resolved_profile = ProfileResolver(registry).resolve(
             project_config,
             language_pack,
@@ -275,17 +271,6 @@ def main_callback(
         Whether to print the version and exit; handled by ``_print_version``.
     """
     _ = version
-
-
-def _with_terms(language_pack: LanguagePack, terms: frozenset[str]) -> LanguagePack:
-    """Return a language pack reading the terms of a project as named quantities."""
-    if not terms:
-        return language_pack
-    lexicons = dataclasses.replace(
-        language_pack.lexicons,
-        nominalization_allowlist=language_pack.lexicons.nominalization_allowlist | terms,
-    )
-    return dataclasses.replace(language_pack, lexicons=lexicons)
 
 
 def _collect_inputs(

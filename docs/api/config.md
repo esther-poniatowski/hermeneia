@@ -331,17 +331,17 @@ Bases: `_ConfigModel`
 
 Suggestionconfig.
 
-<a id="hermeneia.config.schema.SuggestionConfig.model_config"></a>
-
-#### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
-
-Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
-
 <a id="hermeneia.config.schema.SuggestionConfig.enabled"></a>
 
 #### enabled *: StrictBool*
 
 Whether the feature is enabled.
+
+<a id="hermeneia.config.schema.SuggestionConfig.model_config"></a>
+
+#### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
+
+Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
 
 <a id="hermeneia.config.schema.SuggestionConfig.default_mode"></a>
 
@@ -432,7 +432,7 @@ The terms, one word each, since the rules compare single words.
 
 <a id="hermeneia.config.schema.ProjectConfig"></a>
 
-### *class* hermeneia.config.schema.ProjectConfig(\*, profile=<factory>, language=<factory>, runtime=<factory>, rules=<factory>, scoring=<factory>, suggestions=<factory>, reporting=<factory>, inputs=<factory>, terminology=<factory>)
+### *class* hermeneia.config.schema.ProjectConfig(\*, term_lists=<factory>, profile=<factory>, language=<factory>, runtime=<factory>, rules=<factory>, scoring=<factory>, suggestions=<factory>, reporting=<factory>, inputs=<factory>, terminology=<factory>)
 
 Bases: `_ConfigModel`
 
@@ -443,6 +443,12 @@ Projectconfig.
 #### model_config *: ClassVar[ConfigDict]* *= {'extra': 'forbid', 'frozen': True}*
 
 Configuration for the model, should be a dictionary conforming to [ConfigDict][pydantic.config.ConfigDict].
+
+<a id="hermeneia.config.schema.ProjectConfig.term_lists"></a>
+
+#### term_lists *: [dict](https://docs.python.org/3/builtins/stdtypes.html#dict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]*
+
+Term lists of the project, by name, which the rules select beside the lists of the pack.
 
 <a id="hermeneia.config.schema.ProjectConfig.profile"></a>
 

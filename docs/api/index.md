@@ -15,6 +15,7 @@
   * [Base](language.md#module-hermeneia.language.base)
   * [English pack](language.md#module-hermeneia.language.en)
   * [Registry](language.md#module-hermeneia.language.registry)
+  * [Term lists](language.md#module-hermeneia.language.term_lists)
 * [Document](document.md)
   * [Model](document.md#module-hermeneia.document.model)
   * [Markdown parser](document.md#module-hermeneia.document.markdown)

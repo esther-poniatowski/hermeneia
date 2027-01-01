@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import Iterable, Sequence
 
+from hermeneia.language.term_lists import parse_selection
 from hermeneia.document.model import (
     Block,
     BlockKind,
@@ -329,29 +330,23 @@ def span_from_lines(start_line: SourceLine, end_line: SourceLine | None = None) 
     )
 
 
-def option_terms(raw: object) -> frozenset[str]:
-    """Return the lowercase terms of a string or of a sequence of strings.
+def selected_terms(ctx, settings, option: str) -> frozenset[str]:
+    """Return the words that one option of a rule selects from the term lists.
 
-    Another type of value yields no term. An absent value leaves a lexicon unchanged for the same
-    reason.
+    Parameters
+    ----------
+    ctx : RuleContext
+        Rule evaluation context, whose profile and language pack hold the term lists.
+    settings : ResolvedRuleSettings
+        Settings of the rule, whose option ``option`` composes a word set.
+    option : str
+        Name of the option.
 
-    Examples
-    --------
-    >>> sorted(option_terms(["Session", " version "]))
-    ['session', 'version']
-    >>> option_terms(None)
-    frozenset()
+    Returns
+    -------
+    frozenset[str]
+        The words that the option composes (see
+        :class:`hermeneia.language.term_lists.TermSelection`).
     """
-    if raw is None:
-        return frozenset()
-    if isinstance(raw, str):
-        value = raw.strip().lower()
-        return frozenset({value}) if value else frozenset()
-    if not isinstance(raw, (list, tuple, set, frozenset)):
-        return frozenset()
-    values: set[str] = set()
-    for item in raw:
-        value = str(item).strip().lower()
-        if value:
-            values.add(value)
-    return frozenset(values)
+    selection = parse_selection(settings.options.get(option), option=option)
+    return selection.resolve(ctx.profile.term_catalog(ctx.language_pack))

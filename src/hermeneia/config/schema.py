@@ -15,6 +15,7 @@ from pydantic import (
 )
 
 from hermeneia.config.defaults import DEFAULT_PROFILE
+from hermeneia.language.term_lists import LIST_NAME_PATTERN
 from hermeneia.rules.base import Severity
 
 
@@ -185,6 +186,22 @@ class TerminologyConfig(_ConfigModel):
 
 class ProjectConfig(_ConfigModel):
     """Projectconfig."""
+
+    term_lists: dict[str, tuple[str, ...]] = Field(default_factory=dict)
+    """Term lists of the project, by name, which the rules select beside the lists of the pack."""
+
+    @field_validator("term_lists")
+    @classmethod
+    def _validate_term_list_names(
+        cls, raw: dict[str, tuple[str, ...]]
+    ) -> dict[str, tuple[str, ...]]:
+        """Validate the names of the term lists."""
+        malformed = sorted(name for name in raw if not LIST_NAME_PATTERN.match(name))
+        if malformed:
+            raise ValueError(
+                f"term list names must be lowercase words joined by '-', not {malformed}"
+            )
+        return raw
 
     profile: ProfileConfig = Field(default_factory=ProfileConfig)
     """Configured value for ``profile``."""

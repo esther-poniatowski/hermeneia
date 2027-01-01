@@ -72,6 +72,7 @@ def test_evaluative_adjective_fires(registry, language_pack, source, term) -> No
         "The right-hand side holds the source term.",
         "The second bound is difficult to reach.",
         "The method is powerful on sparse data.",
+        "The gain over the baseline is modest.",
     ),
 )
 def test_evaluative_adjective_passes(registry, language_pack, source) -> None:
@@ -81,9 +82,11 @@ def test_evaluative_adjective_passes(registry, language_pack, source) -> None:
 def test_evaluative_adjective_options(registry, language_pack) -> None:
     simple = "The design is simple."
     assert _terms(registry, language_pack, EVALUATIVE, simple) == ["simple"]
-    assert _terms(registry, language_pack, EVALUATIVE, simple, {"ignored_terms": ["simple"]}) == []
+    assert (
+        _terms(registry, language_pack, EVALUATIVE, simple, {"terms": {"remove": ["simple"]}}) == []
+    )
     clean = "The working tree is clean."
-    assert _terms(registry, language_pack, EVALUATIVE, clean, {"extra_terms": ["clean"]}) == [
+    assert _terms(registry, language_pack, EVALUATIVE, clean, {"terms": {"add": ["clean"]}}) == [
         "clean"
     ]
 
@@ -126,9 +129,9 @@ def test_vague_verb_passes(registry, language_pack, source) -> None:
 
 def test_vague_verb_options(registry, language_pack) -> None:
     source = "The file lives in the docs folder."
-    assert _terms(registry, language_pack, VAGUE, source, {"ignored_terms": ["live"]}) == []
+    assert _terms(registry, language_pack, VAGUE, source, {"terms": {"remove": ["live"]}}) == []
     source = "The key takes the value true."
-    assert _terms(registry, language_pack, VAGUE, source, {"extra_terms": ["take"]}) == ["take"]
+    assert _terms(registry, language_pack, VAGUE, source, {"terms": {"add": ["take"]}}) == ["take"]
 
 
 @pytest.mark.parametrize(
@@ -154,6 +157,7 @@ def test_anthropomorphic_verb_fires(registry, language_pack, source, term) -> No
         "The function expects a sorted list.",
         "The solver assumes a convex loss.",
         "The parser intends each key as a path.",
+        "The model understands negation after the second layer.",
         "The value is known before the run.",
         'The rule rewrites "the parser wants a string".',
     ),
@@ -165,5 +169,5 @@ def test_anthropomorphic_verb_passes(registry, language_pack, source) -> None:
 def test_anthropomorphic_verb_accepts_named_persons(registry, language_pack) -> None:
     source = "Dehaene says that the code is sparse."
     assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == ["say"]
-    options = {"extra_human_subjects": ["Dehaene"]}
+    options = {"human_subjects": {"add": ["Dehaene"]}}
     assert _terms(registry, language_pack, ANTHROPOMORPHIC, source, options) == []

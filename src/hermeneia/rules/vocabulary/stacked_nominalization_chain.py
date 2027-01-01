@@ -15,7 +15,8 @@ from hermeneia.rules.base import (
     Tractability,
     Violation,
 )
-from hermeneia.rules.common import iter_sentences
+from hermeneia.rules.common import iter_sentences, selected_terms
+from hermeneia.rules.vocabulary.nominalization import PROCESS_NOUN_EXEMPTIONS
 
 WORD_RE = re.compile(r"\b[A-Za-z][A-Za-z0-9-]*\b")
 CHAIN_CONNECTORS = frozenset({"of", "and", "the", "for", "to", "in", "with"})
@@ -25,6 +26,8 @@ HIGH_NOISE_SUFFIXES = frozenset({"al", "ing"})
 class StackedNominalizationChainRule(AnnotatedRule):
     """Stackednominalizationchainrule."""
 
+    term_list_options = ("exempt",)
+
     metadata = RuleMetadata(
         rule_id="vocabulary.stacked_nominalization_chain",
         label="Avoid stacked nominalization chains",
@@ -33,7 +36,10 @@ class StackedNominalizationChainRule(AnnotatedRule):
         kind=RuleKind.HARD_CONSTRAINT,
         default_severity=Severity.ERROR,
         supported_languages=frozenset({"en"}),
-        default_options={"min_chain": 3},
+        default_options={
+            "min_chain": 3,
+            "exempt": {"lists": PROCESS_NOUN_EXEMPTIONS, "add": (), "remove": ()},
+        },
         evidence_fields=("chain_length", "nominalizations"),
     )
 
@@ -56,9 +62,7 @@ class StackedNominalizationChainRule(AnnotatedRule):
         suffixes = tuple(
             suffix.lower() for suffix in ctx.language_pack.lexicons.nominalization_suffixes
         )
-        allowlist = frozenset(
-            term.lower() for term in ctx.language_pack.lexicons.nominalization_allowlist
-        )
+        allowlist = selected_terms(ctx, self.settings, "exempt")
         violations: list[Violation] = []
         for sentence in iter_sentences(doc):
             chain = _largest_chain(

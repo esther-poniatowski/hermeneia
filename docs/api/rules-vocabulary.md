@@ -459,17 +459,40 @@ Register.
 
 Nominalization diagnostics with hard-blocker process-noun signals.
 
+<a id="hermeneia.rules.vocabulary.nominalization.PROCESS_NOUN_EXEMPTIONS"></a>
+
+### hermeneia.rules.vocabulary.nominalization.PROCESS_NOUN_EXEMPTIONS *= ('property-nouns', 'baseless-nouns', 'software-artifacts', 'declared-terms')*
+
+Both rules of process nouns exempt the nouns of these term lists by default. The chain rule
+vocabulary.stacked_nominalization_chain reads this constant, so both rules count the same
+process nouns.
+
 <a id="hermeneia.rules.vocabulary.nominalization.NominalizationRule"></a>
 
 ### *class* hermeneia.rules.vocabulary.nominalization.NominalizationRule(settings)
 
 Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
-Nominalizationrule.
+Report a process noun whose verb can carry the claim.
+
+A candidate noun ends in a suffix of `nominalization_suffixes`. The option `exempt` names
+the term lists of skipped nouns. By default, the option joins four lists:
+
+- `property-nouns`, the nouns of a mathematical property;
+- `baseless-nouns`, the nouns without a verb of the same sense;
+- `software-artifacts`, the products of software work;
+- `declared-terms`, the terms of `terminology.terms`.
+
+<a id="hermeneia.rules.vocabulary.nominalization.NominalizationRule.term_list_options"></a>
+
+#### term_list_options *: ClassVar[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ('exempt',)*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
 
 <a id="hermeneia.rules.vocabulary.nominalization.NominalizationRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.nominalization', label='Nominalization obscures direct action', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'allow_adjective_position_exception': True, 'allow_lexicalized_noun_exception': True, 'extra_lexicalized_nouns': ()}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('nominalization', 'support_verb', 'signal_type'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.nominalization', label='Nominalization obscures direct action', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'allow_adjective_position_exception': True, 'exempt': {'lists': ('property-nouns', 'baseless-nouns', 'software-artifacts', 'declared-terms'), 'add': (), 'remove': ()}}, profiles_active=frozenset(), abstain_when_flags=frozenset({'symbol_dense_sentence', 'heavy_math_masking'}), evidence_fields=('nominalization', 'support_verb', 'signal_type'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 
@@ -648,9 +671,16 @@ Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
 Stackednominalizationchainrule.
 
+<a id="hermeneia.rules.vocabulary.stacked_nominalization_chain.StackedNominalizationChainRule.term_list_options"></a>
+
+#### term_list_options *: ClassVar[[tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), ...]]* *= ('exempt',)*
+
+Options whose value selects term lists, checked against the catalog when the profile
+resolves.
+
 <a id="hermeneia.rules.vocabulary.stacked_nominalization_chain.StackedNominalizationChainRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.stacked_nominalization_chain', label='Avoid stacked nominalization chains', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'min_chain': 3}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('chain_length', 'nominalizations'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='vocabulary.stacked_nominalization_chain', label='Avoid stacked nominalization chains', layer=<Layer.SURFACE_STYLE: 'surface_style'>, tractability=<Tractability.CLASS_B: 'class_b'>, kind=<RuleKind.HARD_CONSTRAINT: 'hard_constraint'>, default_severity=<Severity.ERROR: 'error'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'min_chain': 3, 'exempt': {'lists': ('property-nouns', 'baseless-nouns', 'software-artifacts', 'declared-terms'), 'add': (), 'remove': ()}}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('chain_length', 'nominalizations'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 

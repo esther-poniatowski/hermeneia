@@ -27,7 +27,7 @@ def _annotate(
     return SpaCyDocumentAnnotator(language_pack.parser_model).annotate(document, profile).document
 
 
-def test_nominalization_rule_can_disable_lexicalized_exception(registry, language_pack) -> None:
+def test_nominalization_rule_can_empty_its_exemptions(registry, language_pack) -> None:
     source = "The uniqueness is clear.\n"
     document = _parse(language_pack, source)
 
@@ -43,11 +43,7 @@ def test_nominalization_rule_can_disable_lexicalized_exception(registry, languag
         {
             "rules": {
                 "active": ["vocabulary.nominalization"],
-                "overrides": {
-                    "vocabulary.nominalization": {
-                        "options": {"allow_lexicalized_noun_exception": False}
-                    }
-                },
+                "overrides": {"vocabulary.nominalization": {"options": {"exempt": {"lists": []}}}},
             }
         }
     )
@@ -85,7 +81,7 @@ def test_nominalization_rule_can_disable_adjective_position_exception(
                     "vocabulary.nominalization": {
                         "options": {
                             "allow_adjective_position_exception": False,
-                            "allow_lexicalized_noun_exception": False,
+                            "exempt": {"lists": []},
                         }
                     }
                 },

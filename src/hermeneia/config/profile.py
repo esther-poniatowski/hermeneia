@@ -10,6 +10,7 @@ from hermeneia.config.schema import ProjectConfig, RuleOverrideConfig
 from hermeneia.document.model import BlockKind
 from hermeneia.engine.registry import RuleRegistry
 from hermeneia.language.base import LanguagePack
+from hermeneia.language.term_lists import TermListError, parse_selection, project_catalog
 from hermeneia.rules.base import ResolvedProfile, ResolvedRuleSettings, Severity
 
 COMMA_SEPARATOR = ", "
@@ -72,6 +73,15 @@ class ProfileResolver:
         explicit_rule_ids = self._explicit_rule_ids(config, cli)
 
         active_rule_ids = self._resolve_active_rules(config, preset, cli)
+        try:
+            term_lists = project_catalog(
+                language_pack.lexicons.term_lists,
+                config.term_lists,
+                frozenset(config.terminology.terms),
+            )
+        except TermListError as exc:
+            raise ValueError(str(exc)) from exc
+        catalog = {**language_pack.lexicons.term_lists, **term_lists}
         resolved_rules: dict[str, ResolvedRuleSettings] = {}
         for rule_id in active_rule_ids:
             registration = self._registry.get(rule_id)
@@ -107,6 +117,7 @@ class ProfileResolver:
             options = _validate_options_model(
                 rule_id, registration.rule_cls, merged_options
             )
+            _validate_term_selections(rule_id, registration.rule_cls, options, catalog)
             resolved_rules[rule_id] = ResolvedRuleSettings(
                 metadata=registration.metadata,
                 enabled=merged.enabled if merged.enabled is not None else True,
@@ -132,6 +143,7 @@ class ProfileResolver:
             strict_validation=config.runtime.strict_validation,
             enable_experimental=self._experimental_enabled(config, cli),
             rules=resolved_rules,
+            term_lists=term_lists,
         )
 
     def _resolve_preset(self, profile_name: str) -> ProfilePreset:
@@ -422,6 +434,21 @@ def _string_tuple(raw: object, field_label: str) -> tuple[str, ...]:
     if not all(isinstance(item, str) for item in raw):
         raise ValueError(f"{field_label} must be a sequence of strings")
     return tuple(raw)
+
+
+def _validate_term_selections(
+    rule_id: str,
+    rule_cls: type[object],
+    options: Mapping[str, object],
+    catalog: Mapping[str, frozenset[str]],
+) -> None:
+    """Raise when a term-list option of a rule names a list outside the catalog."""
+    for option in getattr(rule_cls, "term_list_options", ()):
+        try:
+            selection = parse_selection(options.get(option), option=option)
+            selection.resolve(catalog)
+        except TermListError as exc:
+            raise ValueError(f"Invalid options for rule '{rule_id}': {exc}") from exc
 
 
 def _validate_options_model(
