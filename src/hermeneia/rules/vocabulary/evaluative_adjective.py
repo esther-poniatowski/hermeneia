@@ -9,10 +9,8 @@ from hermeneia.rules.clauses import (
     children,
     clause_metadata,
     finding,
-    in_inline_code,
-    in_quotation,
     lemma,
-    prose_sentences,
+    register_tokens,
     token_span,
 )
 from hermeneia.rules.common import selected_terms
@@ -83,34 +81,31 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
         degrees = comparatives | lists.get("superlative-judgments", frozenset())
         relations = lists.get("comparison-verbs", frozenset())
         violations = []
-        for _block, _position, sentence in prose_sentences(doc):
-            tokens = sentence.tokens
-            for index, token in enumerate(tokens):
-                if (token.pos or "").upper() not in GRADING_TAGS:
-                    continue
-                term = token.text.lower()
-                if term not in terms and lemma(token) not in terms:
-                    continue
-                if term in comparatives and _has_complement(tokens, index):
-                    continue
-                if term in degrees and _has_target(tokens, index, relations):
-                    continue
-                if _spatial(tokens, index, lists) or _technical(tokens, index, technical):
-                    continue
-                if in_inline_code(sentence, token) or in_quotation(sentence, token):
-                    continue
-                violations.append(
-                    finding(
-                        self,
-                        token_span(tokens, index, index),
-                        f"'{token.text}' judges the object against no stated criterion: name the "
-                        "criterion, or the property and the value that the object reaches.",
-                        "evaluative_term",
-                        "State the criterion and the measured value, or remove the judgment.",
-                        confidence=0.6,
-                        features={"term": term},
-                    )
+        for tokens, index in register_tokens(doc):
+            token = tokens[index]
+            if (token.pos or "").upper() not in GRADING_TAGS:
+                continue
+            term = token.text.lower()
+            if term not in terms and lemma(token) not in terms:
+                continue
+            if term in comparatives and _has_complement(tokens, index):
+                continue
+            if term in degrees and _has_target(tokens, index, relations):
+                continue
+            if _spatial(tokens, index, lists) or _technical(tokens, index, technical):
+                continue
+            violations.append(
+                finding(
+                    self,
+                    token_span(tokens, index, index),
+                    f"'{token.text}' judges the object against no stated criterion: name the "
+                    "criterion, or the property and the value that the object reaches.",
+                    "evaluative_term",
+                    "State the criterion and the measured value, or remove the judgment.",
+                    confidence=0.6,
+                    features={"term": term},
                 )
+            )
         return violations
 
 

@@ -302,3 +302,52 @@ def test_subject_verb_exemption(registry, language_pack):
     assert _terms(
         registry, language_pack, ANTHROPOMORPHIC, "The parser prefers a string.", options
     ) == ["prefer"]
+
+
+@pytest.mark.parametrize(
+    ("rule", "option", "nearby", "term"),
+    (
+        (VAGUE, "I do not do it.", "The script does the conversion.", "do"),
+        (EVALUATIVE, "I find it easier.", "The task is easier.", "easier"),
+        (ANTHROPOMORPHIC, "The model wants a string.", "The parser wants a string.", "want"),
+    ),
+)
+def test_questionnaire_response(registry, language_pack, rule, option, nearby, term):
+    source = f"# Questionnaire\n\n□ {option}\n\n{nearby}"
+    assert _terms(registry, language_pack, rule, source) == [term]
+    assert _terms(registry, language_pack, rule, f"# Checklist\n\n□ {nearby}") == [term]
+
+
+def test_questionnaire_response_boundaries(registry, language_pack):
+    source = (
+        "# Questionnaire\n\n"
+        "□ Block immediately and move on to something else\n"
+        "□ Try one or two leads then give up quickly\n"
+        "□ Search for several minutes before giving up\n\n"
+        "The parser tries a second path."
+    )
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == ["try"]
+    example = (
+        "# Questionnaire\n\n"
+        "- □ I find it easier.\n"
+        "  *Example: The estimator performs better.*"
+    )
+    assert _terms(registry, language_pack, EVALUATIVE, example) == ["better"]
+    table = "# Questionnaire\n\n| Answer | Comment |\n|---|---|\n| □ I find it easier | The easy option |"
+    assert _terms(registry, language_pack, EVALUATIVE, table) == ["easy"]
+    checklist = "# Questionnaire\n\n□ I find it easier.\n\n# Checklist\n\n□ The task is easier."
+    assert _terms(registry, language_pack, EVALUATIVE, checklist) == ["easier"]
+
+
+@pytest.mark.parametrize(
+    ("rule", "option", "nearby", "term"),
+    (
+        (EVALUATIVE, "The upper-right cell", "The easy option", "easy"),
+        (VAGUE, "The file is lost", "The file lives in the docs folder", "live"),
+        (ANTHROPOMORPHIC, "Try a second path", "The parser wants a string", "want"),
+    ),
+)
+@pytest.mark.parametrize("layout", ("# {}", "- {}", "| Result |\n|---|\n| {} |"))
+def test_register_positions(registry, language_pack, rule, option, nearby, term, layout):
+    assert _terms(registry, language_pack, rule, layout.format(option)) == []
+    assert _terms(registry, language_pack, rule, layout.format(nearby)) == [term]

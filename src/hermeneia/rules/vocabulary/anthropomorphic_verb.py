@@ -10,10 +10,8 @@ from hermeneia.rules.clauses import (
     clause_metadata,
     finding,
     first_word,
-    in_inline_code,
-    in_quotation,
     lemma,
-    prose_sentences,
+    register_tokens,
     token_span,
 )
 from hermeneia.rules.common import selected_terms
@@ -83,41 +81,35 @@ class AnthropomorphicVerbRule(AnnotatedRule):
         persons = selected_terms(ctx, self.settings, "human_subjects")
         pairs = selected_terms(ctx, self.settings, "exempt_pairs")
         violations = []
-        for _block, _position, sentence in prose_sentences(doc):
-            tokens = sentence.tokens
-            for index, token in enumerate(tokens):
-                if (token.pos or "").upper() != "VERB" or lemma(token) not in verbs:
-                    continue
-                subject = next(
-                    (c for c in children(tokens, index) if tokens[c].dep == ACTIVE_SUBJECT), None
+        for tokens, index in register_tokens(doc):
+            token = tokens[index]
+            if (token.pos or "").upper() != "VERB" or lemma(token) not in verbs:
+                continue
+            subject = next(
+                (c for c in children(tokens, index) if tokens[c].dep == ACTIVE_SUBJECT), None
+            )
+            if subject is None or _introductory_subject(tokens, subject, index):
+                continue
+            name = tokens[subject].text.lower()
+            if name in persons or lemma(tokens[subject]) in persons:
+                continue
+            if f"{lemma(tokens[subject])} {lemma(token)}" in pairs:
+                continue
+            first, last = sorted((subject, index))
+            violations.append(
+                finding(
+                    self,
+                    token_span(tokens, first, last),
+                    f"'{token.text}' attributes a mental state or speech to "
+                    f"'{tokens[subject].text}', which is not a person: state the relation "
+                    "that the object bears.",
+                    "personified_subject",
+                    "Use the relation that the object bears, such as 'requires', 'predicts', "
+                    "'determines', 'reports' or 'accepts'.",
+                    confidence=0.6,
+                    features={"term": lemma(token), "subject": tokens[subject].text},
                 )
-                if (
-                    subject is None
-                    or _introductory_subject(tokens, subject, index)
-                    or in_inline_code(sentence, token)
-                    or in_quotation(sentence, token)
-                ):
-                    continue
-                name = tokens[subject].text.lower()
-                if name in persons or lemma(tokens[subject]) in persons:
-                    continue
-                if f"{lemma(tokens[subject])} {lemma(token)}" in pairs:
-                    continue
-                first, last = sorted((subject, index))
-                violations.append(
-                    finding(
-                        self,
-                        token_span(tokens, first, last),
-                        f"'{token.text}' attributes a mental state or speech to "
-                        f"'{tokens[subject].text}', which is not a person: state the relation "
-                        "that the object bears.",
-                        "personified_subject",
-                        "Use the relation that the object bears, such as 'requires', 'predicts', "
-                        "'determines', 'reports' or 'accepts'.",
-                        confidence=0.6,
-                        features={"term": lemma(token), "subject": tokens[subject].text},
-                    )
-                )
+            )
         return violations
 
 

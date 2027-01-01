@@ -7,6 +7,7 @@ their subjects in that tree, for the rules governing relative clauses and subjec
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Iterable, Mapping
 
@@ -65,14 +66,52 @@ class RelativeClause:
     subject: int | None
 
 
-def prose_sentences(doc: Document) -> Iterable[tuple[Block, int, Sentence]]:
+def prose_sentences(
+    doc: Document, *, include_headings: bool = False
+) -> Iterable[tuple[Block, int, Sentence]]:
     """Yield each prose sentence with its block and its position in that block."""
+    kinds = PROSE_BLOCKS | {BlockKind.HEADING} if include_headings else PROSE_BLOCKS
     for block in doc.iter_blocks():
-        if block.kind not in PROSE_BLOCKS:
+        if block.kind not in kinds:
             continue
         for position, sentence in enumerate(block.sentences):
             if sentence.tokens:
                 yield block, position, sentence
+
+
+def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
+    """Yield tokens of the author's prose, with their indices in the full dependency tree.
+
+    A questionnaire can place several responses in one sentence. The source offset, unlike
+    the sentence line number, distinguishes a marked response from an unmarked example.
+    """
+    questionnaire = False
+    question = False
+    for block, _, sentence in prose_sentences(doc, include_headings=True):
+        if block.kind == BlockKind.HEADING:
+            if block.metadata.get("level") == 1:
+                questionnaire = False
+            if any(lemma(token) == "questionnaire" for token in sentence.tokens):
+                questionnaire = True
+            question = False
+        elif "□" not in sentence.source_text:
+            question = sentence.source_text.rstrip().endswith("?")
+        for index, token in enumerate(sentence.tokens):
+            if in_inline_code(sentence, token) or in_quotation(sentence, token):
+                continue
+            if (questionnaire or question) and _response_token(doc, block, token):
+                continue
+            yield sentence.tokens, index
+
+
+def _response_token(doc: Document, block: Block, token: Token) -> bool:
+    """Locate a response marker on the token's source line within its block."""
+    offset = token.source_span.start
+    start = max(block.span.start, doc.source.rfind("\n", 0, offset) + 1)
+    prefix = doc.source[start:offset]
+    if block.kind == BlockKind.TABLE_CELL:
+        prefix = prefix.rsplit("|", 1)[-1]
+    return bool(re.match(r"\s*(?:[-*+]\s+|#{1,6}\s+)?□", prefix))
 
 
 def in_inline_code(sentence: Sentence, token: Token) -> bool:

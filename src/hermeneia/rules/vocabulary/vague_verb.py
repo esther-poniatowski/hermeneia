@@ -9,10 +9,8 @@ from hermeneia.rules.clauses import (
     children,
     clause_metadata,
     finding,
-    in_inline_code,
-    in_quotation,
     lemma,
-    prose_sentences,
+    register_tokens,
     token_span,
 )
 from hermeneia.rules.common import selected_terms
@@ -75,37 +73,32 @@ class VagueVerbRule(AnnotatedRule):
         phrasal = frozenset(entry for entry in entries if " " in entry)
         object_required = frozenset(lexicons.vague_verb_object_required)
         violations = []
-        for _block, _position, sentence in prose_sentences(doc):
-            tokens = sentence.tokens
-            for index, token in enumerate(tokens):
-                if (
-                    (token.pos or "").upper() != "VERB"
-                    or in_inline_code(sentence, token)
-                    or in_quotation(sentence, token)
-                ):
-                    continue
-                verb = lemma(token)
-                if verb == "lose" and _literal_loss(tokens, index, lexicons.term_lists):
-                    continue
-                term, last = _phrasal(tokens, index, verb, phrasal)
-                if term is None and verb in verbs:
-                    if verb not in object_required or _has_subject_and_object(tokens, index):
-                        term, last = verb, index
-                if term is None:
-                    continue
-                violations.append(
-                    finding(
-                        self,
-                        token_span(tokens, index, last),
-                        f"'{term}' stands in for a relation: name the operation or the relation "
-                        "that holds.",
-                        "vague_verb",
-                        "Replace the verb with the relation that holds, such as 'reads', "
-                        "'contains', 'requires' or 'produces'.",
-                        confidence=0.55,
-                        features={"term": term},
-                    )
+        for tokens, index in register_tokens(doc):
+            token = tokens[index]
+            if (token.pos or "").upper() != "VERB":
+                continue
+            verb = lemma(token)
+            if verb == "lose" and _literal_loss(tokens, index, lexicons.term_lists):
+                continue
+            term, last = _phrasal(tokens, index, verb, phrasal)
+            if term is None and verb in verbs:
+                if verb not in object_required or _has_subject_and_object(tokens, index):
+                    term, last = verb, index
+            if term is None:
+                continue
+            violations.append(
+                finding(
+                    self,
+                    token_span(tokens, index, last),
+                    f"'{term}' stands in for a relation: name the operation or the relation "
+                    "that holds.",
+                    "vague_verb",
+                    "Replace the verb with the relation that holds, such as 'reads', "
+                    "'contains', 'requires' or 'produces'.",
+                    confidence=0.55,
+                    features={"term": term},
                 )
+            )
         return violations
 
 
