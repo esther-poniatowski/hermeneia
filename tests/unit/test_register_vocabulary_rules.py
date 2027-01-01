@@ -483,3 +483,21 @@ def test_temporal_right(registry, language_pack, source, nearby):
 def test_loss_of_completed_work(registry, language_pack, literal, figurative):
     assert _terms(registry, language_pack, VAGUE, literal) == []
     assert _terms(registry, language_pack, VAGUE, figurative) == ["lose"]
+
+
+@pytest.mark.parametrize(
+    ("literal", "figurative"),
+    (
+        ("The saccade landed on the target.", "The fix landed on the main branch."),
+        (
+            "Behavioral consequence: proportion of early saccades landed on salient distractor",
+            "The results landed on the existing observable.",
+        ),
+        ("The plane landed on the runway.", "The model landed on a choice."),
+        ("The ball lands on the floor.", "The dissociation lands as a refinement."),
+        ("The eye movements landed on the target.", "The results landed on the target."),
+    ),
+)
+def test_literal_landing(registry, language_pack, literal, figurative):
+    assert _terms(registry, language_pack, VAGUE, literal) == []
+    assert _terms(registry, language_pack, VAGUE, figurative) == ["land"]

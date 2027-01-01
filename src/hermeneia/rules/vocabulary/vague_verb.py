@@ -85,6 +85,8 @@ class VagueVerbRule(AnnotatedRule):
             ):
                 continue
             verb = lemma(token)
+            if verb == "land" and _literal_landing(tokens, index, lexicons.term_lists):
+                continue
             if verb == "stay" and _persistent_state(tokens, index, lexicons.term_lists):
                 continue
             if verb == "lose" and _literal_loss(tokens, index, lexicons.term_lists):
@@ -109,6 +111,26 @@ class VagueVerbRule(AnnotatedRule):
                 )
             )
         return violations
+
+
+def _literal_landing(tokens, index: int, lists) -> bool:
+    """Identify a trajectory, including the subject of "a proportion of saccades landed"."""
+    subjects = [i for i in children(tokens, index) if tokens[i].dep == "nsubj"]
+    nouns = lists.get("landing-subjects", ())
+    phrases = lists.get("landing-phrases", ())
+    for subject in subjects:
+        if _matches_entity(tokens, subject, nouns, phrases):
+            return True
+        if lemma(tokens[subject]) not in lists.get("quantity-heads", ()):
+            continue
+        for prep in children(tokens, subject):
+            if lemma(tokens[prep]) == "of" and any(
+                _matches_entity(tokens, i, nouns, phrases)
+                for i in children(tokens, prep)
+                if tokens[i].dep == "pobj"
+            ):
+                return True
+    return False
 
 
 def _persistent_state(tokens, index: int, lists) -> bool:
@@ -170,13 +192,14 @@ def _literal_loss(tokens, index: int, lists) -> bool:
         )
     nouns = lists.get("information-objects", ())
     phrases = lists.get("information-phrases", ())
-    return any(
-        lemma(tokens[i]) in nouns
-        or any(
-            f"{lemma(tokens[modifier])} {lemma(tokens[i])}" in phrases
-            for modifier in children(tokens, i)
-        )
-        for i in affected
+    return any(_matches_entity(tokens, i, nouns, phrases) for i in affected)
+
+
+def _matches_entity(tokens, index: int, nouns, phrases) -> bool:
+    """Match a noun alone or with a modifier, independent of the order of the two words."""
+    name = lemma(tokens[index])
+    return name in nouns or any(
+        f"{lemma(tokens[modifier])} {name}" in phrases for modifier in children(tokens, index)
     )
 
 

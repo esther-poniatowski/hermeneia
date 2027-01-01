@@ -228,6 +228,10 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
     # In "lost in a flood of detail", the image requires the complement of "flood".
     "loss-metaphors": frozenset({"flood", "sea", "tangle", "maze", "avalanche", "mass"}),
     "loss-obscurers": frozenset({"detail", "discussion", "prose", "rhetoric", "jargon"}),
+    # A literal landing ends the trajectory of a moving object or of the gaze.
+    "landing-subjects": frozenset({"aircraft", "ball", "bird", "plane", "saccade", "spacecraft"}),
+    "landing-phrases": frozenset({"eye movement"}),
+    "quantity-heads": frozenset({"fraction", "number", "percentage", "proportion", "share"}),
     # A bound or a coordinate system can specify the state that persists after "stay".
     "state-bounds": frozenset(
         {"baseline", "bound", "interval", "limit", "maximum", "minimum", "range", "threshold", "zero"}
