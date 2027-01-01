@@ -366,3 +366,30 @@ def test_register_positions(registry, language_pack, rule, option, nearby, term,
 def test_loss_complements(registry, language_pack, literal, figurative):
     assert _terms(registry, language_pack, VAGUE, literal) == []
     assert _terms(registry, language_pack, VAGUE, figurative) == ["lose"]
+
+
+@pytest.mark.parametrize(
+    ("response", "checklist"),
+    (
+        (
+            "# Which method?\n\n□ I do not do it.",
+            "# Questionnaire\n\n## Checklist\n\n□ The script does the conversion.",
+        ),
+        (
+            "## Which method?\n\n- □ I do not do it.",
+            "# Questionnaire\n\n## Preparation checklist\n\n- □ The script does the conversion.",
+        ),
+        (
+            "# Questionnaire\n\n## Checklist\n\n## Methods\n\n□ I do not do it.",
+            "## Questionnaire\n\n## Exercises\n\n□ The script does the conversion.",
+        ),
+    ),
+)
+def test_local_response_scope(registry, language_pack, response, checklist):
+    assert _terms(registry, language_pack, VAGUE, response) == []
+    assert _terms(registry, language_pack, VAGUE, checklist) == ["do"]
+
+
+def test_response_scope_ends_at_unmarked_prose(registry, language_pack):
+    source = "Which method?\n\n□ I do not do it.\n\nThe script does the conversion."
+    assert _terms(registry, language_pack, VAGUE, source) == ["do"]

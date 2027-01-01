@@ -85,21 +85,29 @@ def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
     A sentence can span multiple responses. The source offset locates each token within
     the marked response or the surrounding prose.
     """
-    questionnaire = False
+    questionnaire_level = None
+    checklist_level = None
     question = False
     for block, _, sentence in prose_sentences(doc, include_headings=True):
         if block.kind == BlockKind.HEADING:
-            if block.metadata.get("level") == 1:
-                questionnaire = False
-            if any(lemma(token) == "questionnaire" for token in sentence.tokens):
-                questionnaire = True
-            question = False
-        elif "□" not in sentence.source_text:
+            level = int(block.metadata.get("level", 1))
+            if questionnaire_level is not None and level <= questionnaire_level:
+                questionnaire_level = None
+            if checklist_level is not None and level <= checklist_level:
+                checklist_level = None
+            words = {lemma(token) for token in sentence.tokens}
+            if "questionnaire" in words:
+                questionnaire_level = level
+                checklist_level = None
+            elif "checklist" in words:
+                checklist_level = level
+        if block.kind == BlockKind.HEADING or "□" not in sentence.source_text:
             question = sentence.source_text.rstrip().endswith("?")
+        responses = question or (questionnaire_level is not None and checklist_level is None)
         for index, token in enumerate(sentence.tokens):
             if in_inline_code(sentence, token) or in_quotation(sentence, token):
                 continue
-            if (questionnaire or question) and _response_token(doc, block, token):
+            if responses and _response_token(doc, block, token):
                 continue
             yield sentence.tokens, index
 
