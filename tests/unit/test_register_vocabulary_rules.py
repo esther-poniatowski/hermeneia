@@ -469,3 +469,17 @@ def test_persistent_state(registry, language_pack, state, vague):
 def test_temporal_right(registry, language_pack, source, nearby):
     assert _terms(registry, language_pack, EVALUATIVE, source) == []
     assert _terms(registry, language_pack, EVALUATIVE, nearby) == ["right"]
+
+
+@pytest.mark.parametrize(
+    ("literal", "figurative"),
+    (
+        ("The run resumes without losing the work already completed.", "The reader loses interest."),
+        ("The backup lost the completed work.", "The model loses the contest."),
+        ("The work completed before the crash was lost.", "The work was lost in a sea of detail."),
+        ("The crash erased the files and lost the saved work.", "The team lost the argument."),
+    ),
+)
+def test_loss_of_completed_work(registry, language_pack, literal, figurative):
+    assert _terms(registry, language_pack, VAGUE, literal) == []
+    assert _terms(registry, language_pack, VAGUE, figurative) == ["lose"]

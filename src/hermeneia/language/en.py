@@ -222,7 +222,9 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
             "trace",
         }
     ),
-    "information-phrases": frozenset({"methodological reason", "experimental history"}),
+    "information-phrases": frozenset(
+        {"methodological reason", "experimental history", "complete work", "save work"}
+    ),
     # In "lost in a flood of detail", the image requires the complement of "flood".
     "loss-metaphors": frozenset({"flood", "sea", "tangle", "maze", "avalanche", "mass"}),
     "loss-obscurers": frozenset({"detail", "discussion", "prose", "rhetoric", "jargon"}),
