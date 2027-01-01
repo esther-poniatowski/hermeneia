@@ -528,3 +528,25 @@ def test_binary_response_preserves_other_text(registry, language_pack):
     assert _terms(registry, language_pack, EVALUATIVE, source) == ["easy"]
     source = "# Checklist\n\n- The script does the conversion: □ yes □ no"
     assert _terms(registry, language_pack, VAGUE, source) == ["do"]
+
+
+def test_bound_before_citation(registry, language_pack):
+    source = (
+        "Across cortical areas (primary sensory → higher-order associative and cognitive), "
+        "tuning heterogeneity weakens, embedding dimension rises, the number of independent "
+        "conditions rises, and shattering dimensionality stays near maximal [posani2024]."
+    )
+    assert _terms(registry, language_pack, VAGUE, source) == []
+    assert _terms(registry, language_pack, VAGUE, "The file stays near the root [smith2020].") == [
+        "stay"
+    ]
+
+
+def test_completed_work_in_coordinated_sentence(registry, language_pack):
+    source = (
+        "Definition: a run that meets a fault or an interruption resumes from a known state "
+        "without losing the work already completed, and legitimate edge cases give correct results."
+    )
+    assert _terms(registry, language_pack, VAGUE, source) == []
+    nearby = "The reader loses the thread before the analysis is completed."
+    assert _terms(registry, language_pack, VAGUE, nearby) == ["lose"]

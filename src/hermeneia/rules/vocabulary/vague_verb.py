@@ -159,6 +159,9 @@ def _state_boundary(tokens, index: int, lists) -> bool:
         )
     if prep not in {"at", "above", "below", "near", "within", "under", "over"}:
         return False
+    # A trailing citation can become the object of "near" in "near maximal [key]".
+    if prep == "near" and index + 1 < len(tokens) and tokens[index + 1].pos == "ADJ":
+        return True
     for child in children(tokens, index):
         token = tokens[child]
         if token.dep == "conj" and _state_boundary(tokens, child, lists):
@@ -198,8 +201,18 @@ def _literal_loss(tokens, index: int, lists) -> bool:
 def _matches_entity(tokens, index: int, nouns, phrases) -> bool:
     """Match a noun alone or with a modifier, independent of the order of the two words."""
     name = lemma(tokens[index])
-    return name in nouns or any(
+    if name in nouns or any(
         f"{lemma(tokens[modifier])} {name}" in phrases for modifier in children(tokens, index)
+    ):
+        return True
+    # In a long clause, "completed" can attach to the main verb of "work already completed".
+    following = index + 1
+    if following < len(tokens) and tokens[following].pos == "ADV":
+        following += 1
+    return (
+        following < len(tokens)
+        and tokens[following].pos == "VERB"
+        and f"{lemma(tokens[following])} {name}" in phrases
     )
 
 
