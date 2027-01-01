@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Iterable, Mapping
 
 from hermeneia.document.model import Block, BlockKind, Document, InlineKind, Sentence, Span, Token
+from hermeneia.document.regions import markdown_link_texts
 from hermeneia.rules.base import (
     BaseRule,
     Layer,
@@ -85,6 +86,7 @@ def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
     A sentence can span multiple responses. The source offset locates each token within
     the marked response or the surrounding prose.
     """
+    titles = _cited_titles(doc.source)
     questionnaire_level = None
     checklist_level = None
     question = False
@@ -107,9 +109,23 @@ def register_tokens(doc: Document) -> Iterable[tuple[list[Token], int]]:
         for index, token in enumerate(sentence.tokens):
             if in_inline_code(sentence, token) or in_quotation(sentence, token):
                 continue
+            if any(start <= token.source_span.start < end for start, end in titles):
+                continue
             if responses and _response_token(doc, block, token):
                 continue
             yield sentence.tokens, index
+
+
+def _cited_titles(source: str) -> list[tuple[int, int]]:
+    """Locate titles following an author and a parenthesized year inside a link label."""
+    titles = []
+    for region in markdown_link_texts(source):
+        start, end = region.range.start, region.range.end
+        label = source[start:end]
+        match = re.match(r"[^\W\d_][^()\n]*\s+\(\d{4}[a-z]?\)\.\s+(?=\S)", label)
+        if match:
+            titles.append((start + match.end(), end))
+    return titles
 
 
 def _response_token(doc: Document, block: Block, token: Token) -> bool:

@@ -393,3 +393,32 @@ def test_local_response_scope(registry, language_pack, response, checklist):
 def test_response_scope_ends_at_unmarked_prose(registry, language_pack):
     source = "Which method?\n\n□ I do not do it.\n\nThe script does the conversion."
     assert _terms(registry, language_pack, VAGUE, source) == ["do"]
+
+
+@pytest.mark.parametrize(
+    ("rule", "title", "prose", "term"),
+    (
+        (EVALUATIVE, "Best Practices for Scientific Computing", "The proof is elegant.", "elegant"),
+        (VAGUE, "The File Lives in the Archive", "The file lives in the folder.", "live"),
+        (ANTHROPOMORPHIC, "The Model Wants a String", "The parser wants a string.", "want"),
+    ),
+)
+def test_cited_title_scope(registry, language_pack, rule, title, prose, term):
+    source = f"[Wilson et al. (2014). {title}](https://doi.org/10.1234/abc) {prose}"
+    assert _terms(registry, language_pack, rule, source) == [term]
+
+
+def test_bibliographic_link_in_table(registry, language_pack):
+    source = (
+        "| Reference | Comment |\n|---|---|\n"
+        "| [Wilson et al. (2014). Best Practices for Scientific Computing](paper.md) "
+        "| The easy option |"
+    )
+    assert _terms(registry, language_pack, EVALUATIVE, source) == ["easy"]
+    ordinary = "[The easy option](guide.md) is a good choice."
+    assert _terms(registry, language_pack, EVALUATIVE, ordinary) == ["easy", "good"]
+
+
+def test_citation_without_title_preserves_prose(registry, language_pack):
+    source = "[Wilson (2014)](paper.md) gives a good example."
+    assert _terms(registry, language_pack, EVALUATIVE, source) == ["good"]
