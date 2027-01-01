@@ -422,3 +422,16 @@ def test_bibliographic_link_in_table(registry, language_pack):
 def test_citation_without_title_preserves_prose(registry, language_pack):
     source = "[Wilson (2014)](paper.md) gives a good example."
     assert _terms(registry, language_pack, EVALUATIVE, source) == ["good"]
+
+
+@pytest.mark.parametrize(
+    ("modifier", "verb"),
+    (
+        ("short-lived attentional capture", "The file lives in the folder."),
+        ("The short-lived response decays.", "The file lived in the folder."),
+        ("A long-lived branch holds the changes.", "The file has lived in the folder."),
+    ),
+)
+def test_compound_adjective_and_verb(registry, language_pack, modifier, verb):
+    assert _terms(registry, language_pack, VAGUE, modifier) == []
+    assert _terms(registry, language_pack, VAGUE, verb) == ["live"]

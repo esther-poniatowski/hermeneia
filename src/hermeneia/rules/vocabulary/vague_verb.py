@@ -74,6 +74,14 @@ class VagueVerbRule(AnnotatedRule):
             token = tokens[index]
             if (token.pos or "").upper() != "VERB":
                 continue
+            # The parser can tag the second half of an adjective such as "short-lived" as a verb.
+            if (
+                token.dep in {"amod", "acomp"}
+                and index >= 2
+                and tokens[index - 1].text == "-"
+                and tokens[index - 2].projection_end + 1 == token.projection_start
+            ):
+                continue
             verb = lemma(token)
             if verb == "lose" and _literal_loss(tokens, index, lexicons.term_lists):
                 continue
