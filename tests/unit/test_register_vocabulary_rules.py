@@ -223,3 +223,33 @@ def test_nominal_exemption_preserves_verbal_judgment(registry, language_pack):
 def test_stated_comparison(registry, language_pack, source, nearby, term):
     assert _terms(registry, language_pack, EVALUATIVE, source) == []
     assert _terms(registry, language_pack, EVALUATIVE, nearby) == [term]
+
+
+@pytest.mark.parametrize(
+    ("source", "nearby", "term", "options"),
+    (
+        ("The upper-right cell is empty.", "The right answer is here.", "right", {}),
+        ("The slide starts right below the title.", "The right location is listed.", "right", {}),
+        (
+            "The lower-left cell is empty.",
+            "The left option is absent.",
+            "left",
+            {"terms": {"add": ["left"]}},
+        ),
+        ("hard-coded and dispersed parameters", "The proof is hard.", "hard", {}),
+        (
+            "The hard-blocker compliance check runs.",
+            "The hard problem remains.",
+            "hard",
+            {"exempt_phrases": {"add": ["hard blocker"]}},
+        ),
+    ),
+)
+def test_position_and_compound(registry, language_pack, source, nearby, term, options):
+    assert _terms(registry, language_pack, EVALUATIVE, source, options) == []
+    assert _terms(registry, language_pack, EVALUATIVE, nearby, options) == [term]
+
+
+def test_compound_does_not_exempt_a_grade(registry, language_pack):
+    assert _terms(registry, language_pack, EVALUATIVE, "The easy-to-use tool.") == ["easy"]
+    assert _terms(registry, language_pack, EVALUATIVE, "hard-blocker compliance") == ["hard"]

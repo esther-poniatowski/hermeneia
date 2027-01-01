@@ -27,7 +27,8 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
     A comparative with a "than" complement states the comparison. A grade on a verb of the
     list ``comparison-verbs`` also states the comparison when the verb names a direct object.
 
-    The rule leaves out three other constructions:
+    A directional compound or a spatial preposition can locate an object, as in "upper-right"
+    or "right below the title". The rule leaves out three other constructions:
 
     - a pair of the option ``exempt_phrases``, such as "simple eigenvalue": the pair names a
       technical property or a position;
@@ -94,12 +95,8 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
                     continue
                 if term in degrees and _has_target(tokens, index, relations):
                     continue
-                head = token.head_idx
-                if head is not None and f"{term} {lemma(tokens[head])}" in technical:
-                    # A nominal term such as "best fit" cannot exempt a verb such as "fits best".
-                    compound = index + 1 < len(tokens) and tokens[index + 1].text == "-"
-                    if tokens[head].pos != "VERB" or compound:
-                        continue
+                if _spatial(tokens, index, lists) or _technical(tokens, index, technical):
+                    continue
                 if in_inline_code(sentence, token) or in_quotation(sentence, token):
                     continue
                 violations.append(
@@ -115,6 +112,34 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
                     )
                 )
         return violations
+
+
+def _spatial(tokens, index: int, lists) -> bool:
+    """Recognize a direction in a compound or a modifier of a spatial preposition."""
+    if tokens[index].text.lower() not in lists.get("directions", ()):
+        return False
+    if index >= 2 and tokens[index - 1].text == "-":
+        return lemma(tokens[index - 2]) in lists.get("direction-prefixes", ())
+    return (
+        tokens[index].pos == "ADV"
+        and index + 1 < len(tokens)
+        and lemma(tokens[index + 1]) in lists.get("spatial-prepositions", ())
+    )
+
+
+def _technical(tokens, index: int, phrases: frozenset[str]) -> bool:
+    """Match the head lemma or the written compound when the parser misreads its lemma."""
+    token = tokens[index]
+    term = token.text.lower()
+    if index + 2 < len(tokens) and tokens[index + 1].text == "-":
+        part = tokens[index + 2]
+        return f"{term} {part.text.lower()}" in phrases or f"{term} {lemma(part)}" in phrases
+    head = token.head_idx
+    return (
+        head is not None
+        and tokens[head].pos != "VERB"
+        and f"{term} {lemma(tokens[head])}" in phrases
+    )
 
 
 def _has_complement(tokens, index: int) -> bool:
