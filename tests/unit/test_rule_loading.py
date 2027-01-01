@@ -14,7 +14,7 @@ from hermeneia.rules.base import (
 
 
 def test_load_builtin_rules_registers_expected_ids(registry) -> None:
-    assert len(registry.rule_ids()) == 99
+    assert len(registry.rule_ids()) == 102
     assert all(
         not rule_id.startswith(("surface.", "discourse.", "audience.", "sentence."))
         for rule_id in registry.rule_ids()
@@ -35,6 +35,9 @@ def test_load_builtin_rules_registers_expected_ids(registry) -> None:
     assert "syntax.long_inline_enumeration" in registry.rule_ids()
     assert "vocabulary.stacked_nominalization_chain" in registry.rule_ids()
     assert "vocabulary.indefinite_reference" in registry.rule_ids()
+    assert "vocabulary.evaluative_adjective" in registry.rule_ids()
+    assert "vocabulary.vague_verb" in registry.rule_ids()
+    assert "vocabulary.anthropomorphic_verb" in registry.rule_ids()
     assert "vocabulary.filler_noun_scaffolding" in registry.rule_ids()
     assert "vocabulary.cardinality_framing" in registry.rule_ids()
     assert "vocabulary.double_negative" in registry.rule_ids()

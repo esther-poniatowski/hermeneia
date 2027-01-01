@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added (familiar register)
+
+Three rules report constructions of the familiar register, at severity `warning`. The three rules join no profile, and a project enables each rule with `enabled: true` in the override of the rule. The options `extra_terms` and `ignored_terms` of each rule add and remove entries of its lexicon. Each rule leaves out a quoted word, since the text only cites that word.
+
+- `vocabulary.evaluative_adjective`: an adjective or an adverb that judges an object against no stated criterion, such as "good", "easy" or "elegant". A technical pair, such as "simple eigenvalue", is left out.
+- `vocabulary.vague_verb`: an everyday verb in place of a precise verb, such as "go", "stay" or "end up". The verb "do" is reported only with a subject before it and a direct object, as in "the vault does the same".
+- `vocabulary.anthropomorphic_verb`: a verb that attributes a mind or a voice to a subject other than a person, such as "the rule says" or "the parser wants". The option `extra_human_subjects` adds the names of persons.
+
 ### Changed (process nouns)
 
 - `vocabulary.nominalization` skips 30 nouns that no verb of the same meaning forms, such as "session", "version" or "environment". The option `allow_baseless_noun_exception: false` restores the findings on these nouns, and the option `extra_baseless_nouns` adds nouns.

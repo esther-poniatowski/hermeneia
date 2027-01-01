@@ -1,0 +1,141 @@
+"""Rule reporting an everyday verb that stands in for a named relation."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+from hermeneia.rules.base import AnnotatedRule
+from hermeneia.rules.clauses import (
+    children,
+    clause_metadata,
+    finding,
+    in_inline_code,
+    in_quotation,
+    lemma,
+    prose_sentences,
+    token_span,
+)
+from hermeneia.rules.common import option_terms
+
+#: Dependencies that attach a particle to a verb, as in "end up" or "deal with".
+PARTICLE_DEPENDENCIES = frozenset({"prt", "prep"})
+#: Dependencies of a direct object. A verb of ``vague_verb_object_required`` requires one.
+OBJECT_DEPENDENCIES = frozenset({"dobj", "obj"})
+
+
+class VagueVerbRule(AnnotatedRule):
+    """Report a vague or colloquial verb, such as "go", "end up" or "deal with".
+
+    The verb replaces a precise verb, such as "reads" or "requires", with an everyday verb. The rule
+    leaves out four constructions:
+
+    - an auxiliary, such as the "do" of "does not";
+    - a verb of the lexicon ``vague_verb_object_required`` that lacks a direct object or a
+      preceding subject, such as the status "Done on 2026-11-20" or the ellipsis "and so does the
+      log";
+    - a verb in an inline code span;
+    - a quoted verb: the text cites the verb.
+
+    A phrasal verb of the lexicon ``vague_phrasal_verbs`` matches through its particle. The option
+    ``extra_terms`` adds verb lemmas or phrasal verbs, and the option ``ignored_terms`` removes
+    entries from the lexicons.
+    """
+
+    metadata = replace(
+        clause_metadata(
+            "vocabulary.vague_verb",
+            "Replace a vague or colloquial verb with the relation that holds",
+            options={"extra_terms": (), "ignored_terms": ()},
+        ),
+        evidence_fields=("check", "term"),
+    )
+
+    def check(self, doc, ctx):
+        """Report each vague verb of the prose sentences.
+
+        Parameters
+        ----------
+        doc : Document
+            Document instance to inspect.
+        ctx : RuleContext
+            Rule evaluation context.
+
+        Returns
+        -------
+        list[Violation]
+            One finding per vague verb.
+        """
+        lexicons = ctx.language_pack.lexicons
+        extra = option_terms(self.settings.options.get("extra_terms"))
+        ignored = option_terms(self.settings.options.get("ignored_terms"))
+        entries = frozenset(lexicons.vague_verb_lemmas) | frozenset(lexicons.vague_phrasal_verbs)
+        entries = (entries | extra) - ignored
+        verbs = frozenset(entry for entry in entries if " " not in entry)
+        phrasal = frozenset(entry for entry in entries if " " in entry)
+        object_required = frozenset(lexicons.vague_verb_object_required)
+        violations = []
+        for _block, _position, sentence in prose_sentences(doc):
+            tokens = sentence.tokens
+            for index, token in enumerate(tokens):
+                if (
+                    (token.pos or "").upper() != "VERB"
+                    or in_inline_code(sentence, token)
+                    or in_quotation(sentence, token)
+                ):
+                    continue
+                verb = lemma(token)
+                term, last = _phrasal(tokens, index, verb, phrasal)
+                if term is None and verb in verbs:
+                    if verb not in object_required or _has_subject_and_object(tokens, index):
+                        term, last = verb, index
+                if term is None:
+                    continue
+                violations.append(
+                    finding(
+                        self,
+                        token_span(tokens, index, last),
+                        f"'{term}' stands in for a relation: name the operation or the relation "
+                        "that holds.",
+                        "vague_verb",
+                        "Replace the verb with the relation that holds, such as 'reads', "
+                        "'contains', 'requires' or 'produces'.",
+                        confidence=0.55,
+                        features={"term": term},
+                    )
+                )
+        return violations
+
+
+def _has_subject_and_object(tokens, index: int) -> bool:
+    """Whether the verb at ``index`` governs a direct object and a nominal subject before it.
+
+    The parser reads the inverted subject of "and so does the log" as an object, so the clause has
+    no subject before the verb.
+    """
+    dependents = children(tokens, index)
+    has_object = any((tokens[child].dep or "") in OBJECT_DEPENDENCIES for child in dependents)
+    return has_object and any(
+        tokens[child].dep == "nsubj" and child < index for child in dependents
+    )
+
+
+def _phrasal(tokens, index: int, verb: str, phrasal: frozenset[str]) -> tuple[str | None, int]:
+    """Return the phrasal verb formed by a verb and one of its particles, with the particle index."""
+    for child in children(tokens, index):
+        if (tokens[child].dep or "") not in PARTICLE_DEPENDENCIES:
+            continue
+        candidate = f"{verb} {tokens[child].text.lower()}"
+        if candidate in phrasal:
+            return candidate, max(index, child)
+    return None, index
+
+
+def register(registry) -> None:
+    """Register the rule.
+
+    Parameters
+    ----------
+    registry : RuleRegistry
+        Rule registry used to resolve implementations.
+    """
+    registry.add(VagueVerbRule)

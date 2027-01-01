@@ -90,6 +90,20 @@ def in_inline_code(sentence: Sentence, token: Token) -> bool:
     return sentence.projection.text[: token.projection_start].count("`") % 2 == 1
 
 
+#: Straight and typographic double quotes. Each mark opens or closes a quoted passage.
+QUOTATION_MARKS = ('"', "\u201c", "\u201d")
+
+
+def in_quotation(sentence: Sentence, token: Token) -> bool:
+    """Whether a token lies between double quotes.
+
+    A quoted word is cited, not used, as in the example 'avoid "good"' of a rule. An odd number of
+    quotes before the token places the token inside a quoted passage.
+    """
+    before = sentence.projection.text[: token.projection_start]
+    return sum(before.count(mark) for mark in QUOTATION_MARKS) % 2 == 1
+
+
 def children(tokens: list[Token], index: int) -> list[int]:
     """Return the indices of the tokens whose head is the token at ``index``."""
     return [
@@ -178,15 +192,19 @@ def finding(
     check: str,
     tactic: str,
     confidence: float = 0.75,
+    features: Mapping[str, object] | None = None,
 ) -> Violation:
-    """Build a violation of a rule, with the check that fired and one rewrite tactic."""
+    """Build a violation of a rule, with the check that fired and one rewrite tactic.
+
+    ``features`` adds evidence, such as the matched term, to the name of the check.
+    """
     return Violation(
         rule_id=rule.rule_id,
         message=message,
         span=span,
         severity=rule.settings.severity,
         layer=rule.metadata.layer,
-        evidence=RuleEvidence(features={"check": check}),
+        evidence=RuleEvidence(features={"check": check, **(features or {})}),
         confidence=confidence,
         rewrite_tactics=(tactic,),
     )

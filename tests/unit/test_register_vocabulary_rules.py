@@ -1,0 +1,156 @@
+"""Planted cases of the evaluative, vague and anthropomorphic vocabulary rules."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from hermeneia.config.profile import ProfileResolver
+from hermeneia.config.schema import parse_project_config
+from hermeneia.document.annotator import SpaCyDocumentAnnotator
+from hermeneia.document.indexes import FeatureStore
+from hermeneia.document.markdown import MarkdownDocumentParser
+from hermeneia.document.parser import ParseRequest
+from hermeneia.rules.base import RuleContext
+
+EVALUATIVE = "vocabulary.evaluative_adjective"
+VAGUE = "vocabulary.vague_verb"
+ANTHROPOMORPHIC = "vocabulary.anthropomorphic_verb"
+
+
+def _terms(registry, language_pack, rule_id: str, source: str, options=None) -> list[str]:
+    """Return the matched terms of one rule on an annotated one-line document."""
+    rules: dict[str, object] = {"active": [rule_id]}
+    if options:
+        rules["overrides"] = {rule_id: {"options": options}}
+    profile = ProfileResolver(registry).resolve(
+        parse_project_config({"rules": rules}), language_pack
+    )
+    document = MarkdownDocumentParser(language_pack).parse(
+        ParseRequest(source=source + "\n", path=Path("demo.md"))
+    )
+    document = (
+        SpaCyDocumentAnnotator(language_pack.parser_model).annotate(document, profile).document
+    )
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
+    violations = registry.instantiate(profile.rules[rule_id]).check(document, context)
+    return [violation.evidence.features["term"] for violation in violations]
+
+
+@pytest.mark.parametrize(
+    ("source", "term"),
+    (
+        ("The good fit confirms the model.", "good"),
+        ("This interface is easy to test.", "easy"),
+        ("The proof is elegant.", "elegant"),
+        ("The second estimator performs better.", "better"),
+        ("The result is bad for the baseline.", "bad"),
+        ("The wrong file was edited.", "wrong"),
+    ),
+)
+def test_evaluative_adjective_fires(registry, language_pack, source, term) -> None:
+    assert _terms(registry, language_pack, EVALUATIVE, source) == [term]
+
+
+@pytest.mark.parametrize(
+    "source",
+    (
+        "The operator has a simple eigenvalue at zero.",
+        "The working tree is clean.",
+        "The key `good` selects the profile.",
+        "The estimator converges in two steps.",
+        'The rule replaces "good" with the criterion.',
+        "The rule replaces \u201ceasy\u201d with the criterion.",
+    ),
+)
+def test_evaluative_adjective_passes(registry, language_pack, source) -> None:
+    assert _terms(registry, language_pack, EVALUATIVE, source) == []
+
+
+def test_evaluative_adjective_options(registry, language_pack) -> None:
+    simple = "The design is simple."
+    assert _terms(registry, language_pack, EVALUATIVE, simple) == ["simple"]
+    assert _terms(registry, language_pack, EVALUATIVE, simple, {"ignored_terms": ["simple"]}) == []
+    clean = "The working tree is clean."
+    assert _terms(registry, language_pack, EVALUATIVE, clean, {"extra_terms": ["clean"]}) == [
+        "clean"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("source", "term"),
+    (
+        ("The value goes into the log.", "go"),
+        ("The script gets the token from the keychain.", "get"),
+        ("The fix landed on the main branch.", "land"),
+        ("The file lives in the docs folder.", "live"),
+        ("The parser ends up with two trees.", "end up"),
+        ("The handler deals with each error.", "deal with"),
+        ("The script does the conversion.", "do"),
+        ("The vault does the same in the next step.", "do"),
+    ),
+)
+def test_vague_verb_fires(registry, language_pack, source, term) -> None:
+    assert _terms(registry, language_pack, VAGUE, source) == [term]
+
+
+@pytest.mark.parametrize(
+    "source",
+    (
+        "The check does not read the log.",
+        "The key takes the value true.",
+        "The reader finds the definition in the glossary.",
+        "Done on 2026-11-20 for the vault.",
+        "A step is done when its tests pass.",
+        "The parser reads the heading, as the linter does.",
+        "An unreadable source gives a finding, and so does a contradicting fact.",
+        "Done on 2026-12-31 for six more producers, each in its own commit.",
+        'The rule rewrites "the value goes into the log".',
+    ),
+)
+def test_vague_verb_passes(registry, language_pack, source) -> None:
+    assert _terms(registry, language_pack, VAGUE, source) == []
+
+
+def test_vague_verb_options(registry, language_pack) -> None:
+    source = "The file lives in the docs folder."
+    assert _terms(registry, language_pack, VAGUE, source, {"ignored_terms": ["live"]}) == []
+    source = "The key takes the value true."
+    assert _terms(registry, language_pack, VAGUE, source, {"extra_terms": ["take"]}) == ["take"]
+
+
+@pytest.mark.parametrize(
+    ("source", "term"),
+    (
+        ("The rule says which input evokes each geometry.", "say"),
+        ("The parser wants a string.", "want"),
+        ("Hermeneia knows each rule.", "know"),
+        ("The function expects a sorted list.", "expect"),
+        ("The linter complains about the heading.", "complain"),
+    ),
+)
+def test_anthropomorphic_verb_fires(registry, language_pack, source, term) -> None:
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == [term]
+
+
+@pytest.mark.parametrize(
+    "source",
+    (
+        "The reader knows the definition.",
+        "We assume a convex loss.",
+        "The participants see the stimulus twice.",
+        "The mouse expects a reward.",
+        "The value is known before the run.",
+        'The rule rewrites "the parser wants a string".',
+    ),
+)
+def test_anthropomorphic_verb_passes(registry, language_pack, source) -> None:
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == []
+
+
+def test_anthropomorphic_verb_accepts_named_persons(registry, language_pack) -> None:
+    source = "Dehaene says that the code is sparse."
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source) == ["say"]
+    options = {"extra_human_subjects": ["Dehaene"]}
+    assert _terms(registry, language_pack, ANTHROPOMORPHIC, source, options) == []

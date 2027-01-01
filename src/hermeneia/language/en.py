@@ -168,6 +168,180 @@ ENGLISH_PACK = LanguagePack(
             "set",
             "fix",
         ),
+        # Adjectives and adverbs that judge an object against no stated criterion. The oikos
+        # rules `no-familiar-register` and `no-informal-judgment` govern them. The lexicon lists
+        # comparatives, because the lemmatizer maps "better" to "well". The lexicon omits each
+        # word that has a technical sense, such as "clean", "hard" or "trivial".
+        evaluative_terms=frozenset(
+            {
+                "awful",
+                "awkward",
+                "awkwardly",
+                "bad",
+                "badly",
+                "beautiful",
+                "best",
+                "better",
+                "clumsy",
+                "difficult",
+                "easier",
+                "easiest",
+                "easily",
+                "easy",
+                "elegant",
+                "elegantly",
+                "excellent",
+                "good",
+                "great",
+                "impressive",
+                "interesting",
+                "messy",
+                "modest",
+                "neat",
+                "nice",
+                "nicely",
+                "poor",
+                "poorly",
+                "powerful",
+                "remarkable",
+                "simple",
+                "simpler",
+                "simplest",
+                "terrible",
+                "tricky",
+                "ugly",
+                "unfortunate",
+                "unfortunately",
+                "wonderful",
+                "worse",
+                "worst",
+                "wrong",
+            }
+        ),
+        # Pairs of an adjective and a noun that name a technical property.
+        evaluative_technical_phrases=frozenset(
+            {
+                "simple eigenvalue",
+                "simple graph",
+                "simple group",
+                "simple module",
+                "simple path",
+                "simple pole",
+                "simple ring",
+                "simple root",
+                "simple zero",
+            }
+        ),
+        # Everyday verbs that replace a precise verb. The oikos rules `precise-over-vague-terms`
+        # and `no-familiar-register` govern them.
+        vague_verb_lemmas=frozenset(
+            {
+                "come",
+                "do",
+                "get",
+                "go",
+                "handle",
+                "hit",
+                "land",
+                "live",
+                "play",
+                "sit",
+                "stay",
+                "win",
+            }
+        ),
+        # The rule reports these vague verbs only with a subject before the verb and a direct
+        # object. A status has no subject, as in "Done on 2026-11-20". An ellipsis has no subject
+        # before its verb, as in "and so does the log".
+        vague_verb_object_required=frozenset({"do"}),
+        # Phrasal verbs, each written as a verb lemma and its particle, such as "deal with".
+        vague_phrasal_verbs=frozenset(
+            {
+                "boil down",
+                "come up",
+                "deal with",
+                "end up",
+                "figure out",
+                "show up",
+                "turn out",
+                "work out",
+            }
+        ),
+        # Verbs that name a thought, a wish or speech. With a subject other than a person, such
+        # a verb personifies the subject. The oikos rule `precise-over-vague-terms` governs this
+        # construction.
+        mental_state_verb_lemmas=frozenset(
+            {
+                "assume",
+                "believe",
+                "care",
+                "complain",
+                "expect",
+                "feel",
+                "forget",
+                "hate",
+                "hope",
+                "intend",
+                "know",
+                "like",
+                "love",
+                "prefer",
+                "remember",
+                "say",
+                "see",
+                "tell",
+                "think",
+                "trust",
+                "try",
+                "understand",
+                "want",
+                "wish",
+                "worry",
+            }
+        ),
+        # Subjects that denote persons or animals. The verbs of `mental_state_verb_lemmas` state
+        # facts about such subjects.
+        human_subject_terms=frozenset(
+            {
+                "agent",
+                "animal",
+                "author",
+                "collaborator",
+                "colleague",
+                "contributor",
+                "developer",
+                "editor",
+                "experimenter",
+                "he",
+                "human",
+                "i",
+                "listener",
+                "maintainer",
+                "monkey",
+                "mouse",
+                "observer",
+                "one",
+                "participant",
+                "people",
+                "person",
+                "rat",
+                "reader",
+                "researcher",
+                "reviewer",
+                "scientist",
+                "she",
+                "speaker",
+                "student",
+                "subject",
+                "teacher",
+                "they",
+                "user",
+                "we",
+                "who",
+                "writer",
+                "you",
+            }
+        ),
         indefinite_reference_terms=(
             "everything",
             "something",
