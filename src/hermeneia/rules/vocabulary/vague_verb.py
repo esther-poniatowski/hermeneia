@@ -85,6 +85,8 @@ class VagueVerbRule(AnnotatedRule):
             ):
                 continue
             verb = lemma(token)
+            if verb == "stay" and _persistent_state(tokens, index, lexicons.term_lists):
+                continue
             if verb == "lose" and _literal_loss(tokens, index, lexicons.term_lists):
                 continue
             term, last = _phrasal(tokens, index, verb, phrasal)
@@ -107,6 +109,43 @@ class VagueVerbRule(AnnotatedRule):
                 )
             )
         return violations
+
+
+def _persistent_state(tokens, index: int, lists) -> bool:
+    """Recognize a property or a bound that continues to hold."""
+    if index + 1 == len(tokens):
+        return False
+    following = tokens[index + 1]
+    # The parser can attach "high" to a parenthetical noun and tag "planar" as a noun.
+    if following.pos == "ADJ" or lemma(following) in lists.get("state-properties", ()):
+        return True
+    for child in children(tokens, index):
+        token = tokens[child]
+        if token.dep == "acomp" or (token.dep == "attr" and token.pos == "ADJ"):
+            return True
+        if token.dep == "prep" and _state_boundary(tokens, child, lists):
+            return True
+    return False
+
+
+def _state_boundary(tokens, index: int, lists) -> bool:
+    """Read the object of a state preposition, including a coordinated bound."""
+    prep = lemma(tokens[index])
+    if prep == "in":
+        return any(
+            lemma(tokens[i]) in lists.get("state-frames", ()) for i in children(tokens, index)
+        )
+    if prep not in {"at", "above", "below", "near", "within", "under", "over"}:
+        return False
+    for child in children(tokens, index):
+        token = tokens[child]
+        if token.dep == "conj" and _state_boundary(tokens, child, lists):
+            return True
+        if token.dep == "pobj" and (
+            token.pos in {"ADJ", "NUM"} or lemma(token) in lists.get("state-bounds", ())
+        ):
+            return True
+    return False
 
 
 def _literal_loss(tokens, index: int, lists) -> bool:

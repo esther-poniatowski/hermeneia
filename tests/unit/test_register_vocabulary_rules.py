@@ -435,3 +435,24 @@ def test_citation_without_title_preserves_prose(registry, language_pack):
 def test_compound_adjective_and_verb(registry, language_pack, modifier, verb):
     assert _terms(registry, language_pack, VAGUE, modifier) == []
     assert _terms(registry, language_pack, VAGUE, verb) == ["live"]
+
+
+@pytest.mark.parametrize(
+    ("state", "vague"),
+    (
+        ("The message box stays empty.", "The terminal command stays."),
+        ("The population stays active.", "The comparison stays with the gap."),
+        ("The gain ratio stays at or below one.", "The file stays at this path."),
+        ("The curve stays planar.", "The shift stays an interpretation."),
+        ("The hidden layer stays close to a fixed projection.", "The file stays in the folder."),
+        ("The encoding stays in input-frame coordinates.", "The file stays in the archive."),
+        ("The procedure stays the same.", "The command stays with the script."),
+        ("The procedure and the decision tree stay displayed.", "The slide stays."),
+        ("The dimensionality stays near maximal.", "The file stays near the root."),
+        ("The representations stay grid-like.", "The file stays on the server."),
+        ("The segregation can stay high (separated regions per context).", "The model stays."),
+    ),
+)
+def test_persistent_state(registry, language_pack, state, vague):
+    assert _terms(registry, language_pack, VAGUE, state) == []
+    assert _terms(registry, language_pack, VAGUE, vague) == ["stay"]

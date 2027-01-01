@@ -225,6 +225,12 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
     # In "lost in a flood of detail", the image requires the complement of "flood".
     "loss-metaphors": frozenset({"flood", "sea", "tangle", "maze", "avalanche", "mass"}),
     "loss-obscurers": frozenset({"detail", "discussion", "prose", "rhetoric", "jargon"}),
+    # A bound or a coordinate system can specify the state that persists after "stay".
+    "state-bounds": frozenset(
+        {"baseline", "bound", "interval", "limit", "maximum", "minimum", "range", "threshold", "zero"}
+    ),
+    "state-frames": frozenset({"coordinate", "state"}),
+    "state-properties": frozenset({"close", "planar"}),
     # Everyday verbs that replace a precise verb. The oikos rules `precise-over-vague-terms` and
     # `no-familiar-register` govern them.
     "everyday-verbs": frozenset(
