@@ -1022,7 +1022,8 @@ Yield each prose sentence with its block and its position in that block.
 Yield tokens of the author’s prose, with their indices in the full dependency tree.
 
 A sentence can span multiple responses. The source offset locates each token within
-the marked response or the surrounding prose.
+the marked response or the surrounding prose. The same offset identifies titles
+inside bibliographic links of the form “Author (year). Title”.
 
 <a id="hermeneia.rules.clauses.in_inline_code"></a>
 

@@ -108,6 +108,7 @@ Use this map to locate the section that controls the behavior to tune.
 | `scoring` | Score aggregation mode and emitted score payload fields |
 | `suggestions` | Revision-plan generation and default suggestion mode |
 | `reporting` | Render format and report sort preference |
+| `term_lists` | Named sets of words and phrases for rule options |
 
 ## Field Reference
 
@@ -380,6 +381,44 @@ The values of the keys listed in `frontmatter_keys` form a structured source of 
 Hermeneia applies the surface and discourse rules to each prose value of a structured source. These rules check how the author phrases each value. The format owner fixes the form of each key and checks it across the file family.
 
 The built-in profiles omit `structure.field_form`. To enable the rule, list it under `rules.active`, set `enabled: true` in its override, or pass `--rule structure.field_form`. The option `forms` assigns a form to each key across the configuration. Setting `forms` alone leaves the rule inactive.
+
+### Term lists
+
+To share terms across rules, a project can declare named lists under the key `term_lists`. Each name must use lowercase letters or digits, with hyphens between words. The names must differ from those in the language pack.
+
+A rule option that selects terms accepts three keys.
+
+| Key | Effect |
+| --- | --- |
+| `lists` | Union of the named lists from the language pack and the project |
+| `add` | Terms added to that union |
+| `remove` | Terms excluded from the result, including terms supplied by the key `add` |
+
+The default lists remain in use when an override supplies only the key `add`. If the override supplies the key `lists`, then its list names replace the defaults. Each rule selected by the profile must refer to known lists.
+
+The example enables two rules. The rule `vocabulary.evaluative_adjective` exempts "simple cell" and "best approximation". The rule `vocabulary.anthropomorphic_verb` exempts the verb "prefer" with "neuron" as its subject.
+
+```yaml
+term_lists:
+  neural-relations: [neuron prefer]
+
+rules:
+  overrides:
+    vocabulary.evaluative_adjective:
+      enabled: true
+      options:
+        exempt_phrases:
+          add: [simple cell, best approximation]
+    vocabulary.anthropomorphic_verb:
+      enabled: true
+      options:
+        exempt_pairs:
+          lists: [neural-relations]
+```
+
+The option `exempt_phrases` takes the written modifier followed by the noun lemma. The entry `simple cell` covers "simple cells".
+
+The option `exempt_pairs` takes the subject lemma followed by the verb lemma. The entry `neuron prefer` covers "The neuron prefers a feature." The rule still reports "The neuron wants a reward."
 
 ### Terminology
 

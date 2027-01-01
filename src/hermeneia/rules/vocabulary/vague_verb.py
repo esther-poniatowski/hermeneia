@@ -25,7 +25,9 @@ class VagueVerbRule(AnnotatedRule):
     """Report vague verbs such as "go" or "deal with".
 
     The verb "lose" can denote literal loss of data or information, as in "the file is lost".
-    This use is exempt. The auxiliary "do" in "does not" is also exempt.
+    This use is exempt. The rule still reports "lost in a flood of detail".
+    A hyphenated adjective such as "short-lived" is exempt when its final token
+    has the dependency ``amod`` or ``acomp``. Auxiliary verbs are exempt.
     Quoted text, marked questionnaire responses and inline code are exempt.
 
     A verb in the lexicon ``vague_verb_object_required`` must have a preceding subject

@@ -1,6 +1,12 @@
 # Rule Registry
 
-This registry lists all built-in rules shipped with hermeneia, grouped by functional purpose. Each rule is illustrated by brief examples. Read it after [Writing Quality Model](writing-quality-model.md) to connect conceptual priorities to concrete checks, and pair it with [Configuration](configuration.md) for activation and override semantics.
+This registry helps readers identify selected built-in rules by their examples. The [Writing Quality Model](writing-quality-model.md) explains the criteria behind the checks.
+
+The API documents three register rules outside this registry:
+
+- [Anthropomorphic verbs](../api/rules-vocabulary.md#anthropomorphic-verb)
+- [Evaluative adjectives](../api/rules-vocabulary.md#evaluative-adjective)
+- [Vague verbs](../api/rules-vocabulary.md#vague-verb)
 
 The table order follows the same progression as diagnosis and revision planning: surface wording, discourse linkage, paragraph coherence, document structure, audience fit, and mathematical exposition.
 
