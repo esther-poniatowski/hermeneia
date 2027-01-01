@@ -102,7 +102,7 @@ def test_evaluative_adjective_options(registry, language_pack) -> None:
         ("The handler deals with each error.", "deal with"),
         ("The script does the conversion.", "do"),
         ("The vault does the same in the next step.", "do"),
-        ("The merge loses the edits.", "lose"),
+        ("The losing candidate never catches up.", "lose"),
     ),
 )
 def test_vague_verb_fires(registry, language_pack, source, term) -> None:
@@ -253,3 +253,24 @@ def test_position_and_compound(registry, language_pack, source, nearby, term, op
 def test_compound_does_not_exempt_a_grade(registry, language_pack):
     assert _terms(registry, language_pack, EVALUATIVE, "The easy-to-use tool.") == ["easy"]
     assert _terms(registry, language_pack, EVALUATIVE, "hard-blocker compliance") == ["hard"]
+
+
+@pytest.mark.parametrize(
+    ("source", "nearby"),
+    (
+        ("The merge loses the edits.", "The reader loses the thread."),
+        ("The file is lost.", "The rule is lost in a flood of detail."),
+        ("lost methodological reasons", "The losing candidate never catches up."),
+        ("The file is dotted (lost) next to the computer.", "The candidate is lost."),
+        ("Information about individual identities is lost.", "The argument loses its force."),
+        ("The archive lost the data.", "The model lost the contest."),
+        ("The backup recovered lost artifacts.", "The reader lost interest."),
+        (
+            "A PDF compiled successfully cannot be lost for lack of a matching route.",
+            "The point is lost in the discussion.",
+        ),
+    ),
+)
+def test_literal_loss(registry, language_pack, source, nearby):
+    assert _terms(registry, language_pack, VAGUE, source) == []
+    assert _terms(registry, language_pack, VAGUE, nearby) == ["lose"]

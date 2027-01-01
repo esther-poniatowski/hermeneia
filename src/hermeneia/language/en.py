@@ -195,6 +195,33 @@ ENGLISH_TERM_LISTS: dict[str, frozenset[str]] = {
             "right side",
         }
     ),
+    # A missing record or an unrecoverable quantity can be lost in the literal sense.
+    "information-objects": frozenset(
+        {
+            "artifact",
+            "change",
+            "code",
+            "data",
+            "dataset",
+            "datum",
+            "document",
+            "edit",
+            "file",
+            "identity",
+            "information",
+            "message",
+            "metadata",
+            "observation",
+            "output",
+            "pdf",
+            "record",
+            "result",
+            "signal",
+            "text",
+            "trace",
+        }
+    ),
+    "information-phrases": frozenset({"methodological reason", "experimental history"}),
     # Everyday verbs that replace a precise verb. The oikos rules `precise-over-vague-terms` and
     # `no-familiar-register` govern them.
     "everyday-verbs": frozenset(

@@ -27,8 +27,9 @@ class VagueVerbRule(AnnotatedRule):
     """Report a vague or colloquial verb, such as "go", "end up" or "deal with".
 
     The verb replaces a precise verb, such as "reads" or "requires", with an everyday verb. The rule
-    leaves out four constructions:
+    leaves out five constructions:
 
+    - literal loss of data or information, as in "the file is lost";
     - an auxiliary, such as the "do" of "does not";
     - a verb of the lexicon ``vague_verb_object_required`` that lacks a direct object or a
       preceding subject, such as the status "Done on 2026-11-20" or the ellipsis "and so does the
@@ -84,6 +85,8 @@ class VagueVerbRule(AnnotatedRule):
                 ):
                     continue
                 verb = lemma(token)
+                if verb == "lose" and _literal_loss(tokens, index, lexicons.term_lists):
+                    continue
                 term, last = _phrasal(tokens, index, verb, phrasal)
                 if term is None and verb in verbs:
                     if verb not in object_required or _has_subject_and_object(tokens, index):
@@ -104,6 +107,36 @@ class VagueVerbRule(AnnotatedRule):
                     )
                 )
         return violations
+
+
+def _literal_loss(tokens, index: int, lists) -> bool:
+    """Identify the missing object across active, passive and reduced clauses."""
+    token = tokens[index]
+    affected = [
+        child
+        for child in children(tokens, index)
+        if tokens[child].dep in OBJECT_DEPENDENCIES or tokens[child].dep == "nsubjpass"
+    ]
+    head = token.head_idx
+    if head is not None and token.dep in {"amod", "acl"}:
+        affected.append(head)
+    if head is not None and token.dep in {"conj", "parataxis", "advcl"}:
+        # A coordinated predicate or a parenthesis can share the subject of its head.
+        affected.extend(
+            child
+            for child in children(tokens, head)
+            if tokens[child].dep in {"nsubj", "nsubjpass"}
+        )
+    nouns = lists.get("information-objects", ())
+    phrases = lists.get("information-phrases", ())
+    return any(
+        lemma(tokens[i]) in nouns
+        or any(
+            f"{lemma(tokens[modifier])} {lemma(tokens[i])}" in phrases
+            for modifier in children(tokens, i)
+        )
+        for i in affected
+    )
 
 
 def _has_subject_and_object(tokens, index: int) -> bool:
