@@ -26,7 +26,9 @@ class EvaluativeAdjectiveRule(AnnotatedRule):
     ``comparison-verbs`` can also give the standard as its direct object.
     For example, "matches the data better" specifies the target.
 
-    Spatial modifiers such as "upper-right" and "right below the title" are exempt.
+    The rule exempts spatial modifiers such as "upper-right" and "right beside the title".
+    The rule also exempts "right" before a time marker, as in "right after the test".
+
     The option ``exempt_phrases`` selects technical pairs such as "simple eigenvalue".
     Quoted text, marked questionnaire responses and inline code are exempt.
 

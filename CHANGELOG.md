@@ -10,10 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 The three register rules now cover blocks of kind `heading`. Responses marked with the symbol `□` are exempt after a question or within a questionnaire. A nested checklist restores the checks for its section.
 
+The three rules skip questionnaire prompts ending in `: □ yes □ no` or `? □ yes □ no` in either order. Outside questionnaires, the rules skip only first-person prompts with these choices. In checklists, the rules check every prompt.
+
 The three rules skip cited titles in Markdown link labels that follow the pattern `Author (year). Title`.
 
-- The rule `vocabulary.evaluative_adjective` exempts spatial modifiers, configured compounds and comparatives with an explicit criterion.
-- The rule `vocabulary.vague_verb` exempts literal uses of "lose" for data or information. The rule still reports "lost in a flood of detail". Compound adjectives such as "short-lived" are exempt.
+- The rule `vocabulary.evaluative_adjective` exempts spatial modifiers, temporal uses of "right", configured compounds and comparatives with an explicit criterion.
+- The rule `vocabulary.vague_verb` exempts "stay" with an explicit property or bound, literal landings and literal loss of data, information or completed work. The rule still reports "lost in a flood of detail". Compound adjectives such as "short-lived" are exempt.
 - The rule `vocabulary.anthropomorphic_verb` exempts imperatives. Projects can add subject and verb pairs under the option `exempt_pairs`. The default set is empty.
 
 ### Changed (unanalyzed files)

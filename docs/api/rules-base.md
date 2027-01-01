@@ -1021,6 +1021,13 @@ Yield each prose sentence with its block and its position in that block.
 
 Yield tokens of the author’s prose, with their indices in the full dependency tree.
 
+A binary prompt ends in `□ yes □ no` or `□ no □ yes`.
+The prompt uses a colon or question mark before the choices.
+
+The three register rules skip binary prompts in questionnaires.
+Outside questionnaires, the rules skip only first-person binary prompts.
+In checklists, the rules check every prompt.
+
 A sentence can span multiple responses. The source offset locates each token within
 the marked response or the surrounding prose. The same offset identifies titles
 inside bibliographic links of the form “Author (year). Title”.

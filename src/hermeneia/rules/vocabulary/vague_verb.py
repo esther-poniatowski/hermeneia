@@ -24,8 +24,15 @@ OBJECT_DEPENDENCIES = frozenset({"dobj", "obj"})
 class VagueVerbRule(AnnotatedRule):
     """Report vague verbs such as "go" or "deal with".
 
-    The verb "lose" can denote literal loss of data or information, as in "the file is lost".
-    This use is exempt. The rule still reports "lost in a flood of detail".
+    The rule exempts "stay" with an explicit property or bound.
+    The property can be geometric, as in "stays planar".
+    The bound can be numeric, as in "stays at zero".
+
+    The rule exempts "land" for physical trajectories of objects or the gaze.
+
+    The rule exempts literal loss of data, information or completed work.
+    The rule still reports "lost in a flood of detail".
+
     A hyphenated adjective such as "short-lived" is exempt when its final token
     has the dependency ``amod`` or ``acomp``. Auxiliary verbs are exempt.
     Quoted text, marked questionnaire responses and inline code are exempt.

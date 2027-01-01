@@ -1115,7 +1115,9 @@ A comparative can identify its standard with “than”. A verb in the list
 `comparison-verbs` can also give the standard as its direct object.
 For example, “matches the data better” specifies the target.
 
-Spatial modifiers such as “upper-right” and “right below the title” are exempt.
+The rule exempts spatial modifiers such as “upper-right” and “right beside the title”.
+The rule also exempts “right” before a time marker, as in “right after the test”.
+
 The option `exempt_phrases` selects technical pairs such as “simple eigenvalue”.
 Quoted text, marked questionnaire responses and inline code are exempt.
 
@@ -1189,8 +1191,15 @@ Bases: [`AnnotatedRule`](rules-base.md#hermeneia.rules.base.AnnotatedRule)
 
 Report vague verbs such as “go” or “deal with”.
 
-The verb “lose” can denote literal loss of data or information, as in “the file is lost”.
-This use is exempt. The rule still reports “lost in a flood of detail”.
+The rule exempts “stay” with an explicit property or bound.
+The property can be geometric, as in “stays planar”.
+The bound can be numeric, as in “stays at zero”.
+
+The rule exempts “land” for physical trajectories of objects or the gaze.
+
+The rule exempts literal loss of data, information or completed work.
+The rule still reports “lost in a flood of detail”.
+
 A hyphenated adjective such as “short-lived” is exempt when its final token
 has the dependency `amod` or `acomp`. Auxiliary verbs are exempt.
 Quoted text, marked questionnaire responses and inline code are exempt.
