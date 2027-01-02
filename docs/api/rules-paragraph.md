@@ -468,11 +468,14 @@ Vague rhetorical opener checks.
 
 Bases: [`HeuristicSemanticRule`](rules-base.md#hermeneia.rules.base.HeuristicSemanticRule)
 
-Vaguerhetoricalopenerrule.
+Flag empty openers and check contextual phrases.
+
+The rule checks the preceding sentence for words such as “assume” or “if”.
+For example, the rule asks whether “In this context” refers to a premise.
 
 <a id="hermeneia.rules.paragraph.vague_rhetorical_opener.VagueRhetoricalOpenerRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='paragraph.vague_rhetorical_opener', label='Avoid vague rhetorical openers that delay the claim', layer=<Layer.PARAGRAPH_RHETORIC: 'paragraph_rhetoric'>, tractability=<Tractability.CLASS_A: 'class_a'>, kind=<RuleKind.RHETORICAL_EXPECTATION: 'rhetorical_expectation'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('opener',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=True)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='paragraph.vague_rhetorical_opener', label='Avoid vague rhetorical openers that delay the claim', layer=<Layer.PARAGRAPH_RHETORIC: 'paragraph_rhetoric'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.RHETORICAL_EXPECTATION: 'rhetorical_expectation'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('opener', 'previous_sentence_id', 'condition_marker'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=True)*
 
 Configured value for `metadata`.
 

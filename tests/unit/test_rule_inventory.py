@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from hermeneia.config.profile import ProfileResolver
 from hermeneia.config.schema import parse_project_config
 from hermeneia.document.annotator import SpaCyDocumentAnnotator
@@ -983,6 +985,82 @@ def test_math_display_followup_interpretation_rule_skips_bare_pronoun_followup(
     rule = registry.instantiate(profile.rules["math.display_followup_interpretation"])
     violations = rule.check(document, context)
     assert violations == []
+
+
+@pytest.mark.parametrize(
+    ("placement", "before", "after", "expected"),
+    [
+        ("before", True, False, 0),
+        ("before", False, True, 1),
+        ("after", True, False, 1),
+        ("after", False, True, 0),
+        ("either", True, False, 0),
+        ("either", False, True, 0),
+        ("either", False, False, 1),
+    ],
+)
+def test_display_interpretation_placement(
+    registry, language_pack, placement, before, after, expected
+) -> None:
+    explanation = "The bound controls the error."
+    filler = "The claim is immediate."
+    source = "\n\n".join(
+        (
+            explanation if before else filler,
+            "$$\na=b+c+d+e+f+g\n$$",
+            explanation if after else filler,
+        )
+    )
+    document = _parse(language_pack, source)
+    rule_id = "math.display_followup_interpretation"
+    overrides = {rule_id: {"enabled": True, "options": {"placement": placement}}}
+    profile = ProfileResolver(registry).resolve(
+        parse_project_config({"rules": {"overrides": overrides}}), language_pack
+    )
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
+    violations = registry.instantiate(profile.rules[rule_id]).check(document, context)
+    assert len(violations) == expected
+    if violations:
+        assert placement in violations[0].message
+
+
+@pytest.mark.parametrize(
+    ("placement", "grouped", "separator", "expected"),
+    [
+        ("after", False, "\n\n", 1),
+        ("after", True, "\n\n", 0),
+        ("before", True, "\n\n", 0),
+        ("either", True, "\n\n", 0),
+        ("after", True, "\n\n# Next\n\n", 1),
+        ("before", True, "\n\n# Next\n\n", 1),
+        ("after", True, "\n\nThe claim is immediate.\n\n", 1),
+    ],
+)
+def test_display_interpretation_groups_only_adjacent_displays(
+    registry, language_pack, placement, grouped, separator, expected
+) -> None:
+    display = "$$\na=b+c+d+e+f+g\n$$"
+    explanation = "The bound controls the error."
+    source = f"{explanation}\n\n{display}{separator}{display}\n\n{explanation}"
+    document = _parse(language_pack, source)
+    rule_id = "math.display_followup_interpretation"
+    options = {"placement": placement, "group_consecutive": grouped}
+    overrides = {rule_id: {"enabled": True, "options": options}}
+    profile = ProfileResolver(registry).resolve(
+        parse_project_config({"rules": {"overrides": overrides}}), language_pack
+    )
+    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
+    violations = registry.instantiate(profile.rules[rule_id]).check(document, context)
+    assert len(violations) == expected
+
+
+@pytest.mark.parametrize("options", [{"placement": "around"}, {"group_consecutive": "maybe"}])
+def test_display_interpretation_rejects_invalid_options(registry, language_pack, options) -> None:
+    rule_id = "math.display_followup_interpretation"
+    overrides = {rule_id: {"enabled": True, "options": options}}
+    config = parse_project_config({"rules": {"overrides": overrides}})
+    with pytest.raises(ValueError, match="Invalid options for rule"):
+        ProfileResolver(registry).resolve(config, language_pack)
 
 
 def test_surface_bare_pronoun_opening_rule_emits(registry, language_pack, research_profile) -> None:

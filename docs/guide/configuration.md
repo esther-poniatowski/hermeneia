@@ -460,6 +460,7 @@ These checks prevent silent policy drift and keep rule behavior auditable across
 - `structure.opening_sentence_presence` options accept `min_opening_words` and `forbidden_block_kinds`.
 - `structure.section_opener_block_kind` options accept `blocked_block_kinds` and `apply_heading_levels`.
 - `math.display_math` options accept `require_leadin` and `require_leadin_colon`.
+- `math.display_followup_interpretation` options accept `min_display_chars`, `placement` and `group_consecutive`. The option `placement` takes the value `after` by default, or the value `before` or `either`. Set `group_consecutive: true` to check adjacent displays together.
 - `reference.citation_as_agent` options accept `citation_styles`, `citation_tag_pattern`, `citation_tag_patterns`, `agent_verbs`, `object_verbs`, `forbidden_prepositions`, and `context_nouns`.
 - `reference.citation_tail_parenthetical` options accept `citation_styles`, `citation_tag_pattern`, and `citation_tag_patterns`.
 - `reference.structural_metalanguage` options accept `structural_terms` and `position_terms`.

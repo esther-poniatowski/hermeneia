@@ -17,6 +17,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Source rules check only the Markdown body. Hermeneia checks each selected frontmatter value once, on its original line.
 - The rule `terminology.acronym_burden` counts acronyms and their full forms in prose outside inline code and formulas.
 
+### Changed (displays and openers)
+
+- The rule `math.display_followup_interpretation` now accepts the option `placement`. With `group_consecutive: true`, one sentence can interpret adjacent displays.
+- The rule `paragraph.vague_rhetorical_opener` now checks the sentence before "In this context" or "In this regard" for words such as "assume" or "if".
+
 ### Fixed (familiar register)
 
 The three register rules now cover blocks of kind `heading`. Responses marked with the symbol `□` are exempt after a question or within a questionnaire. A nested checklist restores the checks for its section.

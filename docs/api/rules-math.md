@@ -196,7 +196,7 @@ Register.
 
 ## Display follow-up interpretation
 
-Post-display interpretation checks.
+Check where the prose interprets a display or a sequence of displays.
 
 <a id="hermeneia.rules.math.display_followup_interpretation.DisplayFollowupInterpretationRule"></a>
 
@@ -204,11 +204,25 @@ Post-display interpretation checks.
 
 Bases: [`HeuristicSemanticRule`](rules-base.md#hermeneia.rules.base.HeuristicSemanticRule)
 
-Displayfollowupinterpretationrule.
+Check the prose adjacent to a nontrivial display.
+
+By default, the rule reads the first sentence after the display.
+The option `placement` takes the value `after`, `before` or `either`.
+The value `before` selects the last sentence before the display.
+The value `either` accepts either sentence.
+
+By default, the rule checks each display separately.
+The rule checks adjacent displays together with `group_consecutive: true`.
+
+<a id="hermeneia.rules.math.display_followup_interpretation.DisplayFollowupInterpretationRule.options_model"></a>
+
+#### options_model
+
+alias of `_DisplayInterpretationOptions`
 
 <a id="hermeneia.rules.math.display_followup_interpretation.DisplayFollowupInterpretationRule.metadata"></a>
 
-#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='math.display_followup_interpretation', label='Display formulas should be followed by interpretive prose', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.RHETORICAL_EXPECTATION: 'rhetorical_expectation'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'min_display_chars': 12}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('issue',), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
+#### metadata *: ClassVar[[RuleMetadata](rules-base.md#hermeneia.rules.base.RuleMetadata)]* *= RuleMetadata(rule_id='math.display_followup_interpretation', label='Check interpretive prose beside displays', layer=<Layer.LOCAL_DISCOURSE: 'local_discourse'>, tractability=<Tractability.CLASS_H: 'class_h'>, kind=<RuleKind.RHETORICAL_EXPECTATION: 'rhetorical_expectation'>, default_severity=<Severity.INFO: 'info'>, supported_languages=frozenset({'en'}), default_weight=1.0, default_options={'min_display_chars': 12, 'placement': 'after', 'group_consecutive': False}, profiles_active=frozenset(), abstain_when_flags=frozenset(), evidence_fields=('issue', 'placement'), suggestion_mode=<SuggestionMode.TACTIC_ONLY: 'tactic_only'>, experimental=False)*
 
 Configured value for `metadata`.
 

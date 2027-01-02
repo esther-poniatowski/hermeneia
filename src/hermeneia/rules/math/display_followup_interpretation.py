@@ -1,10 +1,15 @@
-"""Post-display interpretation checks."""
+"""Check where the prose interprets a display or a sequence of displays."""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from dataclasses import replace
 import re
+from typing import Literal
 
-from hermeneia.document.model import BlockKind
+from pydantic import BaseModel, ConfigDict, StrictBool
+
+from hermeneia.document.model import Block, BlockKind, Document, Sentence, Span
 from hermeneia.rules.base import (
     HeuristicSemanticRule,
     Layer,
@@ -33,19 +38,40 @@ DEMONSTRATIVE_PREDICATE_RE = re.compile(
 IT_THEY_OPENING_RE = re.compile(r"^\s*(?:it|they)\b", re.IGNORECASE)
 
 
+class _DisplayInterpretationOptions(BaseModel):
+    """Validate the position of the prose and the unit of the check."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    min_display_chars: int = 12
+    placement: Literal["after", "before", "either"] = "after"
+    group_consecutive: StrictBool = False
+
+
 class DisplayFollowupInterpretationRule(HeuristicSemanticRule):
-    """Displayfollowupinterpretationrule."""
+    """Check the prose adjacent to a nontrivial display.
+
+    By default, the rule reads the first sentence after the display.
+    The option ``placement`` takes the value ``after``, ``before`` or ``either``.
+    The value ``before`` selects the last sentence before the display.
+    The value ``either`` accepts either sentence.
+
+    By default, the rule checks each display separately.
+    The rule checks adjacent displays together with ``group_consecutive: true``.
+    """
+
+    options_model = _DisplayInterpretationOptions
 
     metadata = RuleMetadata(
         rule_id="math.display_followup_interpretation",
-        label="Display formulas should be followed by interpretive prose",
+        label="Check interpretive prose beside displays",
         layer=Layer.LOCAL_DISCOURSE,
         tractability=Tractability.CLASS_H,
         kind=RuleKind.RHETORICAL_EXPECTATION,
         default_severity=Severity.INFO,
         supported_languages=frozenset({"en"}),
-        default_options={"min_display_chars": 12},
-        evidence_fields=("issue",),
+        default_options=_DisplayInterpretationOptions().model_dump(),
+        evidence_fields=("issue", "placement"),
     )
 
     def check(self, doc, ctx):
@@ -64,6 +90,8 @@ class DisplayFollowupInterpretationRule(HeuristicSemanticRule):
             Resulting value produced by this call.
         """
         min_display_chars = self.settings.int_option("min_display_chars", 12)
+        placement = str(self.settings.options.get("placement", "after"))
+        grouped = self.settings.bool_option("group_consecutive", False)
         interpretation_markers = tuple(ctx.language_pack.lexicons.formula_interpretation_markers)
         weak_transition_markers = frozenset(
             marker.lower() for marker in ctx.language_pack.lexicons.transition_connectors
@@ -71,116 +99,131 @@ class DisplayFollowupInterpretationRule(HeuristicSemanticRule):
         interpretive_noun_pattern = compile_inline_phrase_regex(
             tuple(ctx.language_pack.lexicons.display_interpretive_nouns)
         )
-        flat_blocks = list(doc.iter_blocks())
+        blocks = list(doc.iter_blocks())
         violations: list[Violation] = []
-        for index, block in enumerate(flat_blocks):
-            if block.kind != BlockKind.DISPLAY_MATH:
-                continue
-            display_text = _display_text(doc, block)
-            if not _is_nontrivial_display(display_text, min_display_chars):
-                continue
-            next_sentence = _next_followup_sentence(flat_blocks, index)
-            if next_sentence is None:
-                violations.append(
-                    _build_violation(
-                        self,
-                        block,
-                        issue="missing_followup_sentence",
-                        score=None,
-                        threshold=None,
-                    )
-                )
-                continue
-            if _is_interpretive_followup(
-                next_sentence,
-                interpretation_markers,
-                weak_transition_markers,
-                interpretive_noun_pattern,
+        for start, end in _display_groups(blocks, grouped):
+            if not any(
+                _is_nontrivial_display(_display_text(doc, blocks[i]), min_display_chars)
+                for i in range(start, end + 1)
             ):
                 continue
-            if _is_bare_pronoun_followup(next_sentence):
+            before = (
+                _adjacent_sentence(blocks, start - 1, before=True) if placement != "after" else None
+            )
+            after = (
+                _adjacent_sentence(blocks, end + 1, before=False) if placement != "before" else None
+            )
+            candidates = [sentence for sentence in (before, after) if sentence is not None]
+            if any(
+                _is_interpretive_sentence(
+                    sentence,
+                    interpretation_markers,
+                    weak_transition_markers,
+                    interpretive_noun_pattern,
+                )
+                for sentence in candidates
+            ):
+                continue
+            if after is not None and _is_bare_pronoun_followup(after):
                 # reference.bare_pronoun_opening handles this case explicitly.
                 continue
-            violations.append(
-                _build_violation(
-                    self,
-                    next_sentence,
-                    issue="missing_interpretive_followup",
-                    score=0.0,
-                    threshold=1.0,
-                )
+            span = (
+                candidates[0].span
+                if len(candidates) == 1
+                else _group_span(blocks[start], blocks[end])
             )
+            violations.append(_build_violation(self, span, placement, bool(candidates)))
         return violations
 
 
-def _build_violation(rule, span_owner, issue: str, score: float | None, threshold: float | None):
-    """Build violation."""
-    return Violation(
-        rule_id=rule.rule_id,
-        message=(
-            "Display formula should be followed by an interpretive sentence naming "
-            "its role, operation, or consequence."
-        ),
-        span=span_owner.span,
-        severity=rule.settings.severity,
-        layer=rule.metadata.layer,
-        evidence=RuleEvidence(
-            features={"issue": issue},
-            score=score,
-            threshold=threshold,
-        ),
-        confidence=0.64,
-        rationale=(
-            "Interpretation checks use local lexical cues and may miss deeply implicit "
-            "commentary."
-        ),
-        rewrite_tactics=(
-            "Add one sentence after the display equation that explains what the formula does in the argument.",
-        ),
+def _display_groups(blocks: list[Block], grouped: bool) -> Iterator[tuple[int, int]]:
+    """Yield inclusive display ranges without crossing a prose or structural boundary."""
+    index = 0
+    while index < len(blocks):
+        if blocks[index].kind == BlockKind.DISPLAY_MATH:
+            start = index
+            while (
+                grouped
+                and index + 1 < len(blocks)
+                and blocks[index + 1].kind == BlockKind.DISPLAY_MATH
+            ):
+                index += 1
+            yield start, index
+        index += 1
+
+
+def _group_span(first: Block, last: Block) -> Span:
+    """Locate the full display range when a single sentence cannot identify the issue."""
+    return replace(
+        first.span,
+        end=last.span.end,
+        end_line=last.span.end_line,
+        end_column=last.span.end_column,
     )
 
 
-def _display_text(doc, block) -> str:
-    """Display text."""
+def _build_violation(
+    rule: DisplayFollowupInterpretationRule, span: Span, placement: str, has_sentence: bool
+) -> Violation:
+    """Describe the required position and retain the original follow-up issue names."""
+    position = {
+        "after": "after the display",
+        "before": "before the display",
+        "either": "on either side of the display",
+    }[placement]
+    target = {"after": "followup", "before": "lead_in", "either": "adjacent"}[placement]
+    issue = f"missing_interpretive_{target}" if has_sentence else f"missing_{target}_sentence"
+    return Violation(
+        rule_id=rule.rule_id,
+        message=f"Explain the formula's role or consequence {position}.",
+        span=span,
+        severity=rule.settings.severity,
+        layer=rule.metadata.layer,
+        evidence=RuleEvidence(
+            features={"issue": issue, "placement": placement},
+            score=0.0 if has_sentence else None,
+            threshold=1.0 if has_sentence else None,
+        ),
+        confidence=0.64,
+        rationale="Local lexical cues can miss an implicit interpretation.",
+        rewrite_tactics=(f"Place the sentence {position}. Name the consequence for the argument.",),
+    )
+
+
+def _display_text(doc: Document, block: Block) -> str:
+    """Read the formula without its display delimiters."""
     lines = doc.source_lines[block.span.start_line - 1 : block.span.end_line]
     inner = [line.text.strip() for line in lines if line.text.strip() and line.text.strip() != "$$"]
     return " ".join(inner)
 
 
 def _is_nontrivial_display(text: str, min_chars: int) -> bool:
-    """Is nontrivial display."""
+    """Apply the length and operator tests to one display."""
     compact = text.strip()
     if len(compact) < min_chars:
         return False
     return DISPLAY_OPERATOR_RE.search(compact) is not None
 
 
-def _next_followup_sentence(blocks, display_index: int):
-    """Next followup sentence."""
-    for index in range(display_index + 1, len(blocks)):
-        block = blocks[index]
-        if block.kind in {
-            BlockKind.PARAGRAPH,
-            BlockKind.BLOCK_QUOTE,
-            BlockKind.LIST_ITEM,
-        }:
-            return block.sentences[0] if block.sentences else None
-        if block.kind in {
-            BlockKind.HEADING,
-            BlockKind.DISPLAY_MATH,
-            BlockKind.CODE_BLOCK,
-        }:
-            return None
-    return None
+def _adjacent_sentence(blocks: list[Block], index: int, *, before: bool) -> Sentence | None:
+    """Read the nearest sentence of the adjacent prose block, if present."""
+    if not 0 <= index < len(blocks):
+        return None
+    block = blocks[index]
+    if block.kind not in {BlockKind.PARAGRAPH, BlockKind.BLOCK_QUOTE, BlockKind.LIST_ITEM}:
+        return None
+    if not block.sentences:
+        return None
+    return block.sentences[-1 if before else 0]
 
 
-def _is_interpretive_followup(
-    sentence,
+def _is_interpretive_sentence(
+    sentence: Sentence,
     interpretation_markers: tuple[str, ...],
     weak_transition_markers: frozenset[str],
-    interpretive_noun_pattern,
+    interpretive_noun_pattern: re.Pattern[str],
 ) -> bool:
-    """Is interpretive followup."""
+    """Require a substantive cue on either side of the display."""
     lowered = sentence.projection.text.lower().strip()
     if not lowered or CONTENT_FREE_FOLLOWUP_RE.fullmatch(lowered):
         return False
@@ -197,8 +240,8 @@ def _is_interpretive_followup(
     return True
 
 
-def _is_bare_pronoun_followup(sentence) -> bool:
-    """Is bare pronoun followup."""
+def _is_bare_pronoun_followup(sentence: Sentence) -> bool:
+    """Leave a bare pronoun after the display to the reference rule."""
     lowered = sentence.projection.text.lower().strip()
     return bool(
         lowered and (IT_THEY_OPENING_RE.match(lowered) or DEMONSTRATIVE_PREDICATE_RE.match(lowered))
