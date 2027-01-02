@@ -20,6 +20,8 @@ The open work on hermeneia is ordered by dependency. The evidence behind each ac
 - [ ] Replace the placeholder docstrings of the rule modules with docstrings that document the implementation.
 - [ ] Add the Rule Registry to the table of guides of the README, and correct "loose" into "lose".
 - [ ] Fill or delete the template header of `pyproject.toml`.
+- [ ] Refuse an unknown value of `--format`. The command `hermeneia lint --format bogus` prints the text report and exits with the status 0.
+- [ ] Align the exceptions of `linkage.component_subject` with its source rule: the docstring of [the rule](src/hermeneia/rules/linkage/component_subject.py) and its message list four cases, whereas the rule `relevant-object-first` of Oikos has six exceptions.
 - [ ] Decide whether the readability metrics of the [metrics guide](docs/guide/metrics.md) must be computed by the code, or marked as not implemented.
 
 ## Measurement
