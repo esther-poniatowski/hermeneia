@@ -1,6 +1,6 @@
 # Rule Registry
 
-Selected built-in rules can be identified in this registry by their examples. The criteria behind the checks are explained in the [Writing Quality Model](writing-quality-model.md).
+Every built-in rule is listed in this registry, with its rationale and examples. The criteria behind the checks are explained in the [Writing Quality Model](writing-quality-model.md).
 
 The three register rules are enabled in all four profiles. [Field terms](configuration.md) are accepted by the rules for adjectives and anthropomorphic verbs.
 
@@ -148,7 +148,7 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `math.display_math` | Display math lead-in and punctuation | Readers need to know what an equation is doing before they parse symbols, and line-boundary punctuation should stay in prose. | `Therefore:` then `$$ A_1(g)=\cdots , $$` | "Substituting into the lower bound yields:" then `$$ A_1(g)=\cdots $$` |
 | `math.display_ambiguous` | Display delimiter disambiguation | Three display delimiters or more on one line join two formulas, which makes equation boundaries unclear. The delimiters are those of the formulas located by Merismos. | "`$$ A(g)=\cdots $$ and $$ B(g) $$`" | Put each equation in its own `$$...$$` block |
 | `math.display_unclosed` | Display delimiter closure | An unclosed display block breaks both readability and parser structure. The formulas are those located by Merismos. Therefore, a delimiter left unclosed inside a sentence is not reported, since it is shown as text by Obsidian. | `$$` then equation lines with no closing delimiter | Add the matching closing `$$` |
-| `math.display_followup_interpretation` | Display context | The prose beside each display or group of displays is checked by this optional rule. By default, the sentence after each display is checked. | Formula followed only by "The claim is immediate." | "The bound controls the error." |
+| `math.display_followup_interpretation` | Display context | The prose beside each display or group of displays is checked by this optional rule. Once the rule is enabled, the sentence after each display is checked by default. | Formula followed only by "The claim is immediate." | "The bound controls the error." |
 | `math.consecutive_display_blocks_without_bridge` | Consecutive-display bridge | Chains of display equations need one motivating bridge sentence. | Two or more consecutive display blocks with no stated purpose | Add one motivation sentence before the chain |
 | `math.inline_math` | Equation-like inline math control | Long or equation-like inline math burdens sentence parsing and hides argumentative structure. | "We use \(A_1(g)=\frac{g}{1-g\lambda_1}\) in the argument." | "The dominant amplification factor satisfies:" then `$$ A_1(g)=\frac{g}{1-g\lambda_1} $$` |
 | `math.bare_symbol` | Bare symbol qualifier control | Qualifier/prepositional phrases should name mathematical objects. | "growth in \(P\)" with no object context | "growth in the power function \(P\)" |

@@ -616,8 +616,6 @@ No single metric captures readability in full. Different metrics diagnose differ
 
 For rigorous prose analysis, a better practice is usually to assemble a **profile of complementary metrics** rather than rely on a single scalar score.
 
-A structured table grouping these metrics by linguistic level can be provided if needed.
-
 ---
 
 ## Integration in the Guide Workflow

@@ -108,7 +108,9 @@ The behavior controlled by each section is given in the table below.
 | `scoring` | Score aggregation mode and emitted score payload fields |
 | `suggestions` | Revision-plan generation and default suggestion mode |
 | `reporting` | Render format and report sort preference |
+| `inputs` | Files analyzed in a directory target, and frontmatter values analyzed in every Markdown document |
 | `term_lists` | Named sets of words and phrases for rule options |
+| `terminology` | Terms of the project, exempted from the rules on nominalizations |
 
 ## Field Reference
 
@@ -357,12 +359,12 @@ The default rendering of the output is controlled in the section `reporting`.
 
 | Field | Type | Default | Control |
 | --- | --- | --- | --- |
-| `format` | `text \| json \| compact` | `text` | Selects CLI output format when `--format` is not passed |
+| `format` | `text \| json \| compact \| sarif` | `text` | Selects CLI output format when `--format` is not passed |
 | `sort_by` | `str` | `severity_desc` | Parsed and validated; not yet applied by current renderer |
 
 ### Inputs
 
-The files analyzed in a directory target are selected in the section `inputs`.
+The files analyzed in a directory target, and the frontmatter values analyzed in every Markdown document, are selected in the section `inputs`.
 
 | Field | Type | Default | Control |
 | --- | --- | --- | --- |
@@ -370,9 +372,9 @@ The files analyzed in a directory target are selected in the section `inputs`.
 | `exclude_dirs` | list of names | `[]` | Directory names skipped at any depth, such as `_backup` or `_inbox` |
 | `frontmatter_keys` | list of keys | `[]` | Keys of the YAML frontmatter of a Markdown document whose values are linted as prose, such as `purpose` |
 
-A structured source is projected to Markdown before analysis, one paragraph per prose string, and each finding is located on its source line. The string values, the comments, the docstrings, and the subject and body of a commit message are located by the library [Merismos](https://github.com/esther-poniatowski/merismos). The key holding each value is also named by this library, and is the key of the sequence for an item. A source that does not parse in its format contributes no string. The prose strings depend on the kind of source:
+A structured source is projected to Markdown before analysis, one paragraph per prose string, and each finding is located on its source line. The string values, the comments, the docstrings, and the subject and body of a commit message are located by the library [Merismos](https://github.com/esther-poniatowski/merismos). The key holding each value is also named by this library, and is the key of the sequence for an item. A source that does not parse in its format contributes no string, and is reported by a finding of the rule `target/unparsable-file`. Only strings of at least three words are analyzed. The prose strings depend on the kind of source:
 
-- in a YAML file, the string values of at least three words and the comments, each block of consecutive comment lines being read as one string;
+- in a YAML file, the string values and the comments, each block of consecutive comment lines being read as one string;
 - in a Python module, the docstrings and the comments, without the section headers, the specification lines of entries and the doctests of the docstrings, and without the comments holding a directive, such as `noqa`;
 - in a commit message, the subject and the body paragraphs, without the final block of trailers and the `#` lines.
 
@@ -455,13 +457,12 @@ These checks prevent silent policy drift and keep rule behavior auditable across
 - Unknown override fields are errors.
 - Options model validation errors are surfaced with rule id context.
 - Global block-kind gate options (`apply_block_kinds`, `exclude_block_kinds`) are validated for every rule, including rules with strict options models.
-- The key `supported_rules` of a language pack (when declared) is enforced as a rule allowlist.
+- The field `supported_rules` of a language pack, when declared, is enforced as an allowlist of rules.
 - The only options accepted by each of the following rules, besides the global block-kind gate options, are:
   - `reference.generic_link_text`: `reference_labels` and `procedural_terms`;
-  - `terminology.acronym_burden`: `min_acronym_mentions_for_overuse`, `max_acronym_to_full_form_ratio`, `ignore_sentence_patterns`, and `ignore_acronym_tokens`. For the option `ignore_acronym_tokens`, a word set is composed from term lists, with the default list `callout-labels`;
+  - `terminology.acronym_burden`: `min_acronym_mentions_for_overuse`, `max_acronym_to_full_form_ratio`, `ignore_sentence_patterns`, `ignore_annotation_flags`, and `ignore_acronym_tokens`. For the option `ignore_acronym_tokens`, a word set is composed from term lists, with the default list `callout-labels`;
   - `structure.opening_sentence_presence`: `min_opening_words` and `forbidden_block_kinds`;
   - `structure.section_opener_block_kind`: `blocked_block_kinds` and `apply_heading_levels`;
-  - `math.display_math`: `require_leadin` and `require_leadin_colon`;
   - `math.display_followup_interpretation`: `min_display_chars`, `placement` and `group_consecutive`. The value of the option `placement` is `after` by default, and can be `before` or `either`. Set the option `group_consecutive: true` to check adjacent displays together;
   - `reference.citation_as_agent`: `citation_styles`, `citation_tag_pattern`, `citation_tag_patterns`, `agent_verbs`, `object_verbs`, `forbidden_prepositions`, and `context_nouns`;
   - `reference.citation_tail_parenthetical`: `citation_styles`, `citation_tag_pattern`, and `citation_tag_patterns`;
@@ -469,6 +470,7 @@ These checks prevent silent policy drift and keep rule behavior auditable across
   - `vocabulary.cardinality_framing`: `target_terms` and `number_words`;
   - `vocabulary.filler_noun_scaffolding`: `filler_terms`;
   - `structure.declarative_heading`: `apply_heading_levels`, `forbid_question_headings`, `forbid_imperative_headings`, and `imperative_verbs`.
+- The options read by the rule `math.display_math` are `require_leadin` and `require_leadin_colon`. An unknown option of this rule is not reported.
 
 ## Heuristic Sensitivity Tuning
 

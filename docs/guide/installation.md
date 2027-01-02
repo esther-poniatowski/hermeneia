@@ -4,7 +4,7 @@ A reproducible environment, where `hermeneia` runs deterministically, is set up 
 
 ## Prerequisites
 
-- Python `3.12`
+- Python `3.12` or later
 - `conda` (recommended for this repository)
 
 ## Recommended Setup (From Source)
@@ -48,6 +48,6 @@ pip install -e ".[semantic]"
 ## Notes
 
 - The version of the spaCy model is pinned in the environment, so that the tests behave deterministically.
-- Without editable installation, commands can still be run by setting the variable `PYTHONPATH=src`.
+- Without installation of the package, the commands can still be run from the root of the repository as `PYTHONPATH=src python -m hermeneia`.
 
 After setup, continue with [Usage](usage.md). Then use [Configuration](configuration.md) to tune policy defaults and overrides.

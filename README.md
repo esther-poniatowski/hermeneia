@@ -46,13 +46,13 @@ Generic grammar checkers mainly flag spelling, punctuation, and local grammar. C
 
 ## Features
 
-Current input support is Markdown (`.md`, `.markdown`).
+Markdown files (`.md`, `.markdown`), the prose strings of YAML files and Python modules, and commit messages can be analyzed.
 
 - [x] Parse Markdown (`.md`, `.markdown`) into block/inline Document IR with stable block ids, sentence ids, and source spans.
 - [x] Build and share `DocumentIndexes`, `SourceLine` structural views, and `FeatureStore` across all rule families.
 - [x] Classify rules as `SourcePatternRule`, `AnnotatedRule`, or `HeuristicSemanticRule`.
 - [x] Cover vocabulary, syntax, linkage, reference, paragraph, structure, terminology, evidence, and math domains with first-party rules.
-- [x] Emit text and JSON reports with evidence-bearing diagnostics.
+- [x] Emit text, compact, JSON and SARIF reports of the findings.
 - [x] Compute weighted hierarchical scores and let configuration control score outputs.
 - [x] Build revision plans and emit conservative deterministic rewrites when preconditions hold.
 - [x] Pin annotation behavior with snapshots and keep warm-run benchmark artifacts under version control.
@@ -110,12 +110,13 @@ Recommended reading order:
 | [Configuration](docs/guide/configuration.md) | Schema, resolution layers, and merge semantics |
 | [Prose Audit Protocol](docs/guide/prose-audit-protocol.md) | Manual audit workflow, severity model, and verdict contract |
 | [Writing Quality Model](docs/guide/writing-quality-model.md) | Conceptual quality rationale and readability baseline |
+| [Rule Registry](docs/guide/rule-registry.md) | Built-in rules, with their rationale and examples |
 | [Metrics](docs/guide/metrics.md) | Readability metrics, formulas, and interpretation limits |
 | [Sources and Further Reading](docs/guide/sources-and-further-reading.md) | External sources and supporting tools |
 | [Internals](docs/internals/index.md) | Architecture, pipeline, and extension seams |
 | [Architecture Decisions](docs/adr/index.md) | Accepted design decisions and rejected alternatives |
 
-Full API documentation and rendered guides are also available at [esther-poniatowski.github.io/hermeneia](https://esther-poniatowski.github.io/hermeneia/).
+The [API reference](docs/api/index.md) is also available in the repository.
 
 ---
 

@@ -3,7 +3,7 @@
 This guide presents the operational flow from first run to interpretation. It is task-oriented, while exact flag grammar is described in [CLI Reference](cli-reference.md).
 
 > [!NOTE]
-> Findings are reported as diagnostics linked to their likely cost for the comprehension of the reader. Source files are not rewritten by default.
+> Findings are reported as diagnostics linked to their likely cost for the comprehension of the reader. Source files are never rewritten.
 
 ## Workflow
 
@@ -42,7 +42,7 @@ Then apply the same profile to a directory:
 hermeneia lint docs/ --profile pedagogical
 ```
 
-The `.md` and `.markdown` files of the directory are collected recursively by the command `lint`.
+By default, the `.md` and `.markdown` files of the directory are collected recursively by the command `lint`. Other kinds of files are selected by the key `inputs.kinds` or the option `--kind`.
 
 ## Adjust Scope and Policy
 
@@ -100,16 +100,20 @@ Use the option `--fail-on` to define the minimum severity that should produce a 
 hermeneia lint notes.md --fail-on warning
 ```
 
+A file that cannot be read or parsed produces a non-zero exit code whatever the value of this option.
+
 ## Interpret Results
 
 ### Result Components
 
-The output of the linter contains:
+The JSON output of the linter contains:
 
 - diagnostics (operational + rule execution issues)
 - rule violations with evidence/confidence/rationale
 - revision plan operations
 - scoring output (when enabled by config)
+
+The revision plan and the layer scores are omitted from the text output, and the `compact` output holds the findings alone.
 
 These outputs should be read before editing, so that the order of revision follows severity and structure.
 
