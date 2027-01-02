@@ -39,7 +39,7 @@ The three rules skip cited titles in Markdown link labels that follow the patter
 
 ### Added (familiar register)
 
-The profiles `research`, `strict`, `pedagogical` and `math` enable the rule `vocabulary.vague_verb`. Projects can enable the other two rules with `enabled: true` in each override.
+The profiles `research`, `strict`, `pedagogical` and `math` enable all three register rules. Projects can add field terms through the options `exempt_phrases` and `exempt_pairs`.
 
 All three rules use the severity `warning`. Each rule reads the words from its option `terms` and skips quoted words.
 

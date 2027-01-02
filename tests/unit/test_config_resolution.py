@@ -203,8 +203,8 @@ def test_register_rules_in_builtin_profiles(registry, language_pack, profile_nam
     profile = ProfileResolver(registry).resolve(config, language_pack)
 
     assert "vocabulary.vague_verb" in profile.rules
-    assert "vocabulary.evaluative_adjective" not in profile.rules
-    assert "vocabulary.anthropomorphic_verb" not in profile.rules
+    assert "vocabulary.evaluative_adjective" in profile.rules
+    assert "vocabulary.anthropomorphic_verb" in profile.rules
 
 
 def test_display_followup_interpretation_is_opt_in(registry, language_pack) -> None:

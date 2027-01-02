@@ -2,10 +2,7 @@
 
 This registry helps readers identify selected built-in rules by their examples. The [Writing Quality Model](writing-quality-model.md) explains the criteria behind the checks.
 
-The API documents two optional register rules:
-
-- [Anthropomorphic verbs](../api/rules-vocabulary.md#anthropomorphic-verb)
-- [Evaluative adjectives](../api/rules-vocabulary.md#evaluative-adjective)
+All four profiles enable the three register rules. The rules for adjectives and anthropomorphic verbs accept [field terms](configuration.md).
 
 The table order follows the same progression as diagnosis and revision planning: surface wording, discourse linkage, paragraph coherence, document structure, audience fit, and mathematical exposition.
 
@@ -57,6 +54,8 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `syntax.multi_action_sentence` | One-action sentence focus | Sentences that stack multiple core actions reduce emphasis and blur argumentative progression. | "The method identifies the boundary and measures transfer." | Split into one primary action per sentence |
 | `vocabulary.vague_phrasing` | Mechanism specificity | Vague mechanism phrases force readers to guess what drives the effect. | "The gain changes in several ways." | "Increasing \(g\) amplifies \(A_1(g)\), which tightens the decay bound." |
 | `vocabulary.vague_verb` | [Vague verbs](../api/rules-vocabulary.md#vague-verb) | A verb such as "go" leaves the operation implicit. | "The value goes into the log." | "The script writes the value to the log." |
+| `vocabulary.evaluative_adjective` | [Evaluative adjectives](../api/rules-vocabulary.md#evaluative-adjective) | An adjective such as "easy" leaves the criterion implicit. | "The proof is easy." | "The proof uses only the bound on the norm." |
+| `vocabulary.anthropomorphic_verb` | [Anthropomorphic verbs](../api/rules-vocabulary.md#anthropomorphic-verb) | A verb such as "want" attributes a mental state to an inanimate subject. | "The model wants a reward." | "The model maximizes expected reward." |
 | `vocabulary.double_negative` | Double-negative clarity | Double negatives can obscure polarity and force re-reading. | "The estimate is not without error." | "The estimate has error." |
 | `vocabulary.boilerplate_opener` | Boilerplate-opener control | Boilerplate openers delay the concrete claim. | "Recently, there has been an increasing interest in ..." | Start with the direct claim and supporting mechanism |
 | `vocabulary.indefinite_reference` | Indefinite reference specificity | Broad indefinite pronouns/adverbs blur object scope and mechanism. | "Everything improves somehow." | "The boundary estimate improves on the noisy subset because ..." |

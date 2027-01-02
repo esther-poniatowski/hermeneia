@@ -396,7 +396,7 @@ A rule option that selects terms accepts three keys.
 
 The default lists remain in use when an override supplies only the key `add`. If the override supplies the key `lists`, then its list names replace the defaults. Each rule selected by the profile must refer to known lists.
 
-The example enables two rules. The rule `vocabulary.evaluative_adjective` exempts "simple cell" and "best approximation". The rule `vocabulary.anthropomorphic_verb` exempts the verb "prefer" with "neuron" as its subject.
+The example adds field terms to two rules. The rule `vocabulary.evaluative_adjective` exempts "simple cell" and "best approximation". The rule `vocabulary.anthropomorphic_verb` exempts the verb "prefer" with "neuron" as its subject.
 
 ```yaml
 term_lists:
@@ -405,12 +405,10 @@ term_lists:
 rules:
   overrides:
     vocabulary.evaluative_adjective:
-      enabled: true
       options:
         exempt_phrases:
           add: [simple cell, best approximation]
     vocabulary.anthropomorphic_verb:
-      enabled: true
       options:
         exempt_pairs:
           lists: [neural-relations]
