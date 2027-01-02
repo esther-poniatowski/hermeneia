@@ -378,9 +378,7 @@ A structured source is projected to Markdown before analysis, one paragraph per 
 
 The values of the keys listed in `frontmatter_keys` form a structured source of their own, read from the frontmatter that Merismos locates between two `---` lines, located on their lines of the Markdown document, whose body is analysed as usual.
 
-Hermeneia applies the surface and discourse rules to each prose value of a structured source. These rules check how the author phrases each value. The format owner fixes the form of each key and checks it across the file family.
-
-The built-in profiles omit `structure.field_form`. To enable the rule, list it under `rules.active`, set `enabled: true` in its override, or pass `--rule structure.field_form`. The option `forms` assigns a form to each key across the configuration. Setting `forms` alone leaves the rule inactive.
+Hermeneia checks phrasing and style in the prose of each structured source. The format owner checks the form of each field. For example, the owner decides whether a gloss may end in a question mark. [ADR 0008](../adr/0008-geonexus-boundary.md) explains the boundary.
 
 ### Term lists
 

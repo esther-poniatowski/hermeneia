@@ -1,17 +1,12 @@
-"""Tests of the structured sources: their projection, the form of their strings, and their scope.
+"""Tests of the projection of structured sources and the scope of their prose checks.
 
 A YAML file, a Python module and a commit message are projected to Markdown before analysis. The
-tests check that each string becomes one paragraph located in its source, that the field-form rule
-reads the kind of each string, and that the rules reading paragraphs and sections do not
-apply to a structured source.
+tests check that each string becomes one paragraph located in its source and that the rules
+reading paragraphs and sections do not apply to a structured source.
 """
 
 from __future__ import annotations
 
-from pathlib import Path
-
-from hermeneia.config.profile import CliOverrides, ProfileResolver
-from hermeneia.config.schema import parse_project_config
 from hermeneia.document.annotator import SpaCyDocumentAnnotator
 from hermeneia.document.indexes import FeatureStore
 from hermeneia.document.markdown import MarkdownDocumentParser
@@ -64,37 +59,12 @@ Co-Authored-By: Someone <someone@example.org>
 """
 
 
-def _check(kind, source, rule_id, registry, language_pack, research_profile):
-    """Project a source, run one rule on it, and return the source lines of its findings."""
-    projection = project(kind, source)
-    document = MarkdownDocumentParser(language_pack).parse(
-        ParseRequest(
-            source=projection.markdown,
-            path=Path("source"),
-            source_kind=kind,
-            fields=projection.fields,
-            line_map=projection.line_map,
-        )
-    )
-    document = (
-        SpaCyDocumentAnnotator(language_pack.parser_model)
-        .annotate(document, research_profile)
-        .document
-    )
-    context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
-    profile = ProfileResolver(registry).resolve(
-        parse_project_config({}), language_pack, CliOverrides(rule_ids=(rule_id,))
-    )
-    rule = registry.instantiate(profile.rules[rule_id])
-    return sorted(document.source_line(v.span.start_line) for v in rule.check(document, context))
-
-
 def test_yaml_projection_keeps_one_paragraph_per_string() -> None:
     projection = project(SourceKind.YAML, YAML)
     kinds = [(item.kind, item.source_line) for item in projection.fields]
     assert (FieldKind.COMMENT, 1) in kinds  # the two comment lines form one string
     assert (FieldKind.COMMENT, 2) not in kinds
-    assert (FieldKind.LABEL, 14) in kinds
+    assert (FieldKind.VALUE, 14) in kinds
     assert all(projection.line_map[item.line - 1] == item.source_line for item in projection.fields)
 
 
@@ -112,31 +82,14 @@ def test_commit_projection_skips_trailers_and_comments() -> None:
     assert [item.kind for item in fields] == [FieldKind.COMMIT_SUBJECT, FieldKind.COMMIT_BODY]
 
 
-def test_default_profiles_leave_field_forms_to_the_format_owner() -> None:
-    from hermeneia.config.defaults import PROFILE_PRESETS
-
-    for preset in PROFILE_PRESETS.values():
-        assert "structure.field_form" not in preset.active_rules
-
-
-def test_field_form_reports_each_kind_against_its_form(
-    registry, language_pack, research_profile
-) -> None:
-    lines = _check(
-        SourceKind.YAML, YAML, "structure.field_form", registry, language_pack, research_profile
-    )
-    # the capitalized gloss, the capitalized comment, the template value and the label period fail;
-    # the lowercase comment block, the lowercase glosses and the paragraph value pass
-    assert lines == [7, 8, 12, 14]
-
-
-def test_field_form_reads_a_commit_subject_as_a_label(
-    registry, language_pack, research_profile
-) -> None:
-    lines = _check(
-        SourceKind.COMMIT, COMMIT, "structure.field_form", registry, language_pack, research_profile
-    )
-    assert lines == [1]
+def test_yaml_keys_do_not_determine_the_form_of_a_value() -> None:
+    """Keep the key and source line without assigning a form to the value."""
+    keys = ("name", "title", "label", "heading", "alias", "aliases", "description", "gloss")
+    source = "".join(f"{key}: inputs, outputs, etc.\n" for key in keys)
+    fields = project(SourceKind.YAML, source).fields
+    assert [(item.kind, item.key, item.source_line) for item in fields] == [
+        (FieldKind.VALUE, key, line) for line, key in enumerate(keys, 1)
+    ]
 
 
 def test_paragraph_rules_leave_structured_sources_alone(
@@ -190,39 +143,3 @@ def test_frontmatter_projection_keeps_the_selected_keys_on_their_lines() -> None
         ("points", 5),
         ("points", 6),
     ]
-
-
-def test_declared_forms_outrank_the_inferred_form(registry, language_pack) -> None:
-    from hermeneia.document.structured import project_frontmatter
-
-    config = parse_project_config(
-        {
-            "rules": {
-                "active": ["structure.field_form"],
-                "overrides": {
-                    "structure.field_form": {
-                        "options": {"forms": {"summary": "gloss", "points": "gloss"}}
-                    }
-                }
-            }
-        }
-    )
-    profile = ProfileResolver(registry).resolve(config, language_pack)
-    projection = project_frontmatter(NOTE, frozenset({"summary", "points"}))
-    document = MarkdownDocumentParser(language_pack).parse(
-        ParseRequest(
-            source=projection.markdown,
-            source_kind=SourceKind.YAML,
-            fields=projection.fields,
-            line_map=projection.line_map,
-        )
-    )
-    document = (
-        SpaCyDocumentAnnotator(language_pack.parser_model).annotate(document, profile).document
-    )
-    context = RuleContext(profile, language_pack, FeatureStore(document, document.indexes))
-    rule = registry.instantiate(profile.rules["structure.field_form"])
-    lines = sorted(document.source_line(v.span.start_line) for v in rule.check(document, context))
-    # the summary closes on a period and the second point opens on a capital; the first
-    # point, a lowercase clause with a subject, passes as a declared entry
-    assert lines == [3, 6]

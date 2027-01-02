@@ -76,7 +76,7 @@ autodoc_member_order = "bysource"
 # -- Intersphinx -------------------------------------------------------------
 
 intersphinx_mapping = {
-    "python": ("https://docs.python.org/3", None),
+    "python": ("https://docs.python.org/3", os.environ.get("HERMENEIA_PYTHON_INVENTORY")),
 }
 
 # -- Markdown builder configuration ------------------------------------------

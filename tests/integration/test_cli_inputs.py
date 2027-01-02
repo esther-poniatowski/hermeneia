@@ -115,17 +115,62 @@ def test_frontmatter_keys_are_linted_on_their_lines(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     note = tmp_path / "note.md"
-    note.write_text('---\nsummary: "lists the options of a run."\n---\n# Note\n', encoding="utf-8")
-    assert "structure.field_form" not in _lint(str(note), "--rule", "structure.field_form")
+    note.write_text(
+        '---\nsummary: "The violation of the rule fails the run."\n---\n# Note\n', encoding="utf-8"
+    )
+    rule = ("--rule", "vocabulary.nominalization")
+    assert not _lint(str(note), *rule)
     (tmp_path / "hermeneia.yml").write_text(
-        "inputs:\n  frontmatter_keys: [summary]\n"
-        "rules:\n  overrides:\n    structure.field_form: {options: {forms: {summary: gloss}}}\n",
+        "inputs:\n  frontmatter_keys: [summary]\n", encoding="utf-8"
+    )
+    result = CliRunner().invoke(app, ["lint", "--format", "compact", *rule, str(note)])
+    assert f"{note}:2: " in result.stdout
+    assert "vocabulary.nominalization" in result.stdout
+
+
+def test_source_rules_read_only_selected_frontmatter_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Report each selected value once and keep the original line of the body."""
+    monkeypatch.chdir(tmp_path)
+    note = tmp_path / "note.md"
+    note.write_text(
+        f'---\nsummary: "{CONTRACTION.strip()}"\n'
+        f'private: "{CONTRACTION.strip()}"\n---\n{CONTRACTION}',
         encoding="utf-8",
     )
-    result = CliRunner().invoke(
-        app, ["lint", "--format", "compact", "--rule", "structure.field_form", str(note)]
+    args = ["lint", "--format", "compact", "--rule", "vocabulary.contraction", str(note)]
+    result = CliRunner().invoke(app, args)
+    assert [line.split(":")[1] for line in result.stdout.splitlines()] == ["5"]
+    (tmp_path / "hermeneia.yml").write_text(
+        "inputs:\n  frontmatter_keys: [summary]\n", encoding="utf-8"
     )
-    assert f"{note}:2: warning structure.field_form" in result.stdout
+    result = CliRunner().invoke(app, args)
+    assert sorted(line.split(":")[1] for line in result.stdout.splitlines()) == ["2", "5"]
+
+
+def test_frontmatter_is_not_a_display_leadin(tmp_path: Path) -> None:
+    """The first display in the body has no lead-in when only frontmatter precedes it."""
+    note = tmp_path / "note.md"
+    note.write_text("---\ntitle: A rate model\n---\n\n$$\nx = 1\n$$\n", encoding="utf-8")
+    result = CliRunner().invoke(
+        app, ["lint", "--format", "compact", "--rule", "math.display_math", str(note)]
+    )
+    assert f"{note}:5:" in result.stdout
+
+
+def test_yaml_values_keep_prose_checks_without_field_form_warnings(tmp_path: Path) -> None:
+    """Check the wording of a YAML value and leave its format to the schema."""
+    record = tmp_path / "record.yml"
+    record.write_text(
+        "title: Cognitive Computational Neuroscience 2026\n"
+        "gloss: inputs, outputs, etc.\n"
+        "statement: how does the rate vary?\n"
+        f'description: "{CONTRACTION.strip()}"\n',
+        encoding="utf-8",
+    )
+    assert _lint(str(record), "--rule", "vocabulary.contraction") == ["vocabulary.contraction"]
+    assert "structure.field_form" not in _lint(str(record))
 
 
 def test_unparsable_frontmatter_keeps_the_body(

@@ -8,7 +8,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from hermeneia.document.model import Sentence
+from hermeneia.document.model import InlineKind, Sentence
 from hermeneia.rules.base import (
     AnnotatedRule,
     Layer,
@@ -234,6 +234,13 @@ class AcronymBurdenRule(AnnotatedRule):
         return violations
 
 
+def _prose_text(sentence: Sentence) -> str:
+    """Keep prose on both sides of inline material without joining words across it."""
+    return "".join(
+        node.text if node.kind == InlineKind.TEXT else "…" for node in sentence.inline_nodes
+    )
+
+
 def _collect_mentions(
     doc,
     allowlist: frozenset[str],
@@ -252,7 +259,7 @@ def _collect_mentions(
         ):
             continue
         ordinal = ordinal_by_sentence_id.get(sentence.id, 10**9)
-        for match in ACRONYM_RE.finditer(sentence.source_text):
+        for match in ACRONYM_RE.finditer(_prose_text(sentence)):
             acronym = _normalize_acronym(match.group(0))
             if acronym in allowlist or acronym in ignore_acronym_tokens:
                 continue
@@ -282,7 +289,8 @@ def _collect_definitions(
         ):
             continue
         ordinal = ordinal_by_sentence_id.get(sentence.id, 10**9)
-        for match in FULL_FORM_THEN_ACRONYM_RE.finditer(sentence.source_text):
+        text = _prose_text(sentence)
+        for match in FULL_FORM_THEN_ACRONYM_RE.finditer(text):
             definition = _definition_from_match(
                 match.group("acronym"),
                 match.group("full"),
@@ -297,7 +305,7 @@ def _collect_definitions(
             ):
                 continue
             _store_definition(definitions, definition)
-        for match in ACRONYM_THEN_FULL_FORM_RE.finditer(sentence.source_text):
+        for match in ACRONYM_THEN_FULL_FORM_RE.finditer(text):
             definition = _definition_from_match(
                 match.group("acronym"),
                 match.group("full"),
@@ -400,7 +408,7 @@ def _count_full_form_mentions(
             ignore_annotation_flags,
         ):
             continue
-        count += len(pattern.findall(sentence.source_text))
+        count += len(pattern.findall(_prose_text(sentence)))
     return count
 
 

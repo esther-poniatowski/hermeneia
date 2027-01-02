@@ -6,8 +6,7 @@ commit message, and the frontmatter of a Markdown document, each with its map to
 
 Each string is written as one paragraph of a Markdown projection, separated from the next by a
 blank line, so that two strings on consecutive source lines never merge into one sentence. The
-projection records the source line of each of its lines and the kind of each string. The kind of a
-string fixes the form required of it.
+projection records the source line of each of its lines and the kind of each string.
 """
 
 from __future__ import annotations
@@ -31,8 +30,6 @@ SUFFIXES = {
 }
 #: File names of a commit message, as git and editors write it.
 COMMIT_NAMES = frozenset({"COMMIT_EDITMSG", "MERGE_MSG", "TAG_EDITMSG"})
-#: Keys of a YAML value read as a label: a short noun phrase without a final period.
-LABEL_KEYS = frozenset({"name", "title", "label", "heading", "alias", "aliases"})
 #: Numpydoc sections holding no prose, skipped whole.
 SKIPPED_SECTIONS = frozenset({"examples", "see also", "references"})
 #: Numpydoc sections whose entries open on a specification line followed by a description.
@@ -263,13 +260,12 @@ def _project_yaml(
         key = holder if isinstance(holder, str) else None
         if decoded is None or not decoded.pieces or (keys is not None and key not in keys):
             continue
-        kind = FieldKind.LABEL if key in LABEL_KEYS else FieldKind.VALUE
         if region.attributes.get("style") in {"literal", "folded"}:
             text_lines, lines = decoded.value.split("\n"), _value_lines(decoded, source)
         else:
             text_lines = [decoded.value.replace("\n", " ")]
             lines = [_line_number(source, region.range.start)]
-        entries.append((lines[0], kind, key, text_lines, lines))
+        entries.append((lines[0], FieldKind.VALUE, key, text_lines, lines))
     for _, kind, key, text_lines, lines in sorted(entries, key=lambda entry: entry[0]):
         builder.add(kind, key, text_lines, [line + offset for line in lines])
 

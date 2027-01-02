@@ -24,6 +24,8 @@ help:
 # The committed pages render the repr of each default value, and the members of a
 # frozenset follow the string hash seed. A fixed seed keeps the pages identical
 # across builds.
+# For an offline build, set HERMENEIA_PYTHON_INVENTORY to the absolute path
+# of a Python objects.inv file. Intersphinx keeps the public URLs in the output.
 api:
 	PYTHONHASHSEED=0 $(SPHINXBUILD) -b markdown -d $(BUILDDIR)/doctrees $(SOURCEDIR) $(APIDIR)
 

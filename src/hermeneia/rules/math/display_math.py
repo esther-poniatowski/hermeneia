@@ -62,11 +62,13 @@ class DisplayMathRule(SourcePatternRule):
         violations: list[Violation] = []
         require_leadin = bool(self.settings.options.get("require_leadin", True))
         require_leadin_colon = bool(self.settings.options.get("require_leadin_colon", True))
-        source_lines = doc.source_lines
+        # The source rule receives the body, but block spans use the original line numbers.
+        first_line = lines[0].span.start_line if lines else 1
         for block in doc.iter_blocks():
             if block.kind != BlockKind.DISPLAY_MATH:
                 continue
-            block_lines = source_lines[block.span.start_line - 1 : block.span.end_line]
+            start = block.span.start_line - first_line
+            block_lines = lines[start : block.span.end_line - first_line + 1]
             inner_lines = [
                 content
                 for content in (_display_content(line.text) for line in block_lines)
@@ -92,7 +94,7 @@ class DisplayMathRule(SourcePatternRule):
                     )
                 )
             if require_leadin:
-                leadin = _previous_nonempty_line(source_lines, block.span.start_line - 1)
+                leadin = _previous_nonempty_line(lines, start)
                 leadin_text = "" if leadin is None else _unquoted(leadin.text)
                 placement = _misplaced_leadin(leadin_text)
                 if leadin is not None and placement is not None:
@@ -151,9 +153,9 @@ class DisplayMathRule(SourcePatternRule):
         return violations
 
 
-def _previous_nonempty_line(lines, before_line_number: int):
-    """Previous nonempty line."""
-    for index in range(before_line_number - 1, -1, -1):
+def _previous_nonempty_line(lines, before_index: int):
+    """Return the last nonempty line before the given index in the body."""
+    for index in range(before_index - 1, -1, -1):
         if lines[index].text.strip():
             return lines[index]
     return None

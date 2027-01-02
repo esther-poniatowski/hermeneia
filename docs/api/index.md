@@ -94,7 +94,6 @@
   * [Section balance](rules-structure.md#module-hermeneia.rules.structure.section_balance)
   * [Section opener block kind](rules-structure.md#module-hermeneia.rules.structure.section_opener_block_kind)
   * [Section order sequence](rules-structure.md#module-hermeneia.rules.structure.section_order_sequence)
-  * [Field form](rules-structure.md#module-hermeneia.rules.structure.field_form)
 * [Rules — reference](rules-reference.md)
   * [Bare pronoun opening](rules-reference.md#module-hermeneia.rules.reference.bare_pronoun_opening)
   * [Citation as agent](rules-reference.md#module-hermeneia.rules.reference.citation_as_agent)

@@ -30,6 +30,27 @@ def test_acronym_burden_emits_for_undefined_acronym(
     assert violations[0].evidence.features["issue"] == "undefined_acronym"
 
 
+def test_acronym_burden_reads_prose_outside_code_spans(
+    registry, language_pack, research_profile
+) -> None:
+    """Count only prose mentions and definitions, even in a sentence containing code."""
+    source = (
+        "Use `FieldKind.VALUE` in place of `FieldKind.LABEL`.\n"
+        "The example `Partial Differential Equation (PDE)` contains an acronym.\n"
+        "The PDE describes the rate.\n"
+        "A neural network (NN) predicts the rate.\n"
+        "The code names `NN`, `NN`, `NN` and `NN`.\n"
+    )
+    document = _parse(language_pack, source)
+    context = RuleContext(research_profile, language_pack, FeatureStore(document, document.indexes))
+    rule = registry.instantiate(research_profile.rules["terminology.acronym_burden"])
+    violations = rule.check(document, context)
+    assert len(violations) == 1
+    assert violations[0].evidence is not None
+    assert violations[0].evidence.features["acronym"] == "PDE"
+    assert violations[0].evidence.features["acronym_mentions"] == 1
+
+
 def test_acronym_burden_skips_when_definition_precedes_use(
     registry, language_pack, research_profile
 ) -> None:

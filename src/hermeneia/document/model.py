@@ -227,7 +227,6 @@ class FieldKind(StrEnum):
     """Kinds of prose string extracted from a structured source."""
 
     VALUE = "value"
-    LABEL = "label"
     COMMENT = "comment"
     DOCSTRING = "docstring"
     CODE_COMMENT = "code_comment"
@@ -242,7 +241,7 @@ class FieldString:
     Parameters
     ----------
     kind : FieldKind
-        Kind of the string, which fixes the form it must take.
+        Source of the string, such as a YAML value or a comment.
     key : str | None
         Key holding a YAML value, absent for other kinds.
     text : str

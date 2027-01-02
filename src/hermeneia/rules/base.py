@@ -8,7 +8,8 @@ from enum import StrEnum
 from typing import Any, ClassVar, Mapping
 
 from hermeneia.document.indexes import FeatureStore
-from hermeneia.document.model import Document, SourceLine, Span
+from hermeneia.document.model import Document, SourceKind, SourceLine, Span
+from hermeneia.document.regions import source_regions
 from hermeneia.language.base import LanguagePack
 
 
@@ -397,7 +398,13 @@ class SourcePatternRule(BaseRule):
         list[Violation]
             Resulting value produced by this call.
         """
-        return self.check_source(doc.source_lines, doc, ctx)
+        lines = doc.source_lines
+        if doc.source_kind == SourceKind.MARKDOWN:
+            # The CLI projects selected frontmatter values separately, with their own line map.
+            frontmatter = source_regions(doc.source).frontmatter_lines
+            if frontmatter is not None:
+                lines = lines[frontmatter[1] :]
+        return self.check_source(lines, doc, ctx)
 
 
 class AnnotatedRule(BaseRule, ABC):

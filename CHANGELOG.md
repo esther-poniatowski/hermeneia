@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** the rule `structure.field_form` is retired. Remove it from active and disabled rule lists and from overrides. Hermeneia still checks prose in YAML values.
+  If `rules.active` listed only this rule, omit `rules.active` to restore the preset. On the command line, remove the corresponding `--rule` or `--disable-rule` option.
+- **Breaking:** Hermeneia now assigns the kind `FieldKind.VALUE` to each YAML prose value. The enum member `FieldKind.LABEL` and the constant `LABEL_KEYS` are retired. The attribute `FieldString.key` gives the original key when the value has one.
+
+### Fixed (prose scope)
+
+- Source rules check only the Markdown body. Hermeneia checks each selected frontmatter value once, on its original line.
+- The rule `terminology.acronym_burden` counts acronyms and their full forms in prose outside inline code and formulas.
+
 ### Fixed (familiar register)
 
 The three register rules now cover blocks of kind `heading`. Responses marked with the symbol `□` are exempt after a question or within a questionnaire. A nested checklist restores the checks for its section.

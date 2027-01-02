@@ -131,7 +131,7 @@ def test_a_yaml_value_is_held_by_the_last_key_of_its_field_path() -> None:
     source = "aliases: [the gain of the loop]\nterms:\n  - {gloss: the drive of a unit}\n"
     projection = project(SourceKind.YAML, source)
     assert [(field.kind, field.key, field.source_line) for field in projection.fields] == [
-        (FieldKind.LABEL, "aliases", 1),
+        (FieldKind.VALUE, "aliases", 1),
         (FieldKind.VALUE, "gloss", 3),
     ]
 

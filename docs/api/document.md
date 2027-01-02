@@ -450,10 +450,6 @@ Kinds of prose string extracted from a structured source.
 
 #### VALUE *= 'value'*
 
-<a id="hermeneia.document.model.FieldKind.LABEL"></a>
-
-#### LABEL *= 'label'*
-
 <a id="hermeneia.document.model.FieldKind.COMMENT"></a>
 
 #### COMMENT *= 'comment'*
@@ -483,7 +479,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 A prose string of a structured source, located in the projection and in the source.
 
 * **Parameters:**
-  * **kind** ([*FieldKind*](#hermeneia.document.model.FieldKind)) – Kind of the string, which fixes the form it must take.
+  * **kind** ([*FieldKind*](#hermeneia.document.model.FieldKind)) – Source of the string, such as a YAML value or a comment.
   * **key** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – Key holding a YAML value, absent for other kinds.
   * **text** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str)) – The string, without its quotes or comment marker.
   * **line** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – First line of the string in the Markdown projection.
@@ -1526,8 +1522,7 @@ commit message, and the frontmatter of a Markdown document, each with its map to
 
 Each string is written as one paragraph of a Markdown projection, separated from the next by a
 blank line, so that two strings on consecutive source lines never merge into one sentence. The
-projection records the source line of each of its lines and the kind of each string. The kind of a
-string fixes the form required of it.
+projection records the source line of each of its lines and the kind of each string.
 
 <a id="hermeneia.document.structured.SUFFIXES"></a>
 
@@ -1540,15 +1535,6 @@ Suffixes of the structured sources, by kind.
 ### hermeneia.document.structured.COMMIT_NAMES *= frozenset({'COMMIT_EDITMSG', 'MERGE_MSG', 'TAG_EDITMSG'})*
 
 File names of a commit message, as git and editors write it.
-
-<a id="hermeneia.document.structured.LABEL_KEYS"></a>
-
-### hermeneia.document.structured.LABEL_KEYS *= frozenset({'alias', 'aliases', 'heading', 'label', 'name', 'title'})*
-
-a short noun phrase without a final period.
-
-* **Type:**
-  Keys of a YAML value read as a label
 
 <a id="hermeneia.document.structured.SKIPPED_SECTIONS"></a>
 

@@ -14,7 +14,8 @@ from hermeneia.rules.base import (
 
 
 def test_load_builtin_rules_registers_expected_ids(registry) -> None:
-    assert len(registry.rule_ids()) == 102
+    assert len(registry.rule_ids()) == 101
+    assert "structure.field_form" not in registry.rule_ids()
     assert all(
         not rule_id.startswith(("surface.", "discourse.", "audience.", "sentence."))
         for rule_id in registry.rule_ids()
