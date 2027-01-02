@@ -39,7 +39,9 @@ The three rules skip cited titles in Markdown link labels that follow the patter
 
 ### Added (familiar register)
 
-Three rules report constructions of the familiar register, at severity `warning`. The three rules join no profile, and a project enables each rule with `enabled: true` in the override of the rule. The option `terms` of each rule selects the reported words. Each rule leaves out a quoted word, since the text only cites that word.
+The profiles `research`, `strict`, `pedagogical` and `math` enable the rule `vocabulary.vague_verb`. Projects can enable the other two rules with `enabled: true` in each override.
+
+All three rules use the severity `warning`. Each rule reads the words from its option `terms` and skips quoted words.
 
 - `vocabulary.evaluative_adjective`: an adjective or an adverb that judges an object against no stated criterion, such as "good", "easy" or "elegant". A technical pair, such as "simple eigenvalue", is left out.
 - `vocabulary.vague_verb`: an everyday verb in place of a precise verb, such as "go", "stay" or "end up". The verb "do" is reported only with a subject before it and a direct object, as in "the vault does the same".

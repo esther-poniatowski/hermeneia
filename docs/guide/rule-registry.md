@@ -2,11 +2,10 @@
 
 This registry helps readers identify selected built-in rules by their examples. The [Writing Quality Model](writing-quality-model.md) explains the criteria behind the checks.
 
-The API documents three register rules outside this registry:
+The API documents two optional register rules:
 
 - [Anthropomorphic verbs](../api/rules-vocabulary.md#anthropomorphic-verb)
 - [Evaluative adjectives](../api/rules-vocabulary.md#evaluative-adjective)
-- [Vague verbs](../api/rules-vocabulary.md#vague-verb)
 
 The table order follows the same progression as diagnosis and revision planning: surface wording, discourse linkage, paragraph coherence, document structure, audience fit, and mathematical exposition.
 
@@ -57,6 +56,7 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `syntax.long_inline_enumeration` | Long inline-enumeration control | Inlined sequences with too many items reduce scanability. | "alpha, beta, gamma, delta, epsilon, and zeta" | Lead-in sentence + bullet list |
 | `syntax.multi_action_sentence` | One-action sentence focus | Sentences that stack multiple core actions reduce emphasis and blur argumentative progression. | "The method identifies the boundary and measures transfer." | Split into one primary action per sentence |
 | `vocabulary.vague_phrasing` | Mechanism specificity | Vague mechanism phrases force readers to guess what drives the effect. | "The gain changes in several ways." | "Increasing \(g\) amplifies \(A_1(g)\), which tightens the decay bound." |
+| `vocabulary.vague_verb` | [Vague verbs](../api/rules-vocabulary.md#vague-verb) | A verb such as "go" leaves the operation implicit. | "The value goes into the log." | "The script writes the value to the log." |
 | `vocabulary.double_negative` | Double-negative clarity | Double negatives can obscure polarity and force re-reading. | "The estimate is not without error." | "The estimate has error." |
 | `vocabulary.boilerplate_opener` | Boilerplate-opener control | Boilerplate openers delay the concrete claim. | "Recently, there has been an increasing interest in ..." | Start with the direct claim and supporting mechanism |
 | `vocabulary.indefinite_reference` | Indefinite reference specificity | Broad indefinite pronouns/adverbs blur object scope and mechanism. | "Everything improves somehow." | "The boundary estimate improves on the noisy subset because ..." |

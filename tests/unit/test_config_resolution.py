@@ -197,6 +197,16 @@ def test_profile_resolution_applies_merge_precedence(registry, language_pack) ->
     assert settings.severity.value == "info"
 
 
+@pytest.mark.parametrize("profile_name", PROFILE_PRESETS)
+def test_register_rules_in_builtin_profiles(registry, language_pack, profile_name) -> None:
+    config = parse_project_config({"profile": {"name": profile_name}})
+    profile = ProfileResolver(registry).resolve(config, language_pack)
+
+    assert "vocabulary.vague_verb" in profile.rules
+    assert "vocabulary.evaluative_adjective" not in profile.rules
+    assert "vocabulary.anthropomorphic_verb" not in profile.rules
+
+
 def test_display_followup_interpretation_is_opt_in(registry, language_pack) -> None:
     resolver = ProfileResolver(registry)
     for profile_name in PROFILE_PRESETS:
