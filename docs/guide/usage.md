@@ -3,7 +3,7 @@
 This guide presents the operational flow from first run to interpretation. It is task-oriented, while exact flag grammar is described in [CLI Reference](cli-reference.md).
 
 > [!NOTE]
-> Hermeneia reports findings as diagnostics linked to likely reader-comprehension cost and does not auto-rewrite source files by default.
+> Findings are reported as diagnostics linked to their likely cost for the comprehension of the reader. Source files are not rewritten by default.
 
 ## Workflow
 
@@ -32,7 +32,7 @@ Run one-file analysis to validate profile behavior:
 hermeneia lint notes.md --profile research
 ```
 
-Use `--profile strict` when a document needs tighter prose constraints than the default research policy.
+Use the option `--profile strict` when a document needs tighter prose constraints than the default research policy.
 
 ### Analyze a Directory
 
@@ -42,7 +42,7 @@ Then apply the same profile to a directory:
 hermeneia lint docs/ --profile pedagogical
 ```
 
-`lint` recursively collects `.md` and `.markdown` files.
+The `.md` and `.markdown` files of the directory are collected recursively by the command `lint`.
 
 ## Adjust Scope and Policy
 
@@ -80,7 +80,7 @@ Load external rule packs through explicit module registration:
 hermeneia lint notes.md --load-rules custom_rules.math_pack
 ```
 
-External modules must expose `register(registry)`. This extension point keeps custom rules inside the same scoring and reporting pipeline.
+The function `register(registry)` must be exposed by each external module. Through this extension point, custom rules are scored and reported by the same pipeline as the built-in rules.
 
 ## Control Output and CI Exit
 
@@ -94,7 +94,7 @@ hermeneia lint notes.md --format json
 
 ### Control Exit Behavior
 
-Use `--fail-on` to define the minimum severity that should produce a non-zero exit code:
+Use the option `--fail-on` to define the minimum severity that should produce a non-zero exit code:
 
 ```sh
 hermeneia lint notes.md --fail-on warning
@@ -104,14 +104,14 @@ hermeneia lint notes.md --fail-on warning
 
 ### Result Components
 
-The linter emits:
+The output of the linter contains:
 
 - diagnostics (operational + rule execution issues)
 - rule violations with evidence/confidence/rationale
 - revision plan operations
 - scoring output (when enabled by config)
 
-Read these outputs before editing so revision order follows severity and structure.
+These outputs should be read before editing, so that the order of revision follows severity and structure.
 
 ### Prioritize Findings
 
@@ -121,12 +121,12 @@ Treat diagnostics in this order:
 2. discourse and paragraph continuity issues
 3. surface-level style improvements
 
-Evidence fields identify the detected pattern, confidence and rationale indicate how deterministic detection is, and heuristic signals should guide review rather than replace editorial judgment.
+The detected pattern is identified in the evidence fields, and how deterministic its detection is can be read from the confidence and the rationale. Heuristic signals should guide review rather than replace editorial judgment.
 
 This interpretation order aligns with the audit contract in [Prose Audit Protocol](prose-audit-protocol.md).
 
 ### Use Metrics as Supporting Signals
 
-Readability metrics help prioritize revisions, but they do not prove argument quality on their own. For definitions, formulas, and interpretation limits, see [Metrics](metrics.md).
+Revisions can be prioritized with the help of readability metrics, but the quality of an argument is not proved by these metrics on their own. For definitions, formulas, and interpretation limits, see [Metrics](metrics.md).
 
 For complete command syntax, see [CLI Reference](cli-reference.md).

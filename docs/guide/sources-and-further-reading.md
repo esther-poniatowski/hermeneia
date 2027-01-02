@@ -1,6 +1,6 @@
 # Sources and Further Reading
 
-These external references and tools ground hermeneia rule rationale and audit criteria and provide supportive context on writing quality and prose diagnostics. Use this page after [Writing Quality Model](writing-quality-model.md) and [Rule Registry](rule-registry.md) when deeper justification or further reading is needed.
+The rationale of the rules of hermeneia and the audit criteria are grounded in the external references and tools listed below, which also give context on writing quality and prose diagnostics. Use this page after [Writing Quality Model](writing-quality-model.md) and [Rule Registry](rule-registry.md) when deeper justification or further reading is needed.
 
 ## Normative References
 

@@ -1,15 +1,15 @@
 # Rule Registry
 
-This registry helps readers identify selected built-in rules by their examples. The [Writing Quality Model](writing-quality-model.md) explains the criteria behind the checks.
+Selected built-in rules can be identified in this registry by their examples. The criteria behind the checks are explained in the [Writing Quality Model](writing-quality-model.md).
 
-All four profiles enable the three register rules. The rules for adjectives and anthropomorphic verbs accept [field terms](configuration.md).
+The three register rules are enabled in all four profiles. [Field terms](configuration.md) are accepted by the rules for adjectives and anthropomorphic verbs.
 
 The table order follows the same progression as diagnosis and revision planning: surface wording, discourse linkage, paragraph coherence, document structure, audience fit, and mathematical exposition.
 
 Grouping taxonomies:
 
 - Rule IDs use topical namespaces (`vocabulary.*`, `syntax.*`, `linkage.*`, `reference.*`, `paragraph.*`, `structure.*`, `terminology.*`, `evidence.*`, `math.*`) for discoverability and policy control.
-- Scoring/reporting use rule metadata `layer` (surface, discourse, paragraph, structure, audience).
+- The metadata `layer` of each rule (surface, discourse, paragraph, structure, audience) is used in scoring and reporting.
 - Therefore, sentence-level rules can appear across multiple namespaces when they target different phenomena.
 
 Namespace purpose map:
@@ -67,7 +67,7 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | `reference.structural_metalanguage` | Structural-metalanguage ban | Structural container references (section/table/file scaffolding) should be replaced with content labels. | "The section below summarizes ..." | "The observable summary below shows ..." |
 | `reference.citation_as_agent` | Citation-as-agent ban | Citations should support claims, not act as grammatical subjects or containers (style matching is configurable: key/year, numeric, author-year, or custom regex). | "[bernardi2020] shows ..." / "from [bernardi2020]" | "The decoder transfers across contexts [bernardi2020]." |
 | `reference.citation_tail_parenthetical` | Tail citation placement | Citation tags should appear at the end of the supported statement (style matching is configurable). | "In [bernardi2020], transfer appears." | "Transfer appears across contexts [bernardi2020]." |
-| `reference.see_link` | "See [link]" scaffolding control | Standalone "See" link lead-ins add indirection and weak rhetorical integration. The links are the Markdown links and wikilinks that Merismos locates, embeds left out. | "See [Lemma 2](#^lemma-two)." | "Lemma 2 gives the bound [link]." |
+| `reference.see_link` | "See [link]" scaffolding control | Standalone "See" link lead-ins add indirection and weak rhetorical integration. The links are the Markdown links and wikilinks located by Merismos, embeds left out. | "See [Lemma 2](#^lemma-two)." | "Lemma 2 gives the bound [link]." |
 | `reference.generic_link_text` | Generic/procedural link text control | Label-only links and procedural/container labels hide what the link contributes. | `[Lemma (Bound)](#^lemma-two)` / `[normality specialization](...)` | `[Boundary bound in Lemma 2](#^lemma-two)` / `[normal overlaps yield independent mode contributions](...)` |
 | `syntax.missing_relative_pronoun` | Relative pronoun required | When a noun is followed directly by the subject of its relative clause, that subject is first parsed as a new constituent. | "the tests an answer must pass" | "the tests that an answer must pass" |
 | `syntax.object_relative` | Object relative control | An object relative holds two noun phrases and an open dependency until its verb arrives. | "the specifications that each layer fixes" | "the specifications of each layer" |
@@ -146,9 +146,9 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 | Rule ID | Rule Name | Rationale | Violation | Preferred |
 | --- | --- | --- | --- | --- |
 | `math.display_math` | Display math lead-in and punctuation | Readers need to know what an equation is doing before they parse symbols, and line-boundary punctuation should stay in prose. | `Therefore:` then `$$ A_1(g)=\cdots , $$` | "Substituting into the lower bound yields:" then `$$ A_1(g)=\cdots $$` |
-| `math.display_ambiguous` | Display delimiter disambiguation | Three display delimiters or more on one line join two formulas, which makes equation boundaries unclear. The delimiters are those of the formulas that Merismos locates. | "`$$ A(g)=\cdots $$ and $$ B(g) $$`" | Put each equation in its own `$$...$$` block |
-| `math.display_unclosed` | Display delimiter closure | An unclosed display block breaks both readability and parser structure. The formulas are those that Merismos locates, so a delimiter inside a sentence that no later delimiter closes, which Obsidian shows as text, is not reported. | `$$` then equation lines with no closing delimiter | Add the matching closing `$$` |
-| `math.display_followup_interpretation` | Display context | The optional rule checks the prose beside each display or group of displays. The default checks the sentence after each display. | Formula followed only by "The claim is immediate." | "The bound controls the error." |
+| `math.display_ambiguous` | Display delimiter disambiguation | Three display delimiters or more on one line join two formulas, which makes equation boundaries unclear. The delimiters are those of the formulas located by Merismos. | "`$$ A(g)=\cdots $$ and $$ B(g) $$`" | Put each equation in its own `$$...$$` block |
+| `math.display_unclosed` | Display delimiter closure | An unclosed display block breaks both readability and parser structure. The formulas are those located by Merismos. Therefore, a delimiter left unclosed inside a sentence is not reported, since it is shown as text by Obsidian. | `$$` then equation lines with no closing delimiter | Add the matching closing `$$` |
+| `math.display_followup_interpretation` | Display context | The prose beside each display or group of displays is checked by this optional rule. By default, the sentence after each display is checked. | Formula followed only by "The claim is immediate." | "The bound controls the error." |
 | `math.consecutive_display_blocks_without_bridge` | Consecutive-display bridge | Chains of display equations need one motivating bridge sentence. | Two or more consecutive display blocks with no stated purpose | Add one motivation sentence before the chain |
 | `math.inline_math` | Equation-like inline math control | Long or equation-like inline math burdens sentence parsing and hides argumentative structure. | "We use \(A_1(g)=\frac{g}{1-g\lambda_1}\) in the argument." | "The dominant amplification factor satisfies:" then `$$ A_1(g)=\frac{g}{1-g\lambda_1} $$` |
 | `math.bare_symbol` | Bare symbol qualifier control | Qualifier/prepositional phrases should name mathematical objects. | "growth in \(P\)" with no object context | "growth in the power function \(P\)" |
@@ -161,9 +161,9 @@ Each rule belongs to exactly one namespace. The sections below are ordered by re
 
 ## Notes
 
-- Profiles control which rules run by default.
+- The rules run by default are fixed by the selected profile.
 - Rule options, severities, and weights are configurable.
 - Most language-sensitive pattern inventories are provided by the active language pack.
 - See [Configuration](configuration.md) for activation and override semantics.
-- A link whose fragment names a heading instead of a block anchor is reported by [Anagraphe](https://github.com/esther-poniatowski/anagraphe/blob/main/docs/guide/references.md) as `heading-fragment`, which owns the checks of link targets.
+- A link whose fragment names a heading instead of a block anchor is reported as `heading-fragment` by [Anagraphe](https://github.com/esther-poniatowski/anagraphe/blob/main/docs/guide/references.md), which owns the checks of link targets.
 - A block anchor token `^name` written in the prose in place of a link is reported by Anagraphe as `raw-anchor`.

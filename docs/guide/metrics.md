@@ -1,6 +1,6 @@
 # Prose Metrics
 
-This page catalogs common prose metrics used to support readability diagnosis. These metrics are **proxies** for style, density, and processing burden; they do not directly measure conceptual difficulty or discourse quality. Use them alongside rule findings from [Rule Registry](rule-registry.md), not as standalone verdicts.
+Common prose metrics, used to support readability diagnosis, are listed below. These metrics are **proxies** for style, density, and processing burden; they do not directly measure conceptual difficulty or discourse quality. Use them alongside rule findings from [Rule Registry](rule-registry.md), not as standalone verdicts.
 
 ---
 

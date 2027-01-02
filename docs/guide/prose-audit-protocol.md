@@ -2,7 +2,7 @@
 
 This document defines how to audit technical prose quality with explicit evidence and deterministic reporting. It applies to technical, academic, mathematical, teaching, and pedagogical documents.
 
-It does not restate rule-level checks already encoded in hermeneia. Instead, it extends automated findings with review constraints that remain judgment-dependent.
+The checks already encoded as rules in hermeneia are not restated here. Instead, the automated findings are extended with review constraints that depend on judgment.
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Automated criteria are maintained in:
 - [Rule Registry](rule-registry.md)
 - hermeneia configuration and profile defaults
 
-This protocol focuses on audit behavior that cannot be fully reduced to rule matching. Use it after the operational workflow in [Usage](usage.md).
+This protocol focuses on the audit criteria that cannot be fully reduced to rule matching. Use it after the operational workflow in [Usage](usage.md).
 
 ## Scope
 
@@ -46,7 +46,7 @@ The following constraints are normative and require human audit judgment.
 
 ## Audit Workflow
 
-1. Run hermeneia with the profile that matches the document audience and genre.
+1. Run hermeneia with the profile matching the audience and the genre of the document.
 2. Review findings with evidence/confidence/rationale fields.
 3. Manually assess the non-encodable policies listed above.
 4. Produce a bounded findings report (maximum 15 findings), prioritizing systemic defects first.
@@ -81,7 +81,7 @@ Classify each audited document as exactly one:
 - `non-compliant`
 - `severely non-compliant`
 
-Verdict justification must cite dominant evidence patterns, not isolated examples.
+Each verdict must be justified by dominant patterns of evidence, not by isolated examples.
 
 ## Related References
 

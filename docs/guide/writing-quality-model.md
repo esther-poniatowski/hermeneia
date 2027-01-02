@@ -6,11 +6,11 @@ This guide explains how hermeneia models writing quality. The model links each r
 
 Technical and mathematical prose fails most often when readers cannot track the argument path. That failure appears at several scales: sentence phrasing, paragraph progression, section ordering, and audience calibration.
 
-Generic grammar tools mostly detect local form errors such as agreement and punctuation. By contrast, hermeneia also checks discourse continuity, concept stability, structural dependency order, and pedagogical fit. Because these failures interact across scales, hermeneia organizes checks by layered quality priorities.
+Local form errors, such as errors of agreement and punctuation, are the main defects detected by generic grammar tools. By contrast, discourse continuity, concept stability, structural dependency order, and pedagogical fit are also checked by hermeneia. Because these failures interact across scales, the checks are organized by layered quality priorities.
 
 ## Quality Priorities and Rule Families
 
-Hermeneia evaluates prose with six priorities:
+Prose is evaluated with six priorities:
 
 1. Directness: state what acts, what changes, and why it matters.
 2. Clarity: keep subject-action relations explicit and local.
